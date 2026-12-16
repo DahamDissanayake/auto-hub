@@ -50,6 +50,11 @@ services:
       TIMEZONE: ${TIMEZONE}
       TZ: ${TIMEZONE}
       TERMINAL_DIRS: /workspace/data,/workspace/github,/workspace/auto-hub
+      IR_RX_DEVICE: /dev/lirc1
+      IR_TX_DEVICE: /dev/lirc0
+    devices:
+      - /dev/lirc0:/dev/lirc0
+      - /dev/lirc1:/dev/lirc1
     volumes:
       - /var/run/docker.sock:/var/run/docker.sock
       - /mnt/data:/mnt/data:ro
