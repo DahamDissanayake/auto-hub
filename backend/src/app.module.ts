@@ -15,6 +15,9 @@ import { NotificationsModule } from './notifications/notifications.module';
 import { TerminalModule } from './terminal/terminal.module';
 import { SettingsModule } from './settings/settings.module';
 import { DockerModule } from './docker/docker.module';
+import { IrModule } from './ir/ir.module';
+import { IrRemote } from './ir/entities/ir-remote.entity';
+import { IrButton } from './ir/entities/ir-button.entity';
 import { JwtAuthGuard } from './auth/guards/jwt-auth.guard';
 import { Plugin } from './plugins/entities/plugin.entity';
 import { PluginExecution } from './plugins/entities/plugin-execution.entity';
@@ -36,7 +39,7 @@ import { AddDevicesAndLoginEvents1750600000000 } from './migrations/175060000000
       useFactory: (config: ConfigService) => ({
         type: 'postgres',
         url: config.get('DATABASE_URL'),
-        entities: [Plugin, PluginExecution, ScheduledJob, AppSetting, Device, LoginEvent],
+        entities: [Plugin, PluginExecution, ScheduledJob, AppSetting, Device, LoginEvent, IrRemote, IrButton],
         migrations: [AddDevicesAndLoginEvents1750600000000],
         migrationsRun: true,
         synchronize: false,
@@ -60,6 +63,7 @@ import { AddDevicesAndLoginEvents1750600000000 } from './migrations/175060000000
     TerminalModule,
     SettingsModule,
     DockerModule,
+    IrModule,
   ],
   providers: [
     { provide: APP_GUARD, useClass: JwtAuthGuard },
