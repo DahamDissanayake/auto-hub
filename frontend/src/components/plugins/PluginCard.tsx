@@ -9,6 +9,7 @@ import {
 import ConfigModal from './ConfigModal'
 import ScheduleModal from './ScheduleModal'
 import ActionConfirmModal from './ActionConfirmModal'
+import IrModal, { IR_SLUGS } from '@/components/ir/IrModal'
 import { useRunPlugin } from '@/lib/hooks/usePlugins'
 import { useToast } from '@/components/ui/Toast'
 import { formatDistanceToNow } from 'date-fns'
@@ -40,6 +41,8 @@ export default function PluginCard({ plugin }: { plugin: Plugin }) {
   const [configOpen, setConfigOpen] = useState(false)
   const [scheduleOpen, setScheduleOpen] = useState(false)
   const [pendingAction, setPendingAction] = useState<PluginAction | null>(null)
+  const [irOpen, setIrOpen] = useState(false)
+  const isIr = IR_SLUGS.includes(plugin.slug)
   const runPlugin = useRunPlugin()
   const toast = useToast()
 
@@ -98,7 +101,14 @@ export default function PluginCard({ plugin }: { plugin: Plugin }) {
 
         {/* Action buttons */}
         <div className="flex gap-2 flex-wrap pt-3 border-t border-[#2a2a2a]">
-          {plugin.actions.length > 0 ? (
+          {isIr ? (
+            <button
+              onClick={() => setIrOpen(true)}
+              className="flex items-center gap-1.5 px-3 py-1.5 text-xs font-medium bg-[#3b82f6] text-white rounded-lg hover:bg-[#2563eb] transition-colors"
+            >
+              Open
+            </button>
+          ) : plugin.actions.length > 0 ? (
             plugin.actions.map(action => (
               <button
                 key={action.key}
@@ -134,16 +144,17 @@ export default function PluginCard({ plugin }: { plugin: Plugin }) {
             </button>
           )}
 
-          <button
+          {!isIr && <button
             onClick={() => setScheduleOpen(true)}
             className="flex items-center gap-1.5 px-3 py-1.5 text-xs border border-[#2a2a2a] text-[#9ca3af] rounded-lg hover:border-[#3b82f6] hover:text-[#f1f1f1] transition-colors ml-auto"
           >
             <Clock size={12} />
             Schedule
-          </button>
+          </button>}
         </div>
       </div>
 
+      {irOpen && <IrModal slug={plugin.slug} title={plugin.name} onClose={() => setIrOpen(false)} />}
       {configOpen && (
         <ConfigModal plugin={plugin} isOpen={configOpen} onClose={() => setConfigOpen(false)} />
       )}

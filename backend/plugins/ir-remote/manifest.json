@@ -1,0 +1,11 @@
+{
+  "slug": "ir-remote",
+  "name": "IR Remote",
+  "description": "Universal remote: replay recorded IR buttons through the IR LED",
+  "version": "1.0.0",
+  "category": "utility",
+  "icon": "🎛️",
+  "entryFile": "index.js",
+  "actions": [],
+  "configSchema": []
+}

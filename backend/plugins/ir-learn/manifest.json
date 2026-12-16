@@ -1,0 +1,11 @@
+{
+  "slug": "ir-learn",
+  "name": "IR Learn",
+  "description": "Record signals from any remote with the IR receiver and save them as named buttons",
+  "version": "1.0.0",
+  "category": "utility",
+  "icon": "📡",
+  "entryFile": "index.js",
+  "actions": [],
+  "configSchema": []
+}
