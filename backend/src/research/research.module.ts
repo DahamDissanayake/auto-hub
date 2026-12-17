@@ -1,5 +1,8 @@
 import { Module } from '@nestjs/common';
 import { TypeOrmModule } from '@nestjs/typeorm';
+import { ProjectsService } from './projects.service';
+import { ResearchController } from './research.controller';
+import { ImageStorageService } from './image-storage.service';
 import { ResearchSchemaService } from './research-schema.service';
 import { ResearchProject } from './entities/project.entity';
 import { ResearchPhase } from './entities/phase.entity';
@@ -17,6 +20,7 @@ import { ResearchDomain } from './entities/domain.entity';
     ResearchProject, ResearchPhase, ResearchTask, ResearchGate, ResearchDecision,
     ResearchSuite, ThreadEntry, EntryImage, ResearchResource, ResearchDomain,
   ])],
-  providers: [ResearchSchemaService],
+  controllers: [ResearchController],
+  providers: [ResearchSchemaService, ProjectsService, ImageStorageService],
 })
 export class ResearchModule {}
