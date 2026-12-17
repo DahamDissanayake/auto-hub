@@ -1,5 +1,6 @@
 import type { ReactNode } from 'react'
 import type { ProjectDetail } from '@/lib/research/types'
+import SettingsTab from './SettingsTab'
 
 export type TabId = 'timeline' | 'tasks' | 'gates' | 'decisions' | 'suites' | 'settings'
 export const TAB_LABELS: Record<TabId, string> = {
@@ -18,5 +19,5 @@ export const TAB_PANELS: Record<TabId, Panel> = {
   gates: () => <TabPlaceholder name="Gates" />,
   decisions: () => <TabPlaceholder name="Decisions" />,
   suites: () => <TabPlaceholder name="Test suites" />,
-  settings: () => <TabPlaceholder name="Settings" />,
+  settings: (p) => <SettingsTab project={p.project} />,
 }
