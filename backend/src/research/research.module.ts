@@ -20,13 +20,15 @@ import { ThreadEntry } from './entities/thread-entry.entity';
 import { EntryImage } from './entities/entry-image.entity';
 import { ResearchResource } from './entities/resource.entity';
 import { ResearchDomain } from './entities/domain.entity';
+import { PublicService } from './public.service';
+import { PublicController } from './public.controller';
 
 @Module({
   imports: [TypeOrmModule.forFeature([
     ResearchProject, ResearchPhase, ResearchTask, ResearchGate, ResearchDecision,
     ResearchSuite, ThreadEntry, EntryImage, ResearchResource, ResearchDomain,
   ])],
-  controllers: [ResearchController, ContentController, ImportController, ThreadController],
-  providers: [ResearchSchemaService, ProjectsService, ContentService, ImportService, ThreadService, ImageStorageService],
+  controllers: [ResearchController, ContentController, ImportController, ThreadController, PublicController],
+  providers: [ResearchSchemaService, ProjectsService, ContentService, ImportService, ThreadService, ImageStorageService, PublicService],
 })
 export class ResearchModule {}
