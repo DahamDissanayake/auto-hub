@@ -86,3 +86,23 @@
 .rs .xc dl, .rs .sc dl { margin: 0; display: grid; gap: 6px; font-size: 15px; } .rs .xc dt, .rs .sc dt { font-size: 13px; color: var(--mut); } .rs .xc dd, .rs .sc dd { margin: 0; }
 .rs .note { min-height: 64px; border: 1px solid var(--ln2); border-radius: 10px; background: #000; padding: 8px 12px; font-size: 16px; color: var(--ink); width: 100%; resize: vertical; }
 /* ===== /gates decisions suites ===== */
+/* ===== settings tab ===== */
+.rs .set-tab { display: grid; gap: 16px; padding: 24px max(5vw, 16px); max-width: 760px; }
+.rs .set-sec { padding: 20px; }
+.rs .set-sec h3 { font-size: 16px; font-weight: 600; margin: 8px 0 12px; }
+.rs .set-grid { display: grid; gap: 12px; }
+.rs .set-sec label { display: grid; gap: 4px; font-size: 14px; color: var(--mut); }
+.rs .set-sec input, .rs .set-sec textarea { background: var(--c2); border: 1px solid var(--ln2); border-radius: 8px; color: var(--ink); padding: 8px 10px; min-height: 40px; }
+.rs .set-row { display: flex; flex-wrap: wrap; align-items: flex-end; gap: 12px; }
+.rs .set-list { list-style: none; padding: 0; margin: 0 0 12px; display: grid; gap: 8px; }
+.rs .set-list li { display: flex; flex-wrap: wrap; align-items: center; gap: 12px; }
+.rs .set-btn { min-height: 40px; padding: 0 14px; border: 1px solid var(--ln2); border-radius: 8px; background: var(--c2); color: var(--ink); }
+.rs .set-btn:hover:not(:disabled) { border-color: var(--acc); }
+.rs .set-btn:disabled { opacity: .5; cursor: not-allowed; }
+.rs .set-btn-danger { border-color: #b3261e; color: #ff8a80; }
+.rs .set-danger { border-color: #5c1f1b; }
+.rs .set-ok { color: var(--acc); font-size: 14px; }
+.rs .set-err { color: #ff8a80; font-size: 14px; }
+.rs .set-warn { margin-top: 12px; padding: 12px; border: 1px solid #b3261e; border-radius: 8px; display: flex; flex-wrap: wrap; gap: 12px; align-items: center; }
+.rs .set-note { font-size: 14px; margin-bottom: 12px; }
+/* ===== /settings tab ===== */
