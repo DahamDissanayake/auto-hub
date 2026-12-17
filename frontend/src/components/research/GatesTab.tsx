@@ -10,8 +10,7 @@ const LABEL = { passed: 'Passed', next: 'Next gate', waiting: 'Waiting' } as con
 
 export default function GatesTab({ project }: { project: ProjectDetail }) {
   const [edit, setEdit] = useState<{ gate?: ResearchGate } | null>(null)
-  const gates = [...project.gates].sort((a, b) =>
-    (a.date ?? '9999').localeCompare(b.date ?? '9999') || a.code.localeCompare(b.code))
+  const gates = project.gates
   const drawer = edit && (
     <EditDrawer title={edit.gate ? `Edit ${edit.gate.code}` : 'Add gate'} onClose={() => setEdit(null)}>
       <GateForm key={edit.gate?.id ?? 'new'} project={project} gate={edit.gate} onDone={() => setEdit(null)} />

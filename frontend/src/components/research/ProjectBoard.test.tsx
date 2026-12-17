@@ -30,6 +30,22 @@ describe('BoardHeader', () => {
   })
 })
 
+describe('ProjectBoard refresh errors', () => {
+  beforeEach(() => { query = ''; detail.data = project; detail.err = null })
+  it('keeps the stale board with a status banner when refetch fails', () => {
+    detail.err = new Error('net')
+    render(<ProjectBoard projectId="a" />)
+    expect(screen.getByRole('status')).toHaveTextContent('Could not refresh. Showing last loaded data.')
+    expect(screen.getByRole('tab', { name: 'Tasks' })).toBeInTheDocument()
+  })
+  it('shows the full error screen only when there is no project', () => {
+    detail.data = null; detail.err = new Error('net')
+    render(<ProjectBoard projectId="a" />)
+    expect(screen.getByRole('alert')).toHaveTextContent('Could not load project')
+    expect(screen.queryByRole('tab', { name: 'Tasks' })).toBeNull()
+  })
+})
+
 describe('ProjectBoard', () => {
   beforeEach(() => { replace.mockClear(); query = ''; detail.data = project; detail.err = null })
   it('renders the five tabs plus Settings and switches panel on click', () => {

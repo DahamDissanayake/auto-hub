@@ -11,6 +11,11 @@ describe('AuthImage', () => {
     ;(URL as any).revokeObjectURL = vi.fn()
     ;(api.get as any).mockResolvedValue({ data: new Blob(['a']) })
   })
+  it('shows a placeholder when the image fails to load', async () => {
+    ;(api.get as any).mockRejectedValue(new Error('x'))
+    render(<AuthImage imageId="i2" alt="pic" />)
+    expect(await screen.findByLabelText('Image failed to load')).toBeInTheDocument()
+  })
   it('shows blob url and revokes on unmount', async () => {
     const { unmount } = render(<AuthImage imageId="i1" alt="pic" />)
     const img = await waitFor(() => screen.getByAltText('pic'))
