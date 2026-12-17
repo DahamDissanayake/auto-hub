@@ -62,7 +62,11 @@ export function gateStatuses(
 }
 
 export function projectStats(
-  project: { startDate: string; deadlineDate: string | null },
+  project: {
+    startDate: string;
+    endDate: string | null;
+    deadlineDate: string | null;
+  },
   tasks: TaskLite[],
   gates: { code: string }[],
   today: Date,
@@ -70,8 +74,8 @@ export function projectStats(
   const start = utcDay(project.startDate);
   const t0 = todayUtc(today);
   const maxEnd = tasks.reduce((m, x) => Math.max(m, x.weekEnd || 0), 0);
-  const totalWeeks = project.deadlineDate
-    ? Math.max(1, Math.ceil((utcDay(project.deadlineDate) - start) / WEEK))
+  const totalWeeks = project.endDate
+    ? Math.max(1, Math.ceil((utcDay(project.endDate) - start) / WEEK))
     : Math.max(1, maxEnd);
   const raw = Math.floor((t0 - start) / WEEK) + 1;
   const currentWeek = Math.min(totalWeeks, Math.max(1, raw));
