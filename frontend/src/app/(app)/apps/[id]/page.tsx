@@ -4,6 +4,7 @@ import TerminalPage from '../../terminal/page'
 import DockerMonitorPage from '../../docker/page'
 import FilesPage from '../../files/page'
 import MailsDashboard from '../../mails/page'
+import ResearchPage from '../../research/page'
 import AppVisitRecorder from './AppVisitRecorder'
 
 const INTERNAL_PAGES: Record<string, React.ComponentType> = {
@@ -11,6 +12,7 @@ const INTERNAL_PAGES: Record<string, React.ComponentType> = {
   'docker-monitor': DockerMonitorPage as React.ComponentType,
   'files': FilesPage as React.ComponentType,
   'mails': MailsDashboard as React.ComponentType,
+  'research': ResearchPage as React.ComponentType,
 }
 
 export default function AppPage({ params }: { params: { id: string } }) {
