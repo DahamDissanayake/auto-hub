@@ -8,9 +8,9 @@ vi.mock('next/navigation', () => ({
   useSearchParams: () => new URLSearchParams(query),
   usePathname: () => '/research',
 }))
-const detail: any = { data: null }
+const detail: any = { data: null, err: null }
 vi.mock('@/lib/hooks/useResearch', () => ({
-  useProject: () => ({ data: detail.data, isLoading: false }),
+  useProject: () => ({ data: detail.data, isLoading: false, isError: !!detail.err, error: detail.err, refetch: vi.fn() }),
 }))
 import ProjectBoard from './ProjectBoard'
 import BoardHeader from './BoardHeader'
@@ -31,7 +31,7 @@ describe('BoardHeader', () => {
 })
 
 describe('ProjectBoard', () => {
-  beforeEach(() => { replace.mockClear(); query = ''; detail.data = project })
+  beforeEach(() => { replace.mockClear(); query = ''; detail.data = project; detail.err = null })
   it('renders the five tabs plus Settings and switches panel on click', () => {
     render(<ProjectBoard projectId="a" />)
     for (const n of ['Timeline', 'Tasks', 'Gates', 'Decisions', 'Test suites', 'Settings'])
@@ -48,5 +48,15 @@ describe('ProjectBoard', () => {
     query = 'tab=bogus'
     render(<ProjectBoard projectId="a" />)
     expect(screen.getByTestId('tab-placeholder')).toHaveTextContent('Timeline')
+  })
+  it('distinguishes 404 from other load errors', () => {
+    detail.data = undefined; detail.err = { response: { status: 404 } }
+    const { unmount } = render(<ProjectBoard projectId="a" />)
+    expect(screen.getByText('Project not found')).toBeInTheDocument()
+    unmount()
+    detail.err = { response: { status: 500 } }
+    render(<ProjectBoard projectId="a" />)
+    expect(screen.getByText(/Could not load project/)).toBeInTheDocument()
+    expect(screen.getByRole('button', { name: 'Retry' })).toBeInTheDocument()
   })
 })

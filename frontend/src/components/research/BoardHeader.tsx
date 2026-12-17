@@ -16,7 +16,7 @@ export default function BoardHeader({ project }: { project: ProjectDetail }) {
         <div className="stat"><b>{done} / {total}</b><span>tasks done</span></div>
         <div className="stat"><b>Week {s.currentWeek} of {s.totalWeeks}</b><span>current week</span></div>
         <div className="stat"><b>{s.nextGate ?? '-'}</b><span>next gate</span></div>
-        <div className="stat"><b>{dl == null ? '-' : dl}</b><span>{project.deadlineLabel ?? 'days to deadline'}</span></div>
+        <div className="stat"><b>{dl == null ? '-' : dl}</b><span>{project.deadlineLabel ? `days to ${project.deadlineLabel}` : 'days to deadline'}</span></div>
       </div>
       <div className="prog"><div className="bar"><i style={{ width: `${percent}%` }} /></div><span>{percent}%</span></div>
     </header>

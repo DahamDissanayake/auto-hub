@@ -1,14 +1,14 @@
 import { describe, it, expect, vi } from 'vitest'
-import { render, screen } from '@testing-library/react'
+import { render, screen, fireEvent } from '@testing-library/react'
 
 const push = vi.fn()
 vi.mock('next/navigation', () => ({
   useRouter: () => ({ push, replace: push }),
   useSearchParams: () => new URLSearchParams(),
 }))
-const projects: any = { data: [] }
+const projects: any = { data: [], isError: false }
 vi.mock('@/lib/hooks/useResearch', () => ({
-  useProjects: () => ({ data: projects.data, isLoading: false }),
+  useProjects: () => ({ data: projects.data, isLoading: false, isError: projects.isError }),
   useResearchActions: () => ({
     createProject: { mutateAsync: vi.fn(), isPending: false },
     importReflexVla: { mutateAsync: vi.fn(), isPending: false },
@@ -28,6 +28,24 @@ describe('ProjectList', () => {
     unmount()
     projects.data = [p('reflex-vla')]
     render(<ProjectList onOpen={vi.fn()} />)
+    expect(screen.queryByRole('button', { name: /Import Reflex-VLA/ })).toBeNull()
+  })
+  it('validates name and dates inline', () => {
+    projects.data = []; projects.isError = false
+    render(<ProjectList onOpen={vi.fn()} />)
+    fireEvent.change(screen.getByLabelText('Name'), { target: { value: '   ' } })
+    fireEvent.submit(screen.getByRole('form', { name: 'New project' }))
+    expect(screen.getByRole('alert')).toHaveTextContent('Name is required')
+    fireEvent.change(screen.getByLabelText('Name'), { target: { value: 'X' } })
+    fireEvent.change(screen.getByLabelText('Start'), { target: { value: '2026-02-01' } })
+    fireEvent.change(screen.getByLabelText('End'), { target: { value: '2026-01-01' } })
+    fireEvent.submit(screen.getByRole('form', { name: 'New project' }))
+    expect(screen.getByRole('alert')).toHaveTextContent('End date')
+  })
+  it('shows a fetch error and no Import button', () => {
+    projects.data = []; projects.isError = true
+    render(<ProjectList onOpen={vi.fn()} />)
+    expect(screen.getByRole('alert')).toHaveTextContent('Could not load projects')
     expect(screen.queryByRole('button', { name: /Import Reflex-VLA/ })).toBeNull()
   })
 })
