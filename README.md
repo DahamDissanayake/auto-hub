@@ -12,6 +12,7 @@ A self-hosted personal automation OS built for Raspberry Pi 5. AutoHub bundles a
 - **Docker Manager** — list all containers, start / stop / restart individual services or the whole stack, run a network speed test
 - **n8n Workflows** — browse, activate, and deactivate n8n automation workflows from the AutoHub UI
 - **File Manager** — browse and manage files across home, workspace, and data volumes
+- **Research** — archive of research projects (boards, tasks, threaded notes with images); projects can be paired to their own public subdomain served read-only by `research-site`
 - **Calendar** — view scheduled jobs in a calendar layout
 - **Settings** — timezone configuration, session & device management, full login history
 - **Authentication** — two-step login (password + OTP via Telegram), device trust (permanent devices skip OTP), rolling JWT sessions, Redis-backed refresh tokens
@@ -31,6 +32,8 @@ Browser
               ├─► /files-api/   → Files service
               ├─► /mails-api/   → Mails service
               └─► /             → Frontend (Next.js)
+        └─► <research hostname> → research-site (Next.js, :3000) → Backend public routes
+              (paired per project; routed by Coolify's proxy, NOT through the AutoHub nginx)
 
 Public HTTPS via the tunnel, no port-forwarding. cloudflared and the AutoHub
 stack both run as Coolify resources.
@@ -45,6 +48,7 @@ stack both run as Coolify resources.
 | `n8n` | n8nio/n8n | Workflow automation |
 | `backend` | `./backend` | NestJS REST API |
 | `frontend` | `./frontend` | Next.js 14 app |
+| `research-site` | `./research-site` | Public read-only research site (Next.js, port 3000, no published ports) |
 | `terminal` | `./terminal` | WebSocket PTY server |
 | `files` | `./files` | File browser API |
 | `mails` | `./mails` | Mail app API (SQLite) |
@@ -153,6 +157,7 @@ Copy `.env.example` to `.env` and set each value before starting the stack.
 | `TELEGRAM_BOT_TOKEN` | Optional | Bot token from @BotFather — enables OTP and plugin notifications |
 | `TELEGRAM_CHAT_ID` | Optional | Your Telegram chat ID — required when bot token is set |
 | `N8N_API_KEY` | Optional | n8n API key — enables workflow management from AutoHub |
+| `RESEARCH_SITE_KEY` | Yes (for research site) | Shared secret between `backend` and `research-site`; must be the same value for both. Generate with `openssl rand -hex 32`. Without it the backend rejects public research requests (401) |
 | `GH_TOKEN` | Optional | GitHub PAT — used by the terminal for authenticated git operations |
 
 ---
@@ -252,6 +257,32 @@ The Pi runs **Coolify**; AutoHub and `cloudflared` are Coolify resources.
 
 ---
 
+## Pairing a subdomain to a research project
+
+Each research project can be served publicly on its own hostname by the `research-site`
+service. Traffic goes Cloudflare Tunnel, then Coolify's proxy, then `research-site` directly;
+it does not pass through the AutoHub nginx. Steps (deploys here are manual, Coolify is not
+git-connected, so the `research-site` resource and its env must be set up by hand):
+
+1. **AutoHub:** open Research > the project > Settings > Subdomains and add the hostname
+   (e.g. `reflex.yourdomain.com`).
+2. **Cloudflare DNS:** add a CNAME for that hostname pointing at the existing tunnel
+   (`<tunnel-id>.cfargotunnel.com`, proxied).
+3. **Cloudflare tunnel:** add a public hostname for it pointing to the Coolify proxy, the same
+   target as the other AutoHub hostnames (HTTP, `localhost:80`, HTTP Host Header set to the full hostname).
+4. **Coolify:** add the hostname as a domain on the `research-site` resource (port 3000, SSL off
+   as the Cloudflare edge terminates TLS).
+5. **Coolify env:** set `RESEARCH_SITE_KEY` for the stack (same value for `backend` and
+   `research-site`), then redeploy both.
+6. **AutoHub:** set the project's visibility to **public**.
+
+What visitors can see: the project board, tasks and their threads (including images), read-only.
+They cannot edit anything, and admin-only data and the AutoHub app itself are not reachable
+from the research hostname. Hidden projects return 404 ("Nothing here"), as does any hostname
+not paired to a public project. Public backend routes require the key; requests without it get 401.
+
+---
+
 ## Day-to-day commands
 
 Container names are Coolify-generated (`nginx-<uuid>-<n>`, …); use `docker` directly or the
@@ -318,6 +349,7 @@ auto-hub/
 ├── backend/          # NestJS API (auth, plugins, docker, n8n, scheduler, …)
 ├── frontend/         # Next.js 14 app
 ├── terminal/         # WebSocket PTY server + Claude Code profile manager
+├── research-site/    # Public read-only research site (Next.js standalone)
 ├── files/            # File browser API
 ├── nginx/            # Dockerfile + nginx.conf (htpasswd generated at build)
 ├── dev-logs/         # Setup guides and test notes
