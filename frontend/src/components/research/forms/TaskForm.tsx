@@ -2,7 +2,7 @@
 import { useState, type FormEvent } from 'react'
 import { useResearchActions } from '@/lib/hooks/useResearch'
 import type { ProjectDetail, ResearchTask } from '@/lib/research/types'
-import { Field, FormActions, MultiSelect, parseLines, toApiErr } from './common'
+import { CodeField, Field, FormActions, MultiSelect, parseLines, taskDeleteWarning, toApiErr, withoutCode } from './common'
 
 interface Props { project: ProjectDetail; task?: ResearchTask; defaultPhaseId?: string | null; onDone: () => void }
 
@@ -56,7 +56,7 @@ export default function TaskForm({ project, task, defaultPhaseId, onDone }: Prop
         if (a.status === 409) setErrs({ code: a.message }); else setFormErr(a.message)
       },
     }
-    if (task) update.mutate({ kind: 'tasks', id: task.id, body }, opts)
+    if (task) update.mutate({ kind: 'tasks', id: task.id, body: withoutCode(body) }, opts)
     else create.mutate({ projectId: project.id, kind: 'tasks', body }, opts)
   }
 
@@ -70,7 +70,7 @@ export default function TaskForm({ project, task, defaultPhaseId, onDone }: Prop
 
   return (
     <form className="ef" onSubmit={submit} noValidate>
-      <Field label="Code" error={errs.code}>{(p) => <input {...p} value={code} onChange={(e) => setCode(e.target.value)} />}</Field>
+      <CodeField value={code} onChange={setCode} error={errs.code} locked={!!task} />
       <Field label="Title" error={errs.title}>{(p) => <input {...p} value={title} onChange={(e) => setTitle(e.target.value)} />}</Field>
       <Field label="Phase">{(p) => (
         <select {...p} value={phaseId} onChange={(e) => setPhaseId(e.target.value)}>
@@ -95,7 +95,7 @@ export default function TaskForm({ project, task, defaultPhaseId, onDone }: Prop
       <Field label="Tests">{(p) => <textarea {...p} rows={3} value={tests} onChange={(e) => setTests(e.target.value)} />}</Field>
       <Field label="Done when">{(p) => <textarea {...p} rows={3} value={doneWhen} onChange={(e) => setDoneWhen(e.target.value)} />}</Field>
       <FormActions onCancel={onDone} onDelete={del} busy={busy} error={formErr}
-        warning="Delete this task? Its thread entries and images are removed too." />
+        warning={task ? taskDeleteWarning(project, task.code) : undefined} />
     </form>
   )
 }

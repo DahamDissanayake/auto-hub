@@ -157,21 +157,25 @@
 /* ===== /tasks tab ===== */
 
 /* ===== edit forms ===== */
-.ef-bar { display: flex; gap: 8px; margin: 8px 0; }
-.ef-btn { font: inherit; font-size: 12px; padding: 4px 10px; border: 1px solid var(--line, #888); background: transparent; color: inherit; border-radius: 6px; cursor: pointer; }
-.edit-drawer { overflow-y: auto; }
-.edit-drawer .dtop h2 { margin: 0; flex: 1; }
-.ef { display: flex; flex-direction: column; gap: 12px; padding: 12px 0; }
-.ef-field { display: flex; flex-direction: column; gap: 4px; }
-.ef-field label, .ef-multi legend { font-size: 12px; opacity: .8; }
-.ef input:not([type=checkbox]), .ef select, .ef textarea { font: inherit; padding: 6px 8px; border: 1px solid var(--line, #888); border-radius: 6px; background: transparent; color: inherit; }
-.ef [aria-invalid=true] { border-color: #d33; }
-.ef-row { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; }
-.ef-multi { display: flex; flex-wrap: wrap; gap: 6px 12px; border: 1px solid var(--line, #888); border-radius: 6px; padding: 8px; max-height: 140px; overflow-y: auto; }
-.ef-multi label, .ef-check { display: flex; gap: 6px; align-items: center; font-size: 13px; }
-.ef-err { color: #d33; font-size: 12px; margin: 0; }
-.ef-actions { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
-.ef-primary { font-weight: 600; }
-.ef-danger { color: #d33; }
-.ef-confirm { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
+.rs .ef-bar { display: flex; gap: 8px; margin: 8px 0; }
+.rs .ef-btn { font: inherit; font-size: 12px; padding: 4px 10px; border: 1px solid var(--ln2); background: transparent; color: var(--ink); border-radius: 6px; cursor: pointer; }
+.rs .ef-btn:hover { border-color: var(--acc); }
+.rs .edit-drawer { overflow-y: auto; }
+.rs .edit-drawer .dtop h2 { margin: 0; flex: 1; }
+.rs .ef { display: flex; flex-direction: column; gap: 12px; padding: 12px 0; }
+.rs .ef-field { display: flex; flex-direction: column; gap: 4px; }
+.rs .ef-field label, .rs .ef-multi legend { font-size: 12px; color: var(--mut); }
+.rs .ef-help { font-size: 11px; color: var(--mut); }
+.rs .ef input:not([type=checkbox]), .rs .ef select, .rs .ef textarea { font: inherit; padding: 6px 8px; border: 1px solid var(--ln2); border-radius: 6px; background: var(--c2); color: var(--ink); }
+.rs .ef input:disabled { opacity: .6; }
+.rs .ef [aria-invalid=true] { border-color: var(--acc); }
+.rs .ef-row { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; }
+.rs .ef-multi { display: flex; flex-wrap: wrap; gap: 6px 12px; border: 1px solid var(--ln); border-radius: 6px; padding: 8px; max-height: 140px; overflow-y: auto; background: var(--c1); }
+.rs .ef-multi label, .rs .ef-check { display: flex; gap: 6px; align-items: center; font-size: 13px; }
+.rs .ef-err { color: var(--acc); font-size: 12px; margin: 0; }
+.rs .ef-actions { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
+.rs .ef-actions button { font: inherit; padding: 6px 12px; border: 1px solid var(--ln2); border-radius: 6px; background: var(--c2); color: var(--ink); cursor: pointer; }
+.rs .ef-primary { font-weight: 600; }
+.rs .ef-danger { border-color: var(--acc); }
+.rs .ef-confirm { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
 /* ===== /edit forms ===== */

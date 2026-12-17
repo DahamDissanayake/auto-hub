@@ -92,8 +92,8 @@ export default function TasksTab({ project }: { project: ProjectDetail }) {
       {edit && (
         <EditDrawer title={edit.kind === 'phase' ? (edit.phase ? 'Edit phase' : 'Add phase') : (edit.task ? `Edit ${edit.task.code}` : 'Add task')} onClose={() => setEdit(null)}>
           {edit.kind === 'phase'
-            ? <PhaseForm project={project} phase={edit.phase} onDone={() => setEdit(null)} />
-            : <TaskForm project={project} task={edit.task} defaultPhaseId={edit.phaseId} onDone={() => setEdit(null)} />}
+            ? <PhaseForm key={edit.phase?.id ?? 'new'} project={project} phase={edit.phase} onDone={() => setEdit(null)} />
+            : <TaskForm key={edit.task?.id ?? `new-${edit.phaseId ?? ''}`} project={project} task={edit.task} defaultPhaseId={edit.phaseId} onDone={() => setEdit(null)} />}
         </EditDrawer>
       )}
       {orphan.length > 0 && <section className="phase">{renderCards(orphan)}</section>}

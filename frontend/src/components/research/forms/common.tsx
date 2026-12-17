@@ -58,3 +58,34 @@ export function MultiSelect({ legend, options, value, onChange }: { legend: stri
     </fieldset>
   )
 }
+
+export function CodeField({ value, onChange, error, locked }: { value: string; onChange: (v: string) => void; error?: string | null; locked?: boolean }) {
+  return (
+    <Field label="Code" error={error}>{(p) => (
+      <>
+        <input {...p} value={value} disabled={locked} onChange={(e) => onChange(e.target.value)} />
+        {locked && <small className="ef-help">Codes cannot be changed because other items reference them</small>}
+      </>
+    )}</Field>
+  )
+}
+
+export const withoutCode = <T extends { code?: string }>(b: T): Omit<T, 'code'> => { const { code: _c, ...rest } = b; return rest }
+const list = (label: string, codes: string[]) => (codes.length ? ` ${label}: ${codes.join(', ')}.` : '')
+
+export function taskDeleteWarning(project: import('@/lib/research/types').ProjectDetail, code: string): string {
+  return `Delete ${code}?` +
+    list('Tasks depending on it', project.tasks.filter((t) => t.dependsOn.includes(code)).map((t) => t.code)) +
+    list('Gates listing it', project.gates.filter((g) => g.taskCodes.includes(code)).map((g) => g.code)) +
+    list('Decisions listing it', project.decisions.filter((d) => d.taskCodes.includes(code)).map((d) => d.code)) +
+    ' Its thread entries and images are removed too.'
+}
+export function gateDeleteWarning(project: import('@/lib/research/types').ProjectDetail, code: string): string {
+  return `Delete gate ${code}?` +
+    list('Tasks using it', project.tasks.filter((t) => t.gateCode === code).map((t) => t.code)) +
+    list('Phases using it', project.phases.filter((p) => p.gateCode === code).map((p) => p.name))
+}
+export function refDeleteWarning(project: import('@/lib/research/types').ProjectDetail, kind: 'decision' | 'suite', code: string): string {
+  const key = kind === 'decision' ? 'decisionCodes' : 'suiteCodes'
+  return `Delete ${kind} ${code}?` + list('Tasks referencing it', project.tasks.filter((t) => t[key].includes(code)).map((t) => t.code))
+}

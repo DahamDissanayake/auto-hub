@@ -42,7 +42,7 @@ export default function PhaseForm({ project, phase, onDone }: { project: Project
         </select>)}</Field>
       <Field label="Position" error={errs.position}>{(p) => <input {...p} type="number" value={position} onChange={(e) => setPosition(e.target.value)} />}</Field>
       <FormActions onCancel={onDone} onDelete={del} busy={busy} error={formErr}
-        warning="Delete this phase? Its tasks are kept but become unphased. Deleting a task removes its thread entries and images too." />
+        warning={phase ? `Delete phase ${phase.name}? Its ${project.tasks.filter((t) => t.phaseId === phase.id).length} task(s) become unphased.` : undefined} />
     </form>
   )
 }

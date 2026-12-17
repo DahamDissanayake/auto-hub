@@ -34,7 +34,7 @@ export default function DecisionsTab({ project }: { project: ProjectDetail }) {
   const [edit, setEdit] = useState<{ decision?: ResearchDecision } | null>(null)
   const drawer = edit && (
     <EditDrawer title={edit.decision ? `Edit ${edit.decision.code}` : 'Add decision'} onClose={() => setEdit(null)}>
-      <DecisionForm project={project} decision={edit.decision} onDone={() => setEdit(null)} />
+      <DecisionForm key={edit.decision?.id ?? 'new'} project={project} decision={edit.decision} onDone={() => setEdit(null)} />
     </EditDrawer>
   )
   const bar = <div className="ef-bar"><button type="button" className="ef-btn" onClick={() => setEdit({})}>Add decision</button></div>

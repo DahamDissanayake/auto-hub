@@ -14,7 +14,7 @@ export default function GatesTab({ project }: { project: ProjectDetail }) {
     (a.date ?? '9999').localeCompare(b.date ?? '9999') || a.code.localeCompare(b.code))
   const drawer = edit && (
     <EditDrawer title={edit.gate ? `Edit ${edit.gate.code}` : 'Add gate'} onClose={() => setEdit(null)}>
-      <GateForm project={project} gate={edit.gate} onDone={() => setEdit(null)} />
+      <GateForm key={edit.gate?.id ?? 'new'} project={project} gate={edit.gate} onDone={() => setEdit(null)} />
     </EditDrawer>
   )
   const bar = <div className="ef-bar"><button type="button" className="ef-btn" onClick={() => setEdit({})}>Add gate</button></div>

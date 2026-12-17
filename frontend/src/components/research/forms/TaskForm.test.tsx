@@ -13,7 +13,7 @@ const mk = (code: string, o: any = {}) => ({ id: 'id-' + code, projectId: 'p', p
   weekStart: 1, weekEnd: 2, effortDays: 1, critical: false, twoPerson: false, steps: [], tests: '', doneWhen: '', gateCode: null,
   decisionCodes: [], suiteCodes: [], done: false, doneAt: null, ...o })
 const project: any = {
-  id: 'p', gates: [{ id: 'g1', code: 'G1' }],
+  id: 'p', gates: [{ id: 'g1', code: 'G1', taskCodes: [] }], decisions: [], suites: [],
   phases: [{ id: 'ph1', position: 1, name: 'One', week: null, lede: '', gateCode: null }],
   tasks: [mk('T1'), mk('T2')],
 }

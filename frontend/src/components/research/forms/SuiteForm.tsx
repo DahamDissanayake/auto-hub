@@ -2,7 +2,7 @@
 import { useState, type FormEvent } from 'react'
 import { useResearchActions } from '@/lib/hooks/useResearch'
 import type { ProjectDetail, ResearchSuite } from '@/lib/research/types'
-import { Field, FormActions, toApiErr } from './common'
+import { CodeField, Field, FormActions, refDeleteWarning, toApiErr, withoutCode } from './common'
 
 export default function SuiteForm({ project, suite, onDone }: { project: ProjectDetail; suite?: ResearchSuite; onDone: () => void }) {
   const { create, update, remove } = useResearchActions()
@@ -32,19 +32,19 @@ export default function SuiteForm({ project, suite, onDone }: { project: Project
     if (Object.keys(er).length) return
     const body = { code: code.trim(), title: title.trim(), covers, measured, passLine, runs }
     setBusy(true); setFormErr(null)
-    if (suite) update.mutate({ kind: 'suites', id: suite.id, body }, opts)
+    if (suite) update.mutate({ kind: 'suites', id: suite.id, body: withoutCode(body) }, opts)
     else create.mutate({ projectId: project.id, kind: 'suites', body }, opts)
   }
   const del = suite ? () => { setBusy(true); remove.mutate({ kind: 'suites', id: suite.id }, { ...opts, onError: (e: unknown) => { setBusy(false); setFormErr(toApiErr(e).message) } }) } : undefined
   return (
     <form className="ef" onSubmit={submit} noValidate>
-      <Field label="Code" error={errs.code}>{(p) => <input {...p} value={code} onChange={(e) => setCode(e.target.value)} />}</Field>
+      <CodeField value={code} onChange={setCode} error={errs.code} locked={!!suite} />
       <Field label="Title" error={errs.title}>{(p) => <input {...p} value={title} onChange={(e) => setTitle(e.target.value)} />}</Field>
       <Field label="Covers">{(p) => <textarea {...p} rows={2} value={covers} onChange={(e) => setCovers(e.target.value)} />}</Field>
       <Field label="How measured">{(p) => <textarea {...p} rows={2} value={measured} onChange={(e) => setMeasured(e.target.value)} />}</Field>
       <Field label="Pass line">{(p) => <textarea {...p} rows={2} value={passLine} onChange={(e) => setPassLine(e.target.value)} />}</Field>
       <Field label="When it runs">{(p) => <textarea {...p} rows={2} value={runs} onChange={(e) => setRuns(e.target.value)} />}</Field>
-      <FormActions onCancel={onDone} onDelete={del} busy={busy} error={formErr} warning="Delete this test suite?" />
+      <FormActions onCancel={onDone} onDelete={del} busy={busy} error={formErr} warning={suite ? refDeleteWarning(project, 'suite', suite.code) : undefined} />
     </form>
   )
 }
