@@ -13,6 +13,7 @@ COPY --from=builder --chown=node:node /app/.next/static ./.next/static
 COPY --from=builder --chown=node:node /app/public ./public
 ENV NODE_ENV=production
 ENV PORT=3000
+ENV HOSTNAME=0.0.0.0
 USER node
 EXPOSE 3000
 ENTRYPOINT ["dumb-init", "--"]

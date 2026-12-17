@@ -12,7 +12,7 @@ import SuitesTab from '@/components/SuitesTab'
 import TaskDrawer from '@/components/TaskDrawer'
 import { one, qs, type SP } from '@/components/links'
 
-export const revalidate = 30
+export const revalidate = 0
 
 export default async function Page({ searchParams }: { searchParams: SP }) {
   const host = resolveHost(headers())

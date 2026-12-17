@@ -11,7 +11,7 @@ const keyHeaders = (): Record<string, string> => ({ 'X-Research-Site-Key': proce
 
 export async function fetchByHost(host: string): Promise<PublicProject | null> {
   try {
-    const r = await fetch(`${base()}/by-host?host=${encodeURIComponent(host)}`, { headers: keyHeaders(), signal: AbortSignal.timeout(TIMEOUT_MS), next: { revalidate: 30 } } as RequestInit)
+    const r = await fetch(`${base()}/by-host?host=${encodeURIComponent(host)}`, { headers: keyHeaders(), signal: AbortSignal.timeout(TIMEOUT_MS), cache: 'no-store' })
     return r.status === 200 ? ((await r.json()) as PublicProject) : null
   } catch { return null }
 }
