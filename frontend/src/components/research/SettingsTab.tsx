@@ -8,11 +8,11 @@ import { VisibilitySection, DangerSection } from './VisibilityDangerSections'
 export default function SettingsTab({ project }: { project: ProjectDetail }) {
   return (
     <div className="set-tab" key={project.id}>
-      <DetailsSection key={project.id} project={project} />
-      <ResourcesSection key={project.id} project={project} />
-      <DomainsSection key={project.id} project={project} />
-      <VisibilitySection key={project.id} project={project} />
-      <DangerSection key={project.id} project={project} />
+      <DetailsSection project={project} />
+      <ResourcesSection project={project} />
+      <DomainsSection project={project} />
+      <VisibilitySection project={project} />
+      <DangerSection project={project} />
     </div>
   )
 }
