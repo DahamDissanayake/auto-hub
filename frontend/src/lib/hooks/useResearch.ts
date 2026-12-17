@@ -25,24 +25,24 @@ export function useThread(taskId: string | null | undefined) {
 export function useResearchActions() {
   const qc = useQueryClient()
   const all = () => qc.invalidateQueries({ queryKey: ['research'] })
-  const m = <V,>(fn: (v: V) => Promise<unknown>) => useMutation<unknown, unknown, V>({ mutationFn: fn, onSuccess: all })
+  const useM = <V,>(fn: (v: V) => Promise<unknown>) => useMutation<unknown, unknown, V>({ mutationFn: fn, onSuccess: all })
   return {
-    createProject: m((v: ProjectInput) => researchApi.createProject(v)),
-    updateProject: m((v: { id: string; body: Partial<ProjectInput> }) => researchApi.updateProject(v.id, v.body)),
-    deleteProject: m((id: string) => researchApi.deleteProject(id)),
-    addResource: m((v: { id: string; label: string; url: string }) => researchApi.addResource(v.id, { label: v.label, url: v.url })),
-    removeResource: m((v: { id: string; rid: string }) => researchApi.removeResource(v.id, v.rid)),
-    addDomain: m((v: { id: string; hostname: string }) => researchApi.addDomain(v.id, v.hostname)),
-    removeDomain: m((v: { id: string; did: string }) => researchApi.removeDomain(v.id, v.did)),
-    create: m((v: { projectId: string; kind: Kind; body: unknown }) => researchApi.create(v.projectId, v.kind, v.body)),
-    update: m((v: { kind: Kind; id: string; body: unknown }) => researchApi.update(v.kind, v.id, v.body)),
-    remove: m((v: { kind: Kind; id: string }) => researchApi.remove(v.kind, v.id)),
-    setDone: m((v: { id: string; done: boolean }) => researchApi.setDone(v.id, v.done)),
-    setChoice: m((v: { id: string; chosen: string | null; notes?: string }) => researchApi.setChoice(v.id, v.chosen, v.notes)),
-    postEntry: m((v: { taskId: string; body: string; images?: File[] }) => researchApi.postEntry(v.taskId, v.body, v.images)),
-    editEntry: m((v: { id: string; body: string }) => researchApi.editEntry(v.id, v.body)),
-    hideEntry: m((v: { id: string; hidden: boolean }) => researchApi.hideEntry(v.id, v.hidden)),
-    deleteEntry: m((id: string) => researchApi.deleteEntry(id)),
-    importReflexVla: m((_: void) => researchApi.importReflexVla()),
+    createProject: useM((v: ProjectInput) => researchApi.createProject(v)),
+    updateProject: useM((v: { id: string; body: Partial<ProjectInput> }) => researchApi.updateProject(v.id, v.body)),
+    deleteProject: useM((id: string) => researchApi.deleteProject(id)),
+    addResource: useM((v: { id: string; label: string; url: string }) => researchApi.addResource(v.id, { label: v.label, url: v.url })),
+    removeResource: useM((v: { id: string; rid: string }) => researchApi.removeResource(v.id, v.rid)),
+    addDomain: useM((v: { id: string; hostname: string }) => researchApi.addDomain(v.id, v.hostname)),
+    removeDomain: useM((v: { id: string; did: string }) => researchApi.removeDomain(v.id, v.did)),
+    create: useM((v: { projectId: string; kind: Kind; body: unknown }) => researchApi.create(v.projectId, v.kind, v.body)),
+    update: useM((v: { kind: Kind; id: string; body: unknown }) => researchApi.update(v.kind, v.id, v.body)),
+    remove: useM((v: { kind: Kind; id: string }) => researchApi.remove(v.kind, v.id)),
+    setDone: useM((v: { id: string; done: boolean }) => researchApi.setDone(v.id, v.done)),
+    setChoice: useM((v: { id: string; chosen: string | null; notes?: string }) => researchApi.setChoice(v.id, v.chosen, v.notes)),
+    postEntry: useM((v: { taskId: string; body: string; images?: File[] }) => researchApi.postEntry(v.taskId, v.body, v.images)),
+    editEntry: useM((v: { id: string; body: string }) => researchApi.editEntry(v.id, v.body)),
+    hideEntry: useM((v: { id: string; hidden: boolean }) => researchApi.hideEntry(v.id, v.hidden)),
+    deleteEntry: useM((id: string) => researchApi.deleteEntry(id)),
+    importReflexVla: useM((_: void) => researchApi.importReflexVla()),
   }
 }
