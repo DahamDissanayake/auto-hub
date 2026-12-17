@@ -36,3 +36,24 @@
 .rs a:focus-visible, .rs button:focus-visible, .rs input:focus-visible, .rs select:focus-visible, .rs textarea:focus-visible, .rs [role="tab"]:focus-visible {
   outline: 2px solid var(--acc); outline-offset: 2px;
 }
+
+/* ===== gates decisions suites ===== */
+.rs .gates, .rs .xs, .rs .sus { display: grid; gap: 12px; padding: 18px max(5vw, 16px); }
+.rs .gates { grid-template-columns: repeat(auto-fill, minmax(min(100%, 250px), 1fr)); }
+.rs .xs { grid-template-columns: repeat(auto-fill, minmax(min(100%, 340px), 1fr)); }
+.rs .sus { grid-template-columns: repeat(auto-fill, minmax(min(100%, 300px), 1fr)); }
+.rs .gcard, .rs .xc, .rs .sc { background: var(--c1); border: 1px solid var(--ln); border-radius: 16px; padding: 16px; display: flex; flex-direction: column; gap: 8px; overflow-wrap: anywhere; min-width: 0; }
+.rs .gcard.ok { border-color: var(--ink); } .rs .gcard.nx { border-color: var(--acc); }
+.rs .gh { display: flex; align-items: baseline; gap: 10px; flex-wrap: wrap; } .rs .gh b { font-size: 24px; font-weight: 600; } .rs .gh span { margin-left: auto; font-size: 13px; color: var(--mut); }
+.rs .gcard .gst { font-size: 14px; font-weight: 500; } .rs .gcard.nx .gst { color: var(--acc); }
+.rs .gcard p { margin: 0; font-size: 15px; } .rs .gcard .fb { color: var(--mut); font-size: 14px; }
+.rs .deps { display: flex; flex-wrap: wrap; gap: 6px; }
+.rs .lk { background: none; border: 1px solid var(--ln2); border-radius: 999px; padding: 2px 10px; font-size: 13px; color: var(--ink); cursor: pointer; min-height: 32px; }
+.rs .lk.dn { color: var(--mut); text-decoration: line-through; }
+.rs .xh { display: flex; gap: 10px; align-items: baseline; } .rs .xh b { font-size: 15px; } .rs .xh h3, .rs .sc h3 { margin: 0; font-size: 17px; font-weight: 500; } .rs .sc h3 b { margin-right: 8px; }
+.rs .opts { display: flex; flex-wrap: wrap; gap: 6px; }
+.rs .opt { min-height: 40px; padding: 4px 12px; border: 1px solid var(--ln2); border-radius: 10px; background: none; cursor: pointer; font-size: 14px; color: var(--ink); text-align: left; }
+.rs .opt[aria-pressed="true"] { background: var(--ink); color: #000; border-color: var(--ink); }
+.rs .xc dl, .rs .sc dl { margin: 0; display: grid; gap: 6px; font-size: 15px; } .rs .xc dt, .rs .sc dt { font-size: 13px; color: var(--mut); } .rs .xc dd, .rs .sc dd { margin: 0; }
+.rs .note { min-height: 64px; border: 1px solid var(--ln2); border-radius: 10px; background: #000; padding: 8px 12px; font-size: 16px; color: var(--ink); width: 100%; resize: vertical; }
+/* ===== /gates decisions suites ===== */
