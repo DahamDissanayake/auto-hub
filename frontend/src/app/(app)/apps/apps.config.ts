@@ -41,4 +41,12 @@ export const apps: AppEntry[] = [
     lucideIcon: 'Mail',
     color: '#8b5cf6',
   },
+  {
+    id: 'research',
+    name: 'Research',
+    description: 'Research projects, task threads and an archive of the work.',
+    url: '/research',
+    lucideIcon: 'FlaskConical',
+    color: '#8fb4ff',
+  },
 ]
