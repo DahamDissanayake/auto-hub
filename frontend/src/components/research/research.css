@@ -14,3 +14,21 @@
 .rs .rs-dim { color: var(--dim); }
 .rs .rs-acc { color: var(--acc); }
 .rs .rs-mono { font-family: 'Geist Mono', ui-monospace, monospace; }
+
+/* Board shell (from Reflex-VLA task board) */
+.rs .board-head { padding: 28px max(5vw, 16px) 0; }
+.rs .bar { height: 6px; background: var(--c2); border-radius: 3px; overflow: hidden; }
+.rs .bar i { display: block; height: 100%; background: var(--ink); border-radius: 3px; }
+.rs .stats { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 16px; margin: 28px 0 16px; }
+.rs .stat { border-top: 1px solid var(--ln2); padding-top: 10px; }
+.rs .stat b { display: block; font-size: clamp(22px, 3vw, 32px); font-weight: 600; line-height: 1.1; }
+.rs .stat span { color: var(--mut); font-size: 14px; }
+.rs .prog { display: flex; align-items: center; gap: 12px; font-size: 14px; color: var(--mut); margin-bottom: 16px; }
+.rs .prog .bar { flex: 1; }
+.rs .phase-art { margin-top: 16px; max-height: 200px; overflow: hidden; }
+@media (max-width: 560px) { .rs .stats { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+.rs .nav { position: sticky; top: 0; z-index: 5; background: rgba(0,0,0,.9); border-block: 1px solid var(--ln); backdrop-filter: blur(8px); }
+.rs .nav .wrap { display: flex; align-items: center; gap: 8px; padding-inline: max(5vw, 16px); }
+.rs .nav .scroll { display: flex; gap: 4px; flex: 1; overflow-x: auto; }
+.rs .nav a { flex: none; text-decoration: none; color: var(--mut); padding: 0 12px; min-height: 48px; display: flex; align-items: center; font-size: 15px; border-radius: 8px; }
+.rs .nav a:hover { color: var(--ink); background: var(--c2); }

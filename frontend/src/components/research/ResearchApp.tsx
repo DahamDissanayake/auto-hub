@@ -1,11 +1,23 @@
 'use client'
 import './research.css'
+import { useRouter, useSearchParams } from 'next/navigation'
+import ProjectList from './ProjectList'
+import ProjectBoard from './ProjectBoard'
 
 export default function ResearchApp() {
+  const router = useRouter()
+  const params = useSearchParams()
+  const projectId = params.get('project')
   return (
-    <div className="rs p-6">
-      <h1 className="text-xl font-semibold">Research</h1>
-      <p className="rs-muted mt-2">Projects load here.</p>
+    <div className="rs">
+      {projectId ? (
+        <>
+          <button className="rs-muted px-6 pt-4" onClick={() => router.push('/research')}>&larr; All projects</button>
+          <ProjectBoard projectId={projectId} />
+        </>
+      ) : (
+        <ProjectList onOpen={(id) => router.push(`/research?project=${id}`)} />
+      )}
     </div>
   )
 }
