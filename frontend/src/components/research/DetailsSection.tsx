@@ -12,7 +12,7 @@ export default function DetailsSection({ project }: { project: ProjectDetail }) 
     repoUrl: project.repoUrl ?? '',
   })
   const [msg, setMsg] = useState<{ ok: boolean; text: string } | null>(null)
-  const set = (k: keyof typeof f) => (e: { target: { value: string } }) => setF({ ...f, [k]: e.target.value })
+  const set = (k: keyof typeof f) => (e: { target: { value: string } }) => { setF({ ...f, [k]: e.target.value }); setMsg(null) }
 
   async function save(e: React.FormEvent) {
     e.preventDefault()

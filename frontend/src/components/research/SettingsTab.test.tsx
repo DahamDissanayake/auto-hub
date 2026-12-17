@@ -57,4 +57,45 @@ describe('SettingsTab', () => {
     await waitFor(() => expect(acts.deleteProject.mutateAsync).toHaveBeenCalledWith('a'))
     await waitFor(() => expect(replace).toHaveBeenCalledWith('/research?x=1'))
   })
+  it('rerendering with a different project shows the new project values', () => {
+    const { rerender } = render(<SettingsTab project={project} />)
+    rerender(<SettingsTab project={{ ...project, id: 'b', name: 'Other' }} />)
+    expect(screen.getByLabelText('Name')).toHaveValue('Other')
+  })
+  it('rejects a javascript: resource URL', async () => {
+    render(<SettingsTab project={project} />)
+    fireEvent.change(screen.getByLabelText('Label'), { target: { value: 'x' } })
+    fireEvent.change(screen.getByLabelText('URL'), { target: { value: 'javascript:alert(1)' } })
+    fireEvent.click(screen.getByRole('button', { name: 'Add resource' }))
+    expect(await screen.findByText(/http:\/\/ or https:\/\//)).toBeInTheDocument()
+    expect(acts.addResource.mutateAsync).not.toHaveBeenCalled()
+  })
+  it('rejects end before start', async () => {
+    render(<SettingsTab project={project} />)
+    fireEvent.change(screen.getByLabelText('End date'), { target: { value: '2025-01-01' } })
+    fireEvent.click(screen.getByRole('button', { name: 'Save' }))
+    expect(await screen.findByText(/End date must be/)).toBeInTheDocument()
+    expect(acts.updateProject.mutateAsync).not.toHaveBeenCalled()
+  })
+  it('details save sends the expected body', async () => {
+    render(<SettingsTab project={project} />)
+    fireEvent.change(screen.getByLabelText('Name'), { target: { value: ' New ' } })
+    fireEvent.click(screen.getByRole('button', { name: 'Save' }))
+    await waitFor(() => expect(acts.updateProject.mutateAsync).toHaveBeenCalledWith({
+      id: 'a',
+      body: { name: 'New', summary: '', startDate: '2026-01-01', endDate: '2026-02-01', deadlineLabel: null, deadlineDate: null, repoUrl: null },
+    }))
+    expect(await screen.findByText('Saved')).toBeInTheDocument()
+    fireEvent.change(screen.getByLabelText('Name'), { target: { value: 'N2' } })
+    expect(screen.queryByText('Saved')).toBeNull()
+  })
+  it('delete stays disabled for mismatched name and different case', () => {
+    render(<SettingsTab project={project} />)
+    const btn = screen.getByRole('button', { name: 'Delete project' })
+    const input = screen.getByLabelText('Type the project name to confirm')
+    fireEvent.change(input, { target: { value: 'Pro' } })
+    expect(btn).toBeDisabled()
+    fireEvent.change(input, { target: { value: 'proj' } })
+    expect(btn).toBeDisabled()
+  })
 })

@@ -32,13 +32,13 @@ export default function DomainsSection({ project }: { project: ProjectDetail }) 
         {project.domains.map((d) => (
           <li key={d.id}>
             <span className="rs-mono">{d.hostname}</span>
-            <button type="button" className="set-btn" aria-label={`Remove ${d.hostname}`} onClick={() => remove(d.id)}>Remove</button>
+            <button type="button" className="set-btn" aria-label={`Remove ${d.hostname}`} disabled={removeDomain.isPending} onClick={() => remove(d.id)}>Remove</button>
           </li>
         ))}
       </ul>
       <form onSubmit={add} className="set-row">
         <label>Hostname<input value={host} onChange={(e) => setHost(e.target.value)} placeholder="research.example.com" /></label>
-        <button type="submit" className="set-btn">Add subdomain</button>
+        <button type="submit" className="set-btn" disabled={addDomain.isPending}>Add subdomain</button>
       </form>
       {added && <p role="status" className="set-ok">Added <span className="rs-mono">{added}</span></p>}
       {err && <p role="alert" className="set-err">{err}</p>}

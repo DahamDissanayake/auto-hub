@@ -12,8 +12,8 @@ export function VisibilitySection({ project }: { project: ProjectDetail }) {
   const isPublic = project.visibility === 'public'
 
   async function apply(v: 'public' | 'hidden') {
-    try { await updateProject.mutateAsync({ id: project.id, body: { visibility: v } }); setErr(null) } catch (x) { setErr(errMsg(x)) }
     setConfirm(false)
+    try { await updateProject.mutateAsync({ id: project.id, body: { visibility: v } }); setErr(null) } catch (x) { setErr(errMsg(x)) }
   }
   return (
     <section className="rs-card set-sec">
@@ -28,7 +28,7 @@ export function VisibilitySection({ project }: { project: ProjectDetail }) {
       {confirm && (
         <div role="alertdialog" className="set-warn">
           <p>Warning: anyone with the subdomain URL can read this project.</p>
-          <button type="button" className="set-btn" onClick={() => apply('public')}>Make public</button>
+          <button type="button" className="set-btn" disabled={updateProject.isPending} onClick={() => apply('public')}>Make public</button>
           <button type="button" className="set-btn" onClick={() => setConfirm(false)}>Cancel</button>
         </div>
       )}
@@ -59,7 +59,7 @@ export function DangerSection({ project }: { project: ProjectDetail }) {
       <p className="rs-muted">Deleting a project removes all of its data permanently.</p>
       <div className="set-row">
         <label>Type the project name to confirm<input value={typed} onChange={(e) => setTyped(e.target.value)} /></label>
-        <button type="button" className="set-btn set-btn-danger" disabled={typed !== project.name} onClick={del}>Delete project</button>
+        <button type="button" className="set-btn set-btn-danger" disabled={typed !== project.name || deleteProject.isPending} onClick={del}>Delete project</button>
       </div>
       {err && <p role="alert" className="set-err">{err}</p>}
     </section>

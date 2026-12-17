@@ -30,14 +30,14 @@ export default function ResourcesSection({ project }: { project: ProjectDetail }
           <li key={r.id}>
             <a href={r.url} target="_blank" rel="noopener noreferrer">{r.label}</a>
             <span className="rs-dim rs-mono">{r.url}</span>
-            <button type="button" className="set-btn" aria-label={`Remove ${r.label}`} onClick={() => remove(r.id)}>Remove</button>
+            <button type="button" className="set-btn" aria-label={`Remove ${r.label}`} disabled={removeResource.isPending} onClick={() => remove(r.id)}>Remove</button>
           </li>
         ))}
       </ul>
       <form onSubmit={add} className="set-row">
         <label>Label<input value={label} onChange={(e) => setLabel(e.target.value)} /></label>
         <label>URL<input value={url} onChange={(e) => setUrl(e.target.value)} /></label>
-        <button type="submit" className="set-btn">Add resource</button>
+        <button type="submit" className="set-btn" disabled={addResource.isPending}>Add resource</button>
       </form>
       {err && <p role="alert" className="set-err">{err}</p>}
     </section>
