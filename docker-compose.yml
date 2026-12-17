@@ -52,6 +52,8 @@ services:
       TERMINAL_DIRS: /workspace/data,/workspace/github,/workspace/auto-hub
       IR_RX_DEVICE: /dev/lirc1
       IR_TX_DEVICE: /dev/lirc0
+      RESEARCH_DATA_DIR: /data/research
+      RESEARCH_SITE_KEY: ${RESEARCH_SITE_KEY}
     devices:
       - /dev/lirc0:/dev/lirc0
       - /dev/lirc1:/dev/lirc1
@@ -59,6 +61,7 @@ services:
       - /var/run/docker.sock:/var/run/docker.sock
       - /mnt/data:/mnt/data:ro
       - /:/host:ro
+      - research_data:/data/research
     cap_add:
       - SYS_BOOT
     group_add:
@@ -135,3 +138,4 @@ volumes:
   postgres_data:
   n8n_data:
   mails_data:
+  research_data:

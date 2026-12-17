@@ -6,6 +6,8 @@ import { ContentService } from './content.service';
 import { ContentController } from './content.controller';
 import { ImportService } from './import.service';
 import { ImportController } from './import.controller';
+import { ThreadService } from './thread.service';
+import { ThreadController } from './thread.controller';
 import { ImageStorageService } from './image-storage.service';
 import { ResearchSchemaService } from './research-schema.service';
 import { ResearchProject } from './entities/project.entity';
@@ -24,7 +26,7 @@ import { ResearchDomain } from './entities/domain.entity';
     ResearchProject, ResearchPhase, ResearchTask, ResearchGate, ResearchDecision,
     ResearchSuite, ThreadEntry, EntryImage, ResearchResource, ResearchDomain,
   ])],
-  controllers: [ResearchController, ContentController, ImportController],
-  providers: [ResearchSchemaService, ProjectsService, ContentService, ImportService, ImageStorageService],
+  controllers: [ResearchController, ContentController, ImportController, ThreadController],
+  providers: [ResearchSchemaService, ProjectsService, ContentService, ImportService, ThreadService, ImageStorageService],
 })
 export class ResearchModule {}
