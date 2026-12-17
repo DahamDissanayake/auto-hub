@@ -79,6 +79,18 @@ services:
       - backend
     restart: unless-stopped
 
+  # Public read-only research site. No published ports: Coolify's proxy routes the
+  # paired research domains straight to it (port 3000), bypassing the AutoHub nginx.
+  # RESEARCH_SITE_KEY must be the SAME value as on the backend service.
+  research-site:
+    build: ./research-site
+    environment:
+      BACKEND_URL: http://backend:4000
+      RESEARCH_SITE_KEY: ${RESEARCH_SITE_KEY}
+    depends_on:
+      - backend
+    restart: unless-stopped
+
   terminal:
     build: ./terminal
     hostname: autohub
