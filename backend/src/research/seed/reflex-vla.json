@@ -1,0 +1,1758 @@
+{
+ "WS": {
+  "sim": "Sim and RL",
+  "model": "Model training",
+  "robot": "Robot and real data",
+  "paper": "Evaluation and paper"
+ },
+ "ART": [
+  "<svg viewBox=\"0 0 260 150\" role=\"img\" aria-label=\"Workstation, GPU and the robot\"><rect x=\"14\" y=\"14\" width=\"128\" height=\"80\" rx=\"10\" fill=\"#0c0c0c\" stroke=\"#383838\"/><circle cx=\"28\" cy=\"28\" r=\"3\" fill=\"#383838\"/><circle cx=\"38\" cy=\"28\" r=\"3\" fill=\"#383838\"/><circle cx=\"48\" cy=\"28\" r=\"3\" fill=\"#383838\"/><rect x=\"26\" y=\"42\" width=\"70\" height=\"5\" rx=\"2\" fill=\"#2a2a2a\"/><rect x=\"26\" y=\"54\" width=\"96\" height=\"5\" rx=\"2\" fill=\"#2a2a2a\"/><rect x=\"26\" y=\"66\" width=\"52\" height=\"5\" rx=\"2\" fill=\"#8fb4ff\"/><rect x=\"26\" y=\"78\" width=\"84\" height=\"5\" rx=\"2\" fill=\"#2a2a2a\"/><rect x=\"158\" y=\"34\" width=\"88\" height=\"46\" rx=\"7\" fill=\"#0c0c0c\" stroke=\"currentColor\" stroke-width=\"1.6\"/><circle cx=\"182\" cy=\"57\" r=\"13\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.4\"/><circle cx=\"222\" cy=\"57\" r=\"13\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.4\"/><text x=\"202\" y=\"98\" font-size=\"12\" fill=\"#a6a6a6\" text-anchor=\"middle\">RTX 5090</text><line x1=\"10\" y1=\"137\" x2=\"250\" y2=\"137\" stroke=\"#383838\"/><g transform=\"translate(30 113) scale(0.6)\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"3.3333333333333335\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><rect x=\"0\" y=\"0\" width=\"60\" height=\"20\" rx=\"8\" fill=\"#0c0c0c\"/><rect x=\"55\" y=\"-9\" width=\"22\" height=\"16\" rx=\"5\" fill=\"#0c0c0c\"/><rect x=\"62\" y=\"-14\" width=\"8\" height=\"5\" rx=\"2\"/><path d=\"M8 20l-4 10 4 10M19 20l5 10-3 10M43 20l-4 10 4 10M53 20l5 10-3 10\"/></g><text x=\"150\" y=\"130\" font-size=\"12\" fill=\"#a6a6a6\" text-anchor=\"middle\">Orin on the Go2</text></svg>",
+  "<svg viewBox=\"0 0 260 150\" role=\"img\" aria-label=\"Many simulated robots on rough terrain\"><text x=\"66\" y=\"20\" font-size=\"12\" fill=\"#a6a6a6\" text-anchor=\"middle\">4096 robots in parallel</text><path d=\"M10 70H250M4 95H256M0 120H260\" stroke=\"#2a2a2a\"/><path d=\"M40 70L28 120M100 70L94 120M160 70L166 120M220 70L232 120\" stroke=\"#1e1e1e\"/><rect x=\"150\" y=\"98\" width=\"44\" height=\"20\" rx=\"4\" fill=\"#8fb4ff\" opacity=\".25\"/><g transform=\"translate(22 56) scale(0.35)\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"5.714285714285714\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><rect x=\"0\" y=\"0\" width=\"60\" height=\"20\" rx=\"8\" fill=\"#0c0c0c\"/><rect x=\"55\" y=\"-9\" width=\"22\" height=\"16\" rx=\"5\" fill=\"#0c0c0c\"/><rect x=\"62\" y=\"-14\" width=\"8\" height=\"5\" rx=\"2\"/><path d=\"M8 20l-4 10 4 10M19 20l5 10-3 10M43 20l-4 10 4 10M53 20l5 10-3 10\"/></g><g transform=\"translate(92 56) scale(0.35)\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"5.714285714285714\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><rect x=\"0\" y=\"0\" width=\"60\" height=\"20\" rx=\"8\" fill=\"#0c0c0c\"/><rect x=\"55\" y=\"-9\" width=\"22\" height=\"16\" rx=\"5\" fill=\"#0c0c0c\"/><rect x=\"62\" y=\"-14\" width=\"8\" height=\"5\" rx=\"2\"/><path d=\"M8 20l-4 10 4 10M19 20l5 10-3 10M43 20l-4 10 4 10M53 20l5 10-3 10\"/></g><g transform=\"translate(162 56) scale(0.35)\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"5.714285714285714\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><rect x=\"0\" y=\"0\" width=\"60\" height=\"20\" rx=\"8\" fill=\"#0c0c0c\"/><rect x=\"55\" y=\"-9\" width=\"22\" height=\"16\" rx=\"5\" fill=\"#0c0c0c\"/><rect x=\"62\" y=\"-14\" width=\"8\" height=\"5\" rx=\"2\"/><path d=\"M8 20l-4 10 4 10M19 20l5 10-3 10M43 20l-4 10 4 10M53 20l5 10-3 10\"/></g><g transform=\"translate(52 81) scale(0.35)\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"5.714285714285714\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><rect x=\"0\" y=\"0\" width=\"60\" height=\"20\" rx=\"8\" fill=\"#0c0c0c\"/><rect x=\"55\" y=\"-9\" width=\"22\" height=\"16\" rx=\"5\" fill=\"#0c0c0c\"/><rect x=\"62\" y=\"-14\" width=\"8\" height=\"5\" rx=\"2\"/><path d=\"M8 20l-4 10 4 10M19 20l5 10-3 10M43 20l-4 10 4 10M53 20l5 10-3 10\"/></g><g transform=\"translate(122 81) scale(0.35)\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"5.714285714285714\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><rect x=\"0\" y=\"0\" width=\"60\" height=\"20\" rx=\"8\" fill=\"#0c0c0c\"/><rect x=\"55\" y=\"-9\" width=\"22\" height=\"16\" rx=\"5\" fill=\"#0c0c0c\"/><rect x=\"62\" y=\"-14\" width=\"8\" height=\"5\" rx=\"2\"/><path d=\"M8 20l-4 10 4 10M19 20l5 10-3 10M43 20l-4 10 4 10M53 20l5 10-3 10\"/></g><g transform=\"translate(198 81) scale(0.35)\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"5.714285714285714\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><rect x=\"0\" y=\"0\" width=\"60\" height=\"20\" rx=\"8\" fill=\"#0c0c0c\"/><rect x=\"55\" y=\"-9\" width=\"22\" height=\"16\" rx=\"5\" fill=\"#0c0c0c\"/><rect x=\"62\" y=\"-14\" width=\"8\" height=\"5\" rx=\"2\"/><path d=\"M8 20l-4 10 4 10M19 20l5 10-3 10M43 20l-4 10 4 10M53 20l5 10-3 10\"/></g><g transform=\"translate(70 106) scale(0.35)\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"5.714285714285714\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><rect x=\"0\" y=\"0\" width=\"60\" height=\"20\" rx=\"8\" fill=\"#0c0c0c\"/><rect x=\"55\" y=\"-9\" width=\"22\" height=\"16\" rx=\"5\" fill=\"#0c0c0c\"/><rect x=\"62\" y=\"-14\" width=\"8\" height=\"5\" rx=\"2\"/><path d=\"M8 20l-4 10 4 10M19 20l5 10-3 10M43 20l-4 10 4 10M53 20l5 10-3 10\"/></g><g transform=\"translate(156 106) scale(0.35)\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"5.714285714285714\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><rect x=\"0\" y=\"0\" width=\"60\" height=\"20\" rx=\"8\" fill=\"#0c0c0c\"/><rect x=\"55\" y=\"-9\" width=\"22\" height=\"16\" rx=\"5\" fill=\"#0c0c0c\"/><rect x=\"62\" y=\"-14\" width=\"8\" height=\"5\" rx=\"2\"/><path d=\"M8 20l-4 10 4 10M19 20l5 10-3 10M43 20l-4 10 4 10M53 20l5 10-3 10\"/></g><path d=\"M244 120V86\" stroke=\"currentColor\" stroke-width=\"1.6\"/><path d=\"M244 86l14 5-14 5z\" fill=\"currentColor\"/><text x=\"172\" y=\"142\" font-size=\"12\" fill=\"#8fb4ff\" text-anchor=\"middle\">slip patches</text></svg>",
+  "<svg viewBox=\"0 0 260 150\" role=\"img\" aria-label=\"The Go2 walking in a safety harness\"><path d=\"M44 112L82 16M216 112L178 16M72 16H188\" fill=\"none\" stroke=\"#6e6e6e\" stroke-width=\"2.4\" stroke-linecap=\"round\"/><path d=\"M123 16V70\" stroke=\"#8fb4ff\" stroke-width=\"1.6\"/><line x1=\"14\" y1=\"112\" x2=\"246\" y2=\"112\" stroke=\"#383838\"/><g transform=\"translate(94 72) scale(0.96)\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2.0833333333333335\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><rect x=\"0\" y=\"0\" width=\"60\" height=\"20\" rx=\"8\" fill=\"#0c0c0c\"/><rect x=\"55\" y=\"-9\" width=\"22\" height=\"16\" rx=\"5\" fill=\"#0c0c0c\"/><rect x=\"62\" y=\"-14\" width=\"8\" height=\"5\" rx=\"2\"/><path d=\"M8 20l-4 10 4 10M19 20l5 10-3 10M43 20l-4 10 4 10M53 20l5 10-3 10\"/></g><text x=\"130\" y=\"136\" font-size=\"12\" fill=\"#a6a6a6\" text-anchor=\"middle\">harness, emergency stop in hand</text></svg>",
+  "<svg viewBox=\"0 0 260 150\" role=\"img\" aria-label=\"Camera frames become latents, a predictor guesses the next one, and surprise spikes when it is wrong\"><rect x=\"14\" y=\"36\" width=\"58\" height=\"42\" rx=\"9\" fill=\"#0c0c0c\" stroke=\"currentColor\" stroke-width=\"1.6\"/><circle cx=\"43\" cy=\"57\" r=\"12\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.6\"/><path d=\"M80 57H102M97 52l5 5-5 5\" fill=\"none\" stroke=\"#6e6e6e\" stroke-width=\"1.5\"/><g fill=\"currentColor\"><circle cx=\"120\" cy=\"36\" r=\"4.5\"/><circle cx=\"120\" cy=\"51\" r=\"4.5\"/><circle cx=\"120\" cy=\"66\" r=\"4.5\"/><circle cx=\"120\" cy=\"81\" r=\"4.5\"/></g><path d=\"M134 57H158M153 52l5 5-5 5\" fill=\"none\" stroke=\"#6e6e6e\" stroke-width=\"1.5\"/><g fill=\"none\" stroke=\"#8fb4ff\" stroke-width=\"1.5\" stroke-dasharray=\"2 2\"><circle cx=\"176\" cy=\"36\" r=\"4.5\"/><circle cx=\"176\" cy=\"51\" r=\"4.5\"/><circle cx=\"176\" cy=\"66\" r=\"4.5\"/><circle cx=\"176\" cy=\"81\" r=\"4.5\"/></g><text x=\"120\" y=\"102\" font-size=\"12\" fill=\"#a6a6a6\" text-anchor=\"middle\">latent</text><text x=\"176\" y=\"102\" font-size=\"12\" fill=\"#8fb4ff\" text-anchor=\"middle\">predicted</text><text x=\"214\" y=\"62\" font-size=\"12\" fill=\"#a6a6a6\" text-anchor=\"middle\">next step</text><line x1=\"14\" y1=\"126\" x2=\"246\" y2=\"126\" stroke=\"#6e6e6e\" stroke-dasharray=\"3 4\"/><polyline points=\"14,142 70,141 120,142 160,140 186,139 198,114 210,140 246,141\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.8\"/><text x=\"226\" y=\"120\" font-size=\"12\" fill=\"#a6a6a6\" text-anchor=\"middle\">surprise</text></svg>",
+  "<svg viewBox=\"0 0 260 150\" role=\"img\" aria-label=\"One backbone with a slow loop and a fast loop, and a trouble signal that triggers a replan\"><ellipse cx=\"130\" cy=\"70\" rx=\"114\" ry=\"52\" fill=\"none\" stroke=\"#6e6e6e\" stroke-width=\"1.5\" stroke-dasharray=\"5 5\"/><ellipse cx=\"130\" cy=\"98\" rx=\"52\" ry=\"26\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.8\"/><rect x=\"96\" y=\"54\" width=\"68\" height=\"34\" rx=\"8\" fill=\"#0c0c0c\" stroke=\"currentColor\" stroke-width=\"1.6\"/><text x=\"130\" y=\"75\" font-size=\"12\" fill=\"#f5f5f5\" text-anchor=\"middle\">backbone</text><text x=\"130\" y=\"12\" font-size=\"12\" fill=\"#a6a6a6\" text-anchor=\"middle\">slow path, about 1 Hz</text><text x=\"130\" y=\"140\" font-size=\"12\" fill=\"#a6a6a6\" text-anchor=\"middle\">fast path, 50 Hz</text><path d=\"M184 104Q222 100 232 62\" fill=\"none\" stroke=\"#8fb4ff\" stroke-width=\"1.8\"/><path d=\"M227 66l5-6 3 8\" fill=\"none\" stroke=\"#8fb4ff\" stroke-width=\"1.8\"/><text x=\"224\" y=\"124\" font-size=\"12\" fill=\"#8fb4ff\" text-anchor=\"middle\">trouble</text></svg>",
+  "<svg viewBox=\"0 0 260 150\" role=\"img\" aria-label=\"The real test course with a slip patch, a box and a goal flag, and the paper due Mar 1\"><line x1=\"8\" y1=\"120\" x2=\"252\" y2=\"120\" stroke=\"#383838\"/><rect x=\"76\" y=\"115\" width=\"52\" height=\"7\" rx=\"3\" fill=\"#8fb4ff\" opacity=\".4\"/><rect x=\"146\" y=\"96\" width=\"24\" height=\"24\" rx=\"2\" fill=\"#0c0c0c\" stroke=\"currentColor\" stroke-width=\"1.6\"/><path d=\"M226 120V82\" stroke=\"currentColor\" stroke-width=\"1.6\"/><path d=\"M226 82l18 6-18 6z\" fill=\"currentColor\"/><g transform=\"translate(14 100) scale(0.5)\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"4\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><rect x=\"0\" y=\"0\" width=\"60\" height=\"20\" rx=\"8\" fill=\"#0c0c0c\"/><rect x=\"55\" y=\"-9\" width=\"22\" height=\"16\" rx=\"5\" fill=\"#0c0c0c\"/><rect x=\"62\" y=\"-14\" width=\"8\" height=\"5\" rx=\"2\"/><path d=\"M8 20l-4 10 4 10M19 20l5 10-3 10M43 20l-4 10 4 10M53 20l5 10-3 10\"/></g><rect x=\"150\" y=\"10\" width=\"50\" height=\"58\" rx=\"4\" fill=\"#0c0c0c\" stroke=\"currentColor\" stroke-width=\"1.4\"/><path d=\"M158 24h34M158 32h34M158 40h24M158 48h30M158 56h18\" stroke=\"#6e6e6e\" stroke-width=\"2\"/><text x=\"175\" y=\"84\" font-size=\"12\" fill=\"#a6a6a6\" text-anchor=\"middle\">paper due Mar 1</text><text x=\"70\" y=\"142\" font-size=\"12\" fill=\"#a6a6a6\" text-anchor=\"middle\">200 real runs</text></svg>"
+ ],
+ "PH": [
+  {
+   "n": "Setup",
+   "w": "W1 · Dec 14 to 20",
+   "l": "Pick the language model and how many fast layers it can afford, and get the Go2 under safe low-level control. Robot and GPU work start on day one.",
+   "g": "G0"
+  },
+  {
+   "n": "Teacher and sim-to-real",
+   "w": "W2 to W4 · Dec 21 to Jan 10",
+   "l": "A goal-conditioned RL teacher that passes the sim course and also walks in MuJoCo. Long runs go overnight over the holidays.",
+   "g": "G1"
+  },
+  {
+   "n": "Walking",
+   "w": "W4 to W6 · Jan 4 to 24",
+   "l": "The fast path walks the real Go2 on a harness, ten runs in a row. The whole schedule hangs on this gate.",
+   "g": "G2"
+  },
+  {
+   "n": "World model and slow path",
+   "w": "W6 to W8 · Jan 18 to Feb 7",
+   "l": "Body surprise warns before falls, and the slow path picks the right target on real frames. Two chains run side by side.",
+   "g": "G3"
+  },
+  {
+   "n": "Integration and joint stage",
+   "w": "W9 to W10 · Feb 8 to 21",
+   "l": "The full model beats the no-trigger baseline in sim and completes the real course. The main claim is tested here for the first time.",
+   "g": "G4"
+  },
+  {
+   "n": "Experiments, paper and release",
+   "w": "W10 to W13 · Feb 15 to Mar 14",
+   "l": "About 200 real runs, the IROS submission on Mar 1, then the code release and the final report.",
+   "g": "IROS"
+  }
+ ],
+ "TK": [
+  {
+   "id": "T0.1",
+   "p": 0,
+   "t": "Isaac Lab and RSL-RL on the 5090",
+   "ws": "sim",
+   "dep": [],
+   "a": 1,
+   "b": 1,
+   "d": 1,
+   "cr": 1,
+   "st": [
+    "Install an Isaac Sim and Isaac Lab release whose notes list RTX 50-series support; pin the versions in the repo.",
+    "Run the stock Go2 rough-terrain task headless with 4096 robots.",
+    "Train it for 500 iterations and play the checkpoint back."
+   ],
+   "te": "Steps per second and VRAM logged; reward rises; the played-back robot walks.",
+   "dw": "The stock task trains end to end, and its throughput is recorded as the baseline for every later run."
+  },
+  {
+   "id": "T0.2",
+   "p": 0,
+   "t": "Cluster container and sweep launcher",
+   "ws": "sim",
+   "dep": [
+    "T0.1"
+   ],
+   "a": 1,
+   "b": 2,
+   "d": 1.5,
+   "st": [
+    "Build one container (Docker on the 5090, Apptainer on the SLURM nodes) from the same pinned versions.",
+    "Write a launcher that takes a config grid and submits one job per point, tagged with its decision ID.",
+    "Run 4 short jobs in parallel."
+   ],
+   "te": "All 4 jobs finish, log to the tracker and match the T0.1 reward curve within noise.",
+   "dw": "A sweep of any size is one command."
+  },
+  {
+   "id": "T0.3",
+   "p": 0,
+   "t": "Repo, configs and experiment tracking",
+   "ws": "model",
+   "dep": [],
+   "a": 1,
+   "b": 1,
+   "d": 1,
+   "st": [
+    "One repo with sim, models, deploy, data, eval and paper folders.",
+    "Config files for every run; no hard-coded numbers in scripts.",
+    "Experiment tracker (W&B, or self-hosted MLflow); every run logs its git commit and config.",
+    "Every dataset gets a version string and a manifest of where it came from."
+   ],
+   "te": "Re-run one tracked result from its commit and config alone.",
+   "dw": "Any result in the tracker can be re-run from its commit and config."
+  },
+  {
+   "id": "T0.4",
+   "p": 0,
+   "t": "Orin software environment",
+   "ws": "robot",
+   "dep": [],
+   "a": 1,
+   "b": 1,
+   "d": 0.5,
+   "st": [
+    "Confirm which Orin module the Go2 carries and its memory; record the JetPack, CUDA and TensorRT versions.",
+    "Set the highest power mode and fixed clocks for benchmarking.",
+    "Install PyTorch, ONNX Runtime and TensorRT; run a known model to check the stack."
+   ],
+   "te": "A sample TensorRT engine builds and runs.",
+   "dw": "A TensorRT engine builds and runs on the Orin."
+  },
+  {
+   "id": "T0.5",
+   "p": 0,
+   "t": "VLM latency benchmark on the Orin",
+   "ws": "model",
+   "dep": [
+    "T0.4"
+   ],
+   "a": 1,
+   "b": 1,
+   "d": 2,
+   "g": "G0",
+   "x": [
+    "X1",
+    "X2"
+   ],
+   "su": [
+    "S3"
+   ],
+   "st": [
+    "For each candidate VLM, export the top k layers alone (k = 1, 2, 4) with realistic inputs: about 8 goal tokens plus body tokens, batch 1.",
+    "Time them in FP16 and INT8 with TensorRT, 1,000 runs after warm-up.",
+    "Time one full slow pass: image plus a 15-word command, producing goal tokens.",
+    "Record peak memory for both paths together."
+   ],
+   "te": "S3 numbers at p50, p95 and p99 for every model, k and precision.",
+   "dw": "X1 and X2 are picked by their rules. If no model reaches 10 ms at k = 1, stop and replan before G0."
+  },
+  {
+   "id": "T0.6",
+   "p": 0,
+   "t": "Go2 low-level bring-up with safety",
+   "ws": "robot",
+   "dep": [],
+   "a": 1,
+   "b": 1,
+   "d": 1.5,
+   "two": 1,
+   "g": "G0",
+   "su": [
+    "S4"
+   ],
+   "st": [
+    "Build unitree_sdk2 on the Orin; read low-level state first, with no commands.",
+    "Switch off sport mode with the robot lying down or hanging in the harness, never standing: torque drops briefly during the switch.",
+    "Send PD hold commands to a lying pose, then a slow stand-up and sit-down.",
+    "Wire the safety basics: joint and torque clamps, a damping fallback, and a physical emergency stop one person holds."
+   ],
+   "te": "Joint tracking error during stand-up logged; emergency stop and damping tested 5 times each.",
+   "dw": "Stand-up and sit-down work on the harness every time, and the stop always works."
+  },
+  {
+   "id": "T0.7",
+   "p": 0,
+   "t": "Sensor logging, time sync and camera choice",
+   "ws": "robot",
+   "dep": [
+    "T0.6"
+   ],
+   "a": 1,
+   "b": 2,
+   "d": 2,
+   "x": [
+    "X13"
+   ],
+   "st": [
+    "Record joint states, IMU, LiDAR and camera in one MCAP file with timestamps from one clock.",
+    "Test the built-in front camera through Unitree’s VideoClient for frame rate and latency; one public report saw about one image a second. Test an add-on USB or CSI camera the same way.",
+    "Measure latency by filming a running stopwatch and comparing image time with clock time."
+   ],
+   "te": "A 10-minute recording replays with every stream aligned within 10 ms.",
+   "dw": "X13 is decided and logging is a single script."
+  },
+  {
+   "id": "T0.8",
+   "p": 0,
+   "t": "Actuator check recording",
+   "ws": "robot",
+   "dep": [
+    "T0.6",
+    "T0.7"
+   ],
+   "a": 1,
+   "b": 1,
+   "d": 0.5,
+   "two": 1,
+   "st": [
+    "With the robot hanging, send step and chirp position commands to each joint at the PD gains you plan to use.",
+    "Log commanded and measured position, velocity and torque at full rate, about 30 minutes in total."
+   ],
+   "te": "Every joint has clean step and chirp traces.",
+   "dw": "Logs are ready for T1.1."
+  },
+  {
+   "id": "T0.9",
+   "p": 0,
+   "t": "Matterport3D and VLN-CE-Isaac access",
+   "ws": "sim",
+   "dep": [],
+   "a": 1,
+   "b": 1,
+   "d": 0.5,
+   "st": [
+    "Request Matterport3D academic access (the VLN-CE scenes come from it) and download the VLN-CE-Isaac benchmark code.",
+    "If access has not arrived by the end of W2, start T3.5 with Isaac Sim’s own indoor assets."
+   ],
+   "te": "One scene loads with the Go2 in it.",
+   "dw": "Scenes load in Isaac Lab."
+  },
+  {
+   "id": "T1.1",
+   "p": 1,
+   "t": "Actuator model and randomization fit",
+   "ws": "robot",
+   "dep": [
+    "T0.1",
+    "T0.8"
+   ],
+   "a": 2,
+   "b": 2,
+   "d": 2,
+   "x": [
+    "X5"
+   ],
+   "st": [
+    "Replay the T0.8 joint commands in Isaac on a hanging robot model and compare traces with the real ones.",
+    "Fit command latency, effective PD gains, joint friction and torque limits per joint group.",
+    "Compare the three X5 options by replay RMSE; optionally train a small actuator network on the logs.",
+    "Set randomization ranges so the fitted values sit well inside them."
+   ],
+   "te": "Replay RMSE per joint, before and after the fit.",
+   "dw": "X5 is decided and the randomization config is committed."
+  },
+  {
+   "id": "T1.2",
+   "p": 1,
+   "t": "Goal-conditioned teacher environment",
+   "ws": "sim",
+   "dep": [
+    "T0.1"
+   ],
+   "a": 2,
+   "b": 2,
+   "d": 3,
+   "cr": 1,
+   "st": [
+    "Command term: a goal sampler giving target position relative to the robot (1 to 8 m), final heading, speed limit and caution level.",
+    "Observation groups: policy (proprioception, goal, height scan), privileged (friction, contacts, push force, payload, motor strength), critic (all of it plus base velocity).",
+    "Rewards: progress, reach bonus, heading, speed limit, caution-scaled slip and step penalties, plus the stock style and failure terms.",
+    "Events: low-friction patches down to 0.05, softer contact patches, pushes, boxes moved into the path, payload changes.",
+    "Curriculum: goal distance and hazard density grow with success."
+   ],
+   "te": "Unit tests that each reward has the right sign; a random policy and a scripted walk-to-goal run without errors; hazards show in the viewer.",
+   "dw": "It trains for 100 iterations with no NaNs and every term logged."
+  },
+  {
+   "id": "T1.3",
+   "p": 1,
+   "t": "Warm-start and first teacher runs",
+   "ws": "sim",
+   "dep": [
+    "T1.2"
+   ],
+   "a": 2,
+   "b": 3,
+   "d": 1,
+   "cr": 1,
+   "x": [
+    "X4"
+   ],
+   "su": [
+    "S1"
+   ],
+   "st": [
+    "Option A: copy the stock policy’s hidden layers and action head; zero-initialise the new input weights so it starts close to the stock walker.",
+    "Option B: the same network trained fresh on the new interface with the stock config.",
+    "Option C: start from a robot_lab Go2 policy listed by rl_sar, adapted like A.",
+    "Run each for 12 hours with the same seed count."
+   ],
+   "te": "S1 quick check after 12 hours.",
+   "dw": "X4 is picked and that run continues as the main teacher."
+  },
+  {
+   "id": "T1.4",
+   "p": 1,
+   "t": "Reward and curriculum sweeps",
+   "ws": "sim",
+   "dep": [
+    "T0.2",
+    "T1.1",
+    "T1.3"
+   ],
+   "a": 3,
+   "b": 4,
+   "d": 2,
+   "cr": 1,
+   "su": [
+    "S1"
+   ],
+   "st": [
+    "Sweep the caution and slip penalty weights and the goal-progress weight, 3 values each, on the cluster.",
+    "Sweep hazard curriculum speed: 2 settings.",
+    "Run the best two configs to convergence on the 5090."
+   ],
+   "te": "S1 full run on both finalists.",
+   "dw": "One teacher reaches 90% success with falls under 2%, or the gap is understood and the extra-week fallback is used."
+  },
+  {
+   "id": "T1.5",
+   "p": 1,
+   "t": "Sim test course and evaluation suite",
+   "ws": "sim",
+   "dep": [
+    "T1.2"
+   ],
+   "a": 3,
+   "b": 4,
+   "d": 2,
+   "su": [
+    "S1"
+   ],
+   "st": [
+    "Lay out the course to match the real plan: start and goal 4 to 8 m apart, a slip patch on the direct route, a soft patch, a box moved in mid-run, a scripted shove.",
+    "Five conditions, fixed seeds, metrics in one table: success, falls, time to goal, slips, replans.",
+    "One script accepts any policy: teacher, fast path, full model, baselines."
+   ],
+   "te": "A rerun reproduces its own numbers within 1 point.",
+   "dw": "S1 runs from one command."
+  },
+  {
+   "id": "T1.6",
+   "p": 1,
+   "t": "MuJoCo sim-to-sim harness",
+   "ws": "sim",
+   "dep": [
+    "T0.1",
+    "T0.6"
+   ],
+   "a": 3,
+   "b": 3,
+   "d": 2,
+   "su": [
+    "S2"
+   ],
+   "st": [
+    "Use unitree_mujoco, which speaks the same DDS messages as the real Go2, so the deployment code runs against it unchanged; use DDS domain 1 so it can never talk to the real robot.",
+    "Match PD gains, control rate and latency to the T1.1 fit.",
+    "Script the S2 checks: 5 goals, pushes, friction 0.3."
+   ],
+   "te": "The stock policy runs through the deployment binary.",
+   "dw": "The stock policy passes S2."
+  },
+  {
+   "id": "T1.7",
+   "p": 1,
+   "t": "Camera calibration and sim camera match",
+   "ws": "robot",
+   "dep": [
+    "T0.7"
+   ],
+   "a": 3,
+   "b": 3,
+   "d": 1,
+   "st": [
+    "Calibrate the chosen camera’s intrinsics with a checkerboard; measure its mount pose on the body.",
+    "Set the sim camera to the same pose, field of view and resolution."
+   ],
+   "te": "Real and sim images of the same floor tape marks line up within a few pixels.",
+   "dw": "One camera config is shared by sim and deployment."
+  },
+  {
+   "id": "T1.8",
+   "p": 1,
+   "t": "Teacher sign-off",
+   "ws": "sim",
+   "dep": [
+    "T1.4",
+    "T1.5",
+    "T1.6"
+   ],
+   "a": 4,
+   "b": 4,
+   "d": 0.5,
+   "g": "G1",
+   "su": [
+    "S1",
+    "S2"
+   ],
+   "st": [
+    "Run S1 full and S2 on the final teacher.",
+    "Freeze and tag the checkpoint."
+   ],
+   "te": "S1 full and S2.",
+   "dw": "S1 shows 90% or more success with falls under 2%, and S2 passes. If not, take one buffer week before Phase 2."
+  },
+  {
+   "id": "T2.1",
+   "p": 2,
+   "t": "Fast-path model code and export path",
+   "ws": "model",
+   "dep": [
+    "T0.5"
+   ],
+   "a": 4,
+   "b": 4,
+   "d": 3,
+   "su": [
+    "S3",
+    "S7"
+   ],
+   "st": [
+    "Load the chosen VLM; slice out the top k layers with their norms and position encoding.",
+    "Add a LoRA adapter named “fast” on those layers; base weights frozen.",
+    "Add the body embedder, odometry embedder, temporary goal encoder (readable goal to about 8 goal tokens) and an MLP action head with 12 joint offsets.",
+    "Export to ONNX with random weights on day 1 and build a TensorRT engine on the Orin, so deployment problems surface before training."
+   ],
+   "te": "PyTorch and ONNX outputs match; S3 latency with random weights.",
+   "dw": "A random-weight fast path runs on the Orin inside the X2 latency budget."
+  },
+  {
+   "id": "T2.2",
+   "p": 2,
+   "t": "Shared observation builder for sim and real",
+   "ws": "model",
+   "dep": [
+    "T0.7",
+    "T1.2"
+   ],
+   "a": 4,
+   "b": 4,
+   "d": 1.5,
+   "st": [
+    "One module turns a robot-state record into the student’s observation; Isaac, MuJoCo and the robot all call it.",
+    "Write the joint-order map between Isaac and the SDK motor order once, in one file.",
+    "Add noise and latency models in sim only, behind a flag."
+   ],
+   "te": "The same logged state gives identical tensors through the sim and real paths; one joint at a time in MuJoCo and on the hanging robot confirms the joint map.",
+   "dw": "Both tests pass. A wrong joint order is the most common way a good policy falls on a real robot."
+  },
+  {
+   "id": "T2.3",
+   "p": 2,
+   "t": "Stale-goal and odometry simulation",
+   "ws": "sim",
+   "dep": [
+    "T1.2"
+   ],
+   "a": 4,
+   "b": 4,
+   "d": 1,
+   "st": [
+    "Update goal tokens at random intervals of 0.5 to 2.5 s, with an extra delay drawn around the slow-pass latency from T0.5.",
+    "Compute odometry since the last update from the sim base pose, with drift noise set from T2.7 once measured (start at 3% of distance)."
+   ],
+   "te": "Plot the true goal in the robot frame against the odometry-corrected goal; they stay close between updates.",
+   "dw": "Stale goals and odometry are on by default in the student’s env."
+  },
+  {
+   "id": "T2.4",
+   "p": 2,
+   "t": "DAgger distillation of the fast path",
+   "ws": "model",
+   "dep": [
+    "T1.8",
+    "T2.1",
+    "T2.2",
+    "T2.3"
+   ],
+   "a": 4,
+   "b": 5,
+   "d": 2,
+   "cr": 1,
+   "x": [
+    "X2",
+    "X6",
+    "X7",
+    "X8"
+   ],
+   "su": [
+    "S1",
+    "S2",
+    "S7"
+   ],
+   "st": [
+    "4096 robots; the student acts, the teacher labels every step; loss is squared error against the teacher’s mean action.",
+    "Mix in teacher control early (X8), then hand over.",
+    "Run the X2 and X6 variants in parallel on the cluster; X7 on the best of them."
+   ],
+   "te": "S1 quick check per variant; S1 full and S2 on the winner; S7 on every checkpoint.",
+   "dw": "Success is 85% or more of the teacher’s on S1, and S2 passes."
+  },
+  {
+   "id": "T2.5",
+   "p": 2,
+   "t": "B1 MLP leg policy",
+   "ws": "model",
+   "dep": [
+    "T1.8",
+    "T2.2"
+   ],
+   "a": 5,
+   "b": 5,
+   "d": 0.5,
+   "su": [
+    "S1",
+    "S2"
+   ],
+   "st": [
+    "Same DAgger pipeline and inputs, but a plain MLP that reads the readable goal directly.",
+    "Give it the same training budget as the fast path, so the baseline is fair."
+   ],
+   "te": "S1 full and S2.",
+   "dw": "B1 is frozen and tagged. If it beats the fast path on control runs, report it honestly."
+  },
+  {
+   "id": "T2.6",
+   "p": 2,
+   "t": "Fast path on the Orin with TensorRT",
+   "ws": "robot",
+   "dep": [
+    "T0.4",
+    "T2.1"
+   ],
+   "a": 5,
+   "b": 5,
+   "d": 2,
+   "x": [
+    "X3",
+    "X21"
+   ],
+   "su": [
+    "S3"
+   ],
+   "st": [
+    "Merge the fast adapter into its own copy of the top k layers; the slow path keeps the base copy. Only those k layers are stored twice.",
+    "Build FP16 and INT8 engines; compare them on 10k logged states.",
+    "Write the 50 Hz loop in Python and in C++ against unitree_sdk2; measure jitter under load."
+   ],
+   "te": "S3 with logging and a dummy slow pass running.",
+   "dw": "X3 and X21 are decided and S3 passes."
+  },
+  {
+   "id": "T2.7",
+   "p": 2,
+   "t": "Real odometry estimator",
+   "ws": "robot",
+   "dep": [
+    "T0.7"
+   ],
+   "a": 5,
+   "b": 5,
+   "d": 2,
+   "x": [
+    "X14"
+   ],
+   "st": [
+    "Option A: leg-inertial EKF from joint states, foot contact and IMU.",
+    "Option B: Point-LIO on the L1 LiDAR (Unitree’s point_lio_unilidar); calibrate the L1’s internal IMU first.",
+    "Option C: both fused.",
+    "Do not count on Unitree’s sport-mode state estimate once sport mode is off; check whether it still publishes."
+   ],
+   "te": "Walk a taped 5 m line and a 3 by 3 m square, 5 times each; error at the end and over each 2 m stretch; Orin CPU load.",
+   "dw": "X14 is decided; error is 0.1 m or less over 2 m; the drift figure goes back into T2.3."
+  },
+  {
+   "id": "T2.8",
+   "p": 2,
+   "t": "Real test course build",
+   "ws": "robot",
+   "dep": [],
+   "a": 5,
+   "b": 5,
+   "d": 1,
+   "st": [
+    "Materials: plastic sheet about 1 by 2 m, foam mats in two thicknesses, a 40 cm cardboard box, tape marks, start and goal markers, coloured target objects, a tripod camera, the harness rig.",
+    "Estimate the slip patch friction with a tilt test: a rubber sample like the Go2’s foot on a board, raised until it slides.",
+    "Measure and draw the layout; send it to T1.5 so the sim course matches."
+   ],
+   "te": "Set the course up from the photo and drawing alone.",
+   "dw": "The course goes up in under 15 minutes."
+  },
+  {
+   "id": "T2.9",
+   "p": 2,
+   "t": "Real walking bring-up",
+   "ws": "robot",
+   "dep": [
+    "T1.6",
+    "T2.4",
+    "T2.6",
+    "T2.7"
+   ],
+   "a": 6,
+   "b": 6,
+   "d": 3,
+   "two": 1,
+   "cr": 1,
+   "g": "G2",
+   "su": [
+    "S2",
+    "S4"
+   ],
+   "st": [
+    "S2 must pass first with the exact binary and checkpoint.",
+    "S4 steps: hanging, feet touching, stand, step in place, 1 m goals, 5 m goals, the course without hazards; 5 clean runs before each next step.",
+    "Log every run; label every abort with its reason."
+   ],
+   "te": "S4 protocol in every session.",
+   "dw": "10 harness runs in a row without a fall. If not by the end of W6, raise k or the adapter rank and recheck the actuator fit against these logs."
+  },
+  {
+   "id": "T2.10",
+   "p": 2,
+   "t": "Real walking logs with your own policy",
+   "ws": "robot",
+   "dep": [
+    "T2.9"
+   ],
+   "a": 6,
+   "b": 7,
+   "d": 2,
+   "two": 1,
+   "cr": 1,
+   "st": [
+    "3 to 5 hours of walking on tile, carpet, concrete and rubber mats, at several speeds and turn rates, with the camera recording.",
+    "30 to 60 minutes of disturbances on the harness: plastic sheet, foam, pushes with a padded pole, and a box pushed into the camera’s view; note each event’s time.",
+    "Tag every file with floor type and checkpoint; version the dataset."
+   ],
+   "te": "Spot-check 10 files: all streams present and synced.",
+   "dw": "Both datasets are versioned and readable by T3.3 and T3.10."
+  },
+  {
+   "id": "T3.1",
+   "p": 3,
+   "t": "Sim transition export for the body JEPA",
+   "ws": "sim",
+   "dep": [
+    "T2.4"
+   ],
+   "a": 6,
+   "b": 6,
+   "d": 0.5,
+   "st": [
+    "Roll out the teacher and the fast path in S1-style envs with dense hazards, plus clean walking.",
+    "Save proprioception windows, actions and event labels (slip, soft ground, push, fall time) as FP16 shards. Labels are for evaluation only.",
+    "Split train, validation and test by seed."
+   ],
+   "te": "Shard counts and event rates look right.",
+   "dw": "Tens of millions of transitions are saved and versioned."
+  },
+  {
+   "id": "T3.2",
+   "p": 3,
+   "t": "Body JEPA training in sim",
+   "ws": "model",
+   "dep": [
+    "T3.1"
+   ],
+   "a": 6,
+   "b": 6,
+   "d": 2,
+   "cr": 1,
+   "x": [
+    "X9",
+    "X10"
+   ],
+   "su": [
+    "S5"
+   ],
+   "st": [
+    "Encoder over the proprioception window; predictor from latent and action to the next latent; an EMA copy of the encoder as the target, gradient stopped.",
+    "Run the X9 grid on the cluster, pruned: vary one setting at a time around 0.5 s, 64 dims, 1 step, MLP.",
+    "Track each latent dimension’s standard deviation every epoch to catch collapse (X10)."
+   ],
+   "te": "S5 on the sim test split for every variant.",
+   "dw": "X9 and X10 are picked; surprise rises 0.2 s or more before 80% of sim falls."
+  },
+  {
+   "id": "T3.3",
+   "p": 3,
+   "t": "Body JEPA real fine-tune and recalibration",
+   "ws": "model",
+   "dep": [
+    "T2.10",
+    "T3.2"
+   ],
+   "a": 7,
+   "b": 7,
+   "d": 1,
+   "cr": 1,
+   "g": "G3",
+   "x": [
+    "X11"
+   ],
+   "su": [
+    "S5"
+   ],
+   "st": [
+    "Fine-tune on the real walking logs at a low learning rate.",
+    "Compare surprise on clean walking in sim and real; normalise each dimension with real clean-walking statistics.",
+    "Try the X11 score variants on the real disturbance logs."
+   ],
+   "te": "S5 on real disturbance logs: AUROC per event, false alarms per minute on clean walking.",
+   "dw": "X11 is picked; 0.5 false alarms per minute or fewer on real clean walking."
+  },
+  {
+   "id": "T3.4",
+   "p": 3,
+   "t": "Supervised fall predictor baseline",
+   "ws": "model",
+   "dep": [
+    "T3.1"
+   ],
+   "a": 7,
+   "b": 7,
+   "d": 1,
+   "su": [
+    "S5"
+   ],
+   "st": [
+    "Same windows; the label is “a fall or slip within the next 0.5 s”; small GRU or MLP; balanced classes."
+   ],
+   "te": "S5 with the same splits as the JEPA.",
+   "dw": "Frozen and tagged; it is the ablation and the fallback trouble signal."
+  },
+  {
+   "id": "T3.5",
+   "p": 3,
+   "t": "Scene build: VLN-CE-Isaac, props, randomization",
+   "ws": "sim",
+   "dep": [
+    "T0.9",
+    "T1.7"
+   ],
+   "a": 3,
+   "b": 5,
+   "d": 4,
+   "st": [
+    "Load VLN-CE-Isaac scenes in Isaac Lab with the Go2 and the calibrated camera.",
+    "Add props from a fixed list with names the commands use: coloured boxes, chairs, doors, a person model.",
+    "Add hazard patches that show in the image: a shiny wet-floor texture and a foam texture, so caution can be read from vision.",
+    "Randomise textures, lighting, prop positions and camera height; build one replica of the real course."
+   ],
+   "te": "Render 100 random frames and check them by eye; every prop’s position and name are readable from code.",
+   "dw": "Scenes, props and the course replica load from one config."
+  },
+  {
+   "id": "T3.6",
+   "p": 3,
+   "t": "Command and label generator; triplets at scale",
+   "ws": "sim",
+   "dep": [
+    "T3.5"
+   ],
+   "a": 5,
+   "b": 6,
+   "d": 2,
+   "x": [
+    "X17"
+   ],
+   "st": [
+    "Templates: go to an object, go and wait, come here, go through the door, go slowly, avoid the wet patch.",
+    "A larger LLM on the 5090 rewrites each template into 10 to 20 phrasings; a filter drops rewrites that change the meaning.",
+    "Labels from sim ground truth: target position, heading, speed limit, caution (high when a hazard lies on the path in view).",
+    "Trouble examples: a synthetic high trouble token paired with a slower or alternative route.",
+    "Also render walking video with odometry for T3.10; store as WebDataset shards; hold out whole scenes for validation."
+   ],
+   "te": "Render throughput logged; 200 random triplets checked by hand, 2% label errors or fewer.",
+   "dw": "300k to 1M triplets and the video set are versioned."
+  },
+  {
+   "id": "T3.7",
+   "p": 3,
+   "t": "Real command frames and labels",
+   "ws": "robot",
+   "dep": [
+    "T0.7",
+    "T2.7"
+   ],
+   "a": 7,
+   "b": 7,
+   "d": 2,
+   "two": 1,
+   "st": [
+    "1,000 to 2,000 camera frames from several rooms with the target objects placed.",
+    "Target positions from the LiDAR point cloud through a small labelling tool.",
+    "Commands written by 2 or 3 people so the phrasing is not all one person’s.",
+    "Hold out whole rooms as the real S6 test split."
+   ],
+   "te": "Check 50 labels against tape-measured positions.",
+   "dw": "Frames, labels and splits are versioned."
+  },
+  {
+   "id": "T3.8",
+   "p": 3,
+   "t": "Slow-path training",
+   "ws": "model",
+   "dep": [
+    "T0.5",
+    "T2.4",
+    "T3.6"
+   ],
+   "a": 7,
+   "b": 8,
+   "d": 3,
+   "g": "G3",
+   "x": [
+    "X16",
+    "X17"
+   ],
+   "su": [
+    "S6"
+   ],
+   "st": [
+    "Slow adapter on the layers below the top k; the top k layers and the vision encoder stay frozen.",
+    "Goal head: goal tokens matched to the T2.4 goal encoder’s tokens, plus the readable goal (X16 variants).",
+    "Mix sim and real data; upsample real frames to about 10% of each batch.",
+    "Run the X17 image sizes on the best X16 setting."
+   ],
+   "te": "S6 on sim validation scenes and real held-out rooms.",
+   "dw": "Real frames: right target 90% or more, position error under 0.5 m within 5 m."
+  },
+  {
+   "id": "T3.9",
+   "p": 3,
+   "t": "Goal-token handoff test in sim",
+   "ws": "model",
+   "dep": [
+    "T2.4",
+    "T3.8"
+   ],
+   "a": 8,
+   "b": 8,
+   "d": 1,
+   "x": [
+    "X16"
+   ],
+   "su": [
+    "S1"
+   ],
+   "st": [
+    "In closed-loop sim, the slow path (with its measured latency) replaces the temporary goal encoder and drives the fast path."
+   ],
+   "te": "S1 control and moved-box conditions, against the goal-encoder version.",
+   "dw": "Within 5 points of the goal-encoder version. If not, fine-tune the fast adapter briefly on slow-path tokens before Phase 4."
+  },
+  {
+   "id": "T3.10",
+   "p": 3,
+   "t": "V-JEPA latent cache",
+   "ws": "model",
+   "dep": [
+    "T2.10",
+    "T3.6"
+   ],
+   "a": 7,
+   "b": 7,
+   "d": 1,
+   "st": [
+    "Run the frozen V-JEPA 2.1 ViT-B once over all low-resolution sim and real video frames.",
+    "Store latents with the odometry change between frames, aligned by timestamp."
+   ],
+   "te": "Spot-check 20 aligned pairs; sim and real latent statistics look alike.",
+   "dw": "The cache is versioned and the encoder never runs during predictor training."
+  },
+  {
+   "id": "T3.11",
+   "p": 3,
+   "t": "Scene predictor training",
+   "ws": "model",
+   "dep": [
+    "T3.10"
+   ],
+   "a": 8,
+   "b": 8,
+   "d": 2,
+   "x": [
+    "X15"
+   ],
+   "su": [
+    "S5"
+   ],
+   "st": [
+    "A small network predicts the latent 100 or 200 ms ahead from the current latent and the robot’s motion.",
+    "Baseline: copy the last latent. The predictor must beat it, or it adds nothing."
+   ],
+   "te": "Error against the baseline; S5 AUROC on box-into-view events in sim and in the T2.10 real logs; false spikes during turns.",
+   "dw": "X15 is picked and the predictor beats the baseline on real video."
+  },
+  {
+   "id": "T3.12",
+   "p": 3,
+   "t": "Slow path on the Orin",
+   "ws": "robot",
+   "dep": [
+    "T0.4",
+    "T3.8"
+   ],
+   "a": 8,
+   "b": 8,
+   "d": 2,
+   "g": "G3",
+   "x": [
+    "X18"
+   ],
+   "su": [
+    "S3",
+    "S6"
+   ],
+   "st": [
+    "Merge the slow adapter into the lower layers; quantise to INT4 (AWQ or GPTQ) with an edge LLM runtime that supports the chosen VLM.",
+    "Measure a full slow pass on the Orin while the fast loop runs.",
+    "Fallback: FP16 on the 5090 over Wi-Fi; measure round trip at p95 and what happens when packets drop."
+   ],
+   "te": "S3 for latency; S6 on the quantised build.",
+   "dw": "X18 is decided; slow pass under 1 s; S6 accuracy drops 2 points or less."
+  },
+  {
+   "id": "T4.1",
+   "p": 4,
+   "t": "Full-model assembly in sim",
+   "ws": "model",
+   "dep": [
+    "T3.3",
+    "T3.9",
+    "T3.11",
+    "T3.12"
+   ],
+   "a": 9,
+   "b": 9,
+   "d": 2,
+   "cr": 1,
+   "x": [
+    "X20"
+   ],
+   "su": [
+    "S1"
+   ],
+   "st": [
+    "One model object: frozen backbone, fast and slow adapters, shared goal cache, odometry input, trouble-token input.",
+    "Slow pass about once a second, delayed by latencies drawn from the T3.12 measurements.",
+    "Tiled camera rendering at the X20 settings."
+   ],
+   "te": "With the trigger off, S1 quick matches the T3.9 numbers; throughput and VRAM logged.",
+   "dw": "X20 is decided and the full model runs closed-loop at a usable speed."
+  },
+  {
+   "id": "T4.2",
+   "p": 4,
+   "t": "Trouble token and trigger calibration",
+   "ws": "model",
+   "dep": [
+    "T3.4",
+    "T4.1"
+   ],
+   "a": 9,
+   "b": 9,
+   "d": 1.5,
+   "cr": 1,
+   "x": [
+    "X12"
+   ],
+   "su": [
+    "S1",
+    "S5"
+   ],
+   "st": [
+    "Combine body and scene surprise into the trouble token by the X12 options.",
+    "Set thresholds from clean-walking percentiles in sim and in the real logs; add a minimum gap and hysteresis.",
+    "Trouble-token probe: give the slow path the same frame with the token low and high. The goal must change (slower, more caution, or another route). If it never changes, the slow path ignores the token; fix that first."
+   ],
+   "te": "S1 hazard and control conditions, trigger on against off; replans per run; false replans on control runs.",
+   "dw": "X12 is picked; hazard success rises with no drop on control runs. Stop rule: if the trigger gives no gain in sim, do not start real runs; spend W10 on the probe and the threshold, and tell your supervisor."
+  },
+  {
+   "id": "T4.3",
+   "p": 4,
+   "t": "Joint stage fine-tune",
+   "ws": "model",
+   "dep": [
+    "T4.2"
+   ],
+   "a": 9,
+   "b": 9,
+   "d": 1,
+   "cr": 1,
+   "x": [
+    "X19"
+   ],
+   "su": [
+    "S1",
+    "S7"
+   ],
+   "st": [
+    "Closed-loop training: the teacher keeps labelling actions in the full model’s rollouts.",
+    "Losses: imitation (weight 1.0), goal prediction and JEPA at the X19 weights; adapters, plus heads in one variant.",
+    "Lower backbone layers and V-JEPA stay frozen."
+   ],
+   "te": "S1 full; control runs against the Stage 2 checkpoint; S7.",
+   "dw": "Hazard success is up and control success is within 2 points of Stage 2. Freeze and tag Reflex-VLA v1."
+  },
+  {
+   "id": "T4.4",
+   "p": 4,
+   "t": "Baseline variants B2 and B3",
+   "ws": "model",
+   "dep": [
+    "T4.1",
+    "T4.3"
+   ],
+   "a": 9,
+   "b": 9,
+   "d": 1,
+   "su": [
+    "S1"
+   ],
+   "st": [
+    "B2: v1 with the trigger off and the slow path at a fixed rate matched to v1’s average rate, triggered passes included.",
+    "B3: a window of raw proprioception projected into the slow path in place of the trouble token, same recipe and budget.",
+    "Strict-sharing ablation: one adapter for both paths, trained on the cluster in parallel."
+   ],
+   "te": "S1 full for each.",
+   "dw": "B2, B3 and the ablation checkpoints are frozen and tagged."
+  },
+  {
+   "id": "T4.5",
+   "p": 4,
+   "t": "On-robot runtime, safety layer, fault tests",
+   "ws": "robot",
+   "dep": [
+    "T2.6",
+    "T3.12",
+    "T4.3"
+   ],
+   "a": 9,
+   "b": 10,
+   "d": 3,
+   "cr": 1,
+   "su": [
+    "S3",
+    "S8"
+   ],
+   "st": [
+    "Fast process: real-time priority, pinned CPU core, highest GPU stream priority; runs the fast path, odometry and the trigger.",
+    "Slow process: asynchronous; writes goal tokens to shared memory with a sequence number and timestamp.",
+    "Visual check every 100 to 200 ms: low-resolution frame, V-JEPA latent, scene predictor.",
+    "Safety layer: joint and rate clamps; the watchdog holds pose after 2 missed deadlines and goes to damping after 5; IMU tilt triggers damping; emergency stop in hand.",
+    "Log every internal signal: surprise, trouble token, triggers, slow-pass times, goal tokens."
+   ],
+   "te": "S8 in MuJoCo first, then on the harness; S3 with the full stack.",
+   "dw": "S8 passes in both and S3 passes with everything running."
+  },
+  {
+   "id": "T4.6",
+   "p": 4,
+   "t": "Sim experiments and ablations",
+   "ws": "paper",
+   "dep": [
+    "T1.5",
+    "T4.3",
+    "T4.4"
+   ],
+   "a": 10,
+   "b": 10,
+   "d": 1,
+   "su": [
+    "S1"
+   ],
+   "st": [
+    "4 systems, 5 conditions, 500 episodes each, 3 seed sets.",
+    "Ablations: fixed-rate against triggered replanning; JEPA surprise against the fall predictor; joint stage against separately trained adapters; k = 2 against k = 4; two adapters against strict sharing.",
+    "Results tables written straight from the S1 output."
+   ],
+   "te": "Confidence intervals on every number.",
+   "dw": "Every table is filled, and the G4 sim condition is checked."
+  },
+  {
+   "id": "T4.7",
+   "p": 4,
+   "t": "Real shakedown on the course",
+   "ws": "robot",
+   "dep": [
+    "T2.8",
+    "T4.5"
+   ],
+   "a": 10,
+   "b": 10,
+   "d": 2,
+   "two": 1,
+   "cr": 1,
+   "g": "G4",
+   "su": [
+    "S4",
+    "S8"
+   ],
+   "st": [
+    "S4 protocol with Reflex-VLA v1: 5 control runs, then 3 runs per hazard.",
+    "Check the logs after each block: surprise spikes at hazards, slow-pass times, no safety events."
+   ],
+   "te": "S4 and S8 before the session.",
+   "dw": "The full model completes the course on the harness and the logs look as they did in sim. If not, use the G4 fallback: submit with sim results and fewer real runs."
+  },
+  {
+   "id": "T5.1",
+   "p": 5,
+   "t": "Real experiment protocol and run sheet",
+   "ws": "paper",
+   "dep": [
+    "T2.8"
+   ],
+   "a": 10,
+   "b": 10,
+   "d": 1,
+   "st": [
+    "Fix definitions first: success is reaching within 0.5 m of the goal marker within 60 s, with no fall and no touch except harness slack; a fall is the body touching the ground or the harness taking the weight; recovery time runs from hazard contact until forward speed is back above half the commanded speed.",
+    "Rotate the system order inside each block, so no system always runs first or on a fresh battery.",
+    "Same start poses and the same typed command per condition for every system.",
+    "Battery swap below 30%; tripod video plus onboard logs, both named with the run ID.",
+    "Commit the protocol and metric code before run 1, as a light pre-registration."
+   ],
+   "te": "A dry run of one block with the run sheet.",
+   "dw": "The protocol and a printable run sheet are committed."
+  },
+  {
+   "id": "T5.2",
+   "p": 5,
+   "t": "Real experiment runs, about 200",
+   "ws": "robot",
+   "dep": [
+    "T4.7",
+    "T5.1"
+   ],
+   "a": 11,
+   "b": 12,
+   "d": 8,
+   "two": 1,
+   "cr": 1,
+   "su": [
+    "S4",
+    "S8"
+   ],
+   "st": [
+    "4 systems, 5 conditions, 10 runs each: about 20 to 25 runs a day.",
+    "Slip and moved-box conditions first: they carry the main claim and must be in the IROS draft.",
+    "S4 and S8 checks every morning; a data check every evening (logs complete, video synced, run sheet matches)."
+   ],
+   "te": "Daily data check.",
+   "dw": "Every cell has 10 runs, or a written reason for each missing run."
+  },
+  {
+   "id": "T5.3",
+   "p": 5,
+   "t": "Analysis pipeline and statistics",
+   "ws": "paper",
+   "dep": [
+    "T4.6"
+   ],
+   "a": 10,
+   "b": 11,
+   "d": 2,
+   "st": [
+    "One script turns logs into every table and plot, built on the sim results first so real data drops straight in.",
+    "Success rates with Wilson intervals; continuous metrics with bootstrap intervals.",
+    "Reflex-VLA against each baseline: Fisher’s exact test on success, Mann-Whitney U on recovery time; per-condition breakdowns."
+   ],
+   "te": "A run from scratch reproduces every number.",
+   "dw": "One command regenerates every number in the paper."
+  },
+  {
+   "id": "T5.4",
+   "p": 5,
+   "t": "Paper writing",
+   "ws": "paper",
+   "dep": [
+    "T4.6",
+    "T5.2"
+   ],
+   "a": 8,
+   "b": 11,
+   "d": 10,
+   "st": [
+    "W8: outline, introduction, related work.",
+    "W9: method, with the architecture figure.",
+    "W10: experimental setup and sim results.",
+    "W11: real results, discussion, limitations, abstract.",
+    "Supervisor review by about Feb 24; final edits by Feb 27.",
+    "Check the IROS 2027 call for the page limit, template and anonymity rules."
+   ],
+   "te": "Supervisor review.",
+   "dw": "A complete, reviewed draft exists on Feb 27."
+  },
+  {
+   "id": "T5.5",
+   "p": 5,
+   "t": "Figures and video",
+   "ws": "paper",
+   "dep": [
+    "T4.6",
+    "T5.2"
+   ],
+   "a": 11,
+   "b": 12,
+   "d": 2,
+   "st": [
+    "Figure 1: real frames of a slip, the surprise spike and the replan.",
+    "Architecture figure; a surprise-over-time plot with the threshold and the replan marked, from the same run as the video.",
+    "Results and ablation tables; an Orin latency table.",
+    "Video: the slip and replan side by side with B1 failing; check the IROS limits for video."
+   ],
+   "te": "Every figure regenerates from logged data by script.",
+   "dw": "Figures and video are exported."
+  },
+  {
+   "id": "T5.6",
+   "p": 5,
+   "t": "IROS submission",
+   "ws": "paper",
+   "dep": [
+    "T5.4",
+    "T5.5"
+   ],
+   "a": 12,
+   "b": 12,
+   "d": 0.5,
+   "cr": 1,
+   "ms": 1,
+   "g": "IROS",
+   "st": [
+    "Get submission-system PINs for every author well before the deadline.",
+    "Check the PDF against the format requirements.",
+    "Convert the deadline to Sri Lanka time and submit a day early."
+   ],
+   "te": "Confirmation email received.",
+   "dw": "The confirmation is saved in the repo."
+  },
+  {
+   "id": "T5.7",
+   "p": 5,
+   "t": "Remaining runs, release and final report",
+   "ws": "paper",
+   "dep": [
+    "T5.6"
+   ],
+   "a": 12,
+   "b": 13,
+   "d": 5,
+   "st": [
+    "Finish any short cells and repeat runs that failed for setup reasons.",
+    "Release the code, configs, checkpoints for all four systems and a README with the S1 to S8 commands.",
+    "Write the final report for the research department.",
+    "Plan the extended version for CoRL 2027 or RA-L."
+   ],
+   "te": "A fresh clone reproduces S1 from the README.",
+   "dw": "Release tagged and report sent, by Mar 14."
+  }
+ ],
+ "decisions": [
+  {
+   "id": "X1",
+   "t": "Base VLM",
+   "o": [
+    "Qwen3-VL-2B",
+    "SmolVLM2 2.2B",
+    "Cosmos Reason 2 2B"
+   ],
+   "h": "Orin fast-step latency at k = 1, 2, 4; slow-pass latency; memory; licence.",
+   "r": "Fastest model whose k = 2 step is 10 ms or less at p99; ties go to lower memory.",
+   "k": [
+    "T0.5"
+   ]
+  },
+  {
+   "id": "X2",
+   "t": "Fast layers k",
+   "o": [
+    "k = 1",
+    "k = 2",
+    "k = 4"
+   ],
+   "h": "Orin step latency (S3) and distillation success (S1) for each k that fits.",
+   "r": "Largest k within 10 ms whose sim success is 85% or more of the teacher’s.",
+   "k": [
+    "T0.5",
+    "T2.4"
+   ]
+  },
+  {
+   "id": "X3",
+   "t": "Fast-path precision",
+   "o": [
+    "FP16",
+    "INT8 TensorRT"
+   ],
+   "h": "Latency; action difference against FP16 on 10k logged states; S1 success.",
+   "r": "INT8 only if FP16 misses 10 ms and success drops 2 points or less.",
+   "k": [
+    "T2.6"
+   ]
+  },
+  {
+   "id": "X4",
+   "t": "Teacher starting point",
+   "o": [
+    "Stock Isaac Lab policy, new inputs zero-initialised",
+    "Stock config trained fresh",
+    "robot_lab policy via rl_sar"
+   ],
+   "h": "One overnight run each, same seed count.",
+   "r": "Highest S1 success after 12 hours.",
+   "k": [
+    "T1.3"
+   ]
+  },
+  {
+   "id": "X5",
+   "t": "Actuator model",
+   "o": [
+    "Ideal PD with latency randomization",
+    "DC motor model",
+    "Actuator network from T0.8 data"
+   ],
+   "h": "Replay real joint commands in sim; RMSE of joint traces; S2 transfer.",
+   "r": "Simplest model within 10% of the best replay RMSE.",
+   "k": [
+    "T1.1"
+   ]
+  },
+  {
+   "id": "X6",
+   "t": "Fast adapter",
+   "o": [
+    "LoRA rank 8",
+    "LoRA rank 16",
+    "LoRA rank 32",
+    "Attention only",
+    "Attention plus MLP"
+   ],
+   "h": "DAgger success; merged-weight latency.",
+   "r": "Smallest adapter within 2 points of the best.",
+   "k": [
+    "T2.4"
+   ]
+  },
+  {
+   "id": "X7",
+   "t": "Body history",
+   "o": [
+    "1 s, one token per step",
+    "2 s, one token per step",
+    "1D-conv summary into 4 tokens"
+   ],
+   "h": "S1 success; Orin latency.",
+   "r": "Best success inside the latency budget.",
+   "k": [
+    "T2.4"
+   ]
+  },
+  {
+   "id": "X8",
+   "t": "DAgger hand-over",
+   "o": [
+    "Decay over 200 iterations",
+    "Decay over 1,000 iterations"
+   ],
+   "h": "Final success; recovery after pushes.",
+   "r": "Higher push recovery; ties go to the faster schedule.",
+   "k": [
+    "T2.4"
+   ]
+  },
+  {
+   "id": "X9",
+   "t": "Body JEPA shape",
+   "o": [
+    "Window 0.25 s",
+    "Window 0.5 s",
+    "Window 1.0 s",
+    "Latent 32",
+    "Latent 64",
+    "Latent 128",
+    "Horizon 1 step",
+    "Horizon 5 steps",
+    "MLP",
+    "1D-CNN",
+    "Small transformer"
+   ],
+   "h": "S5: AUROC per event, lead time before falls, false alarms on clean walking.",
+   "r": "Highest mean AUROC that meets 0.2 s lead time on 80% of falls.",
+   "k": [
+    "T3.2"
+   ]
+  },
+  {
+   "id": "X10",
+   "t": "Collapse guard",
+   "o": [
+    "EMA target only",
+    "EMA plus a variance term"
+   ],
+   "h": "Latent standard deviation over training; S5 AUROC.",
+   "r": "Variance term only if latents shrink or AUROC rises 0.02 or more.",
+   "k": [
+    "T3.2"
+   ]
+  },
+  {
+   "id": "X11",
+   "t": "Surprise score",
+   "o": [
+    "Raw L2",
+    "Per-dimension z-scored L2",
+    "Mahalanobis",
+    "No smoothing",
+    "50 ms smoothing",
+    "100 ms smoothing"
+   ],
+   "h": "S5 on held-out sim and real disturbance logs.",
+   "r": "Best real AUROC at 0.5 false alarms per minute or fewer.",
+   "k": [
+    "T3.3"
+   ]
+  },
+  {
+   "id": "X12",
+   "t": "Replan trigger",
+   "o": [
+    "95th percentile",
+    "97.5th percentile",
+    "99th percentile",
+    "Gap 1 s",
+    "Gap 2 s",
+    "Gap 3 s",
+    "Max of z-scores",
+    "Logistic fit"
+   ],
+   "h": "S1 hazard success; replans per run; false replans on control runs.",
+   "r": "Best hazard success with no drop on control runs.",
+   "k": [
+    "T4.2"
+   ]
+  },
+  {
+   "id": "X13",
+   "t": "Camera",
+   "o": [
+    "Go2 front camera via VideoClient",
+    "Add-on USB or CSI camera",
+    "Depth camera"
+   ],
+   "h": "Measured frame rate; latency from a filmed stopwatch; field of view; time sync with joint states.",
+   "r": "Built-in camera only if it gives 10 fps or more at 100 ms or less.",
+   "k": [
+    "T0.7"
+   ]
+  },
+  {
+   "id": "X14",
+   "t": "Odometry",
+   "o": [
+    "Leg-inertial EKF",
+    "Point-LIO on the L1 LiDAR",
+    "Both fused"
+   ],
+   "h": "Drift over a taped 5 m line and a 3 by 3 m square; Orin CPU load.",
+   "r": "Lowest drift that uses one CPU core or less.",
+   "k": [
+    "T2.7"
+   ]
+  },
+  {
+   "id": "X15",
+   "t": "Scene predictor",
+   "o": [
+    "Horizon 100 ms",
+    "Horizon 200 ms",
+    "Input 128 px",
+    "Input 224 px",
+    "Velocity and yaw rate",
+    "Full odometry delta"
+   ],
+   "h": "Must beat a copy-the-last-latent baseline; AUROC on moved-box events; false spikes while turning.",
+   "r": "Best AUROC among versions that beat the baseline.",
+   "k": [
+    "T3.11"
+   ]
+  },
+  {
+   "id": "X16",
+   "t": "Goal head",
+   "o": [
+    "Continuous regression",
+    "Binned position and heading",
+    "4 goal tokens",
+    "8 goal tokens",
+    "16 goal tokens"
+   ],
+   "h": "S6 accuracy; closed-loop success in T3.9.",
+   "r": "Best closed-loop success; S6 breaks ties.",
+   "k": [
+    "T3.8",
+    "T3.9"
+   ]
+  },
+  {
+   "id": "X17",
+   "t": "Slow-path image size",
+   "o": [
+    "256 px",
+    "448 px"
+   ],
+   "h": "S6 accuracy; Orin slow-pass latency.",
+   "r": "Smaller size unless accuracy rises 3 points or more.",
+   "k": [
+    "T3.8"
+   ]
+  },
+  {
+   "id": "X18",
+   "t": "Where the slow path runs",
+   "o": [
+    "INT4 on the Orin",
+    "FP16 on the 5090 over Wi-Fi"
+   ],
+   "h": "S6 accuracy drop; slow-pass latency; Wi-Fi round trip at p95.",
+   "r": "Orin if under 1 s and accuracy drops 2 points or less.",
+   "k": [
+    "T3.12"
+   ]
+  },
+  {
+   "id": "X19",
+   "t": "Joint-stage losses",
+   "o": [
+    "Goal weight 0.1",
+    "Goal weight 0.3",
+    "JEPA weight 0.05",
+    "JEPA weight 0.1",
+    "Adapters only",
+    "Adapters plus heads"
+   ],
+   "h": "S1 control runs against the Stage 2 checkpoint; S1 hazard success.",
+   "r": "Best hazard success with control success within 2 points.",
+   "k": [
+    "T4.3"
+   ]
+  },
+  {
+   "id": "X20",
+   "t": "Stage 5 rendering",
+   "o": [
+    "64 px cameras",
+    "128 px cameras",
+    "256 robots",
+    "512 robots"
+   ],
+   "h": "Steps per second; VRAM; S6 accuracy at that resolution.",
+   "r": "Fastest setting whose accuracy is within 3 points.",
+   "k": [
+    "T4.1"
+   ]
+  },
+  {
+   "id": "X21",
+   "t": "Control loop code",
+   "o": [
+    "unitree_sdk2_python",
+    "unitree_sdk2 in C++"
+   ],
+   "h": "Loop jitter at p99 over 10 minutes under full load.",
+   "r": "C++ if Python jitter at p99 exceeds 2 ms.",
+   "k": [
+    "T2.6"
+   ]
+  }
+ ],
+ "SU": [
+  {
+   "id": "S1",
+   "t": "Sim test course",
+   "w": "Walking and task success in Isaac.",
+   "h": "The course matched to the real one: slip, soft, moved box, shove, control; fixed seeds; 500 episodes per condition (200 for a quick check).",
+   "p": "Set per gate: teacher 90% success with falls under 2%; fast path 85% of the teacher.",
+   "n": "Every new walking or full-model checkpoint."
+  },
+  {
+   "id": "S2",
+   "t": "MuJoCo sim-to-sim",
+   "w": "That a policy does not rely on Isaac physics.",
+   "h": "unitree_mujoco running the same deployment binary as the robot, on DDS domain 1; 5 goals on flat ground, pushes, friction 0.3.",
+   "p": "No falls; final goal error under 0.3 m.",
+   "n": "Before any policy runs on the real robot."
+  },
+  {
+   "id": "S3",
+   "t": "Orin latency",
+   "w": "Speed on the robot’s own computer.",
+   "h": "Fast step, slow pass and loop jitter at p50, p95 and p99 over 10 minutes, with the slow pass and logging running.",
+   "p": "Fast step p99 10 ms or less; loop jitter p99 2 ms or less; slow pass under 1 s.",
+   "n": "Every exported model or runtime change."
+  },
+  {
+   "id": "S4",
+   "t": "Real harness protocol",
+   "w": "Safe real-robot sessions.",
+   "h": "Checklist: battery, emergency stop test, harness, clear area, two people; then stand, step in place, 1 m goals, 5 m goals, course.",
+   "p": "Abort on any fall, joint-limit hit or missed deadline; log the reason.",
+   "n": "Every real-robot session."
+  },
+  {
+   "id": "S5",
+   "t": "Surprise evaluation",
+   "w": "How well surprise flags trouble.",
+   "h": "Held-out sim episodes with labelled slips, pushes and soft ground, plus real disturbance logs.",
+   "p": "AUROC per event; 0.2 s or more lead time before 80% of sim falls; 0.5 false alarms per minute or fewer on clean walking.",
+   "n": "Every body JEPA, scene predictor or trigger change."
+  },
+  {
+   "id": "S6",
+   "t": "Goal accuracy",
+   "w": "Whether the slow path picks the right target.",
+   "h": "Sim validation scenes never used in training, plus held-out real frames.",
+   "p": "Right target 90% or more; position error under 0.5 m within 5 m; heading and caution accuracy reported.",
+   "n": "Every slow-path checkpoint and quantised build."
+  },
+  {
+   "id": "S7",
+   "t": "Regression check",
+   "w": "That nothing silently broke.",
+   "h": "Quick S1 control runs; action difference against the last checkpoint on fixed logged states; ONNX export parity (max difference under 1e-3 in FP16).",
+   "p": "No drop over 2 points; parity holds.",
+   "n": "Every checkpoint, automatically."
+  },
+  {
+   "id": "S8",
+   "t": "Fault injection",
+   "w": "That the safety layer catches failures.",
+   "h": "Kill the slow process; delay a slow pass by 3 s; drop camera frames; cut Wi-Fi; send a NaN or out-of-range action.",
+   "p": "The robot keeps walking on the last goal or drops to damping; never an uncontrolled fall.",
+   "n": "Every runtime version, before real runs."
+  }
+ ],
+ "GT": [
+  {
+   "id": "G0",
+   "dt": [
+    2026,
+    12,
+    20
+   ],
+   "n": "Setup",
+   "ok": "2B model chosen; one fast step in 10 ms or less on the Orin; the Go2 takes low-level commands safely on a harness.",
+   "fb": "Smaller k or a smaller model; fix the bring-up before any training.",
+   "k": [
+    "T0.5",
+    "T0.6"
+   ]
+  },
+  {
+   "id": "G1",
+   "dt": [
+    2027,
+    1,
+    10
+   ],
+   "n": "Teacher",
+   "ok": "90% or more goal success on the sim course, falls under 2%; it also walks in MuJoCo.",
+   "fb": "Widen randomization, simplify the goal rewards, take an extra week from the buffer.",
+   "k": [
+    "T1.8"
+   ]
+  },
+  {
+   "id": "G2",
+   "dt": [
+    2027,
+    1,
+    24
+   ],
+   "n": "Walking",
+   "ok": "Fast path reaches 85% of the teacher in sim; 10 real harness runs in a row without a fall.",
+   "fb": "Raise k or adapter rank; recheck the actuator model against real logs.",
+   "k": [
+    "T2.9"
+   ]
+  },
+  {
+   "id": "G3",
+   "dt": [
+    2027,
+    2,
+    7
+   ],
+   "n": "Perception",
+   "ok": "Right target 90% of the time on real frames, under 0.5 m within 5 m; surprise rises 0.2 s before 80% of sim falls.",
+   "fb": "More real command frames; the supervised fall predictor becomes the trouble signal.",
+   "k": [
+    "T3.3",
+    "T3.8",
+    "T3.12"
+   ]
+  },
+  {
+   "id": "G4",
+   "dt": [
+    2027,
+    2,
+    21
+   ],
+   "n": "Full system",
+   "ok": "Beats B2 on slip and moved-box in sim without walking worse; completes the real course on a harness.",
+   "fb": "Raise the imitation weight, freeze more; submit with sim results and fewer real runs.",
+   "k": [
+    "T4.6",
+    "T4.7"
+   ]
+  },
+  {
+   "id": "IROS",
+   "dt": [
+    2027,
+    3,
+    1
+   ],
+   "n": "Submission",
+   "ok": "Paper submitted.",
+   "fb": "CoRL 2027 or RA-L, using the buffer weeks for full real results.",
+   "k": [
+    "T5.6"
+   ]
+  }
+ ]
+}
