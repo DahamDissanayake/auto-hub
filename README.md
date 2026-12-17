@@ -240,8 +240,11 @@ The web terminal connects over WebSocket to a `node-pty` process running inside 
 The Pi runs **Coolify**; AutoHub and `cloudflared` are Coolify resources.
 
 - **Host / dashboard:** Coolify manages the Docker stack. Reach it at `https://coolify.<your-domain>`.
-- **Deploy a change:** push to `main` (Coolify auto-deploys) or click **Redeploy** on the
-  `auto-hub` resource. First build ~15–20 min on a Pi 5; later builds reuse the layer cache.
+- **Deploy a change:** the Coolify resource is **not** git-connected, so pushing to `main`
+  does not deploy. Deploy manually: `git pull` in `~/repo/auto-hub` on the Pi, build the changed
+  service images, then update the compose stored in Coolify (or the copy generated under
+  `/data/coolify/applications/<uuid>/`) with the new image tags and bring the services up.
+  First build ~15-20 min on a Pi 5. See also [Pairing a subdomain](#pairing-a-subdomain-to-a-research-project).
 - **Env vars:** set on the `auto-hub` resource in Coolify — not a committed `.env`.
 - **Public access:** Cloudflare Tunnel → Coolify Traefik → the stack's `nginx`
   (`autohub.<your-domain>`). Traefik owns host ports 80/443.
@@ -260,7 +263,9 @@ The Pi runs **Coolify**; AutoHub and `cloudflared` are Coolify resources.
 ## Pairing a subdomain to a research project
 
 Each research project can be served publicly on its own hostname by the `research-site`
-service. Traffic goes Cloudflare Tunnel, then Coolify's proxy, then `research-site` directly;
+service. **Coolify keeps its own copy of the compose file.** The new `research-site` service and
+the backend's `RESEARCH_SITE_KEY` / `RESEARCH_DATA_DIR` / `research_data` volume do not exist in
+production until the stored compose is updated by hand and the stack is redeployed. Traffic goes Cloudflare Tunnel, then Coolify's proxy, then `research-site` directly;
 it does not pass through the AutoHub nginx. Steps (deploys here are manual, Coolify is not
 git-connected, so the `research-site` resource and its env must be set up by hand):
 
@@ -270,16 +275,18 @@ git-connected, so the `research-site` resource and its env must be set up by han
    (`<tunnel-id>.cfargotunnel.com`, proxied).
 3. **Cloudflare tunnel:** add a public hostname for it pointing to the Coolify proxy, the same
    target as the other AutoHub hostnames (HTTP, `localhost:80`, HTTP Host Header set to the full hostname).
-4. **Coolify:** add the hostname as a domain on the `research-site` resource (port 3000, SSL off
-   as the Cloudflare edge terminates TLS).
+4. **Coolify:** the stack is one compose resource. On the `research-site` **service** inside it,
+   add the hostname as a domain with the port, e.g. `https://research.example.com:3000`, so
+   Traefik routes to port 3000 (the Cloudflare edge terminates TLS).
 5. **Coolify env:** set `RESEARCH_SITE_KEY` for the stack (same value for `backend` and
    `research-site`), then redeploy both.
 6. **AutoHub:** set the project's visibility to **public**.
 
 What visitors can see: the project board, tasks and their threads (including images), read-only.
 They cannot edit anything, and admin-only data and the AutoHub app itself are not reachable
-from the research hostname. Hidden projects return 404 ("Nothing here"), as does any hostname
-not paired to a public project. Public backend routes require the key; requests without it get 401.
+from the research hostname. Any project whose visibility is not public (hidden, or anything other than public) returns 404
+("Nothing here"), as does any hostname not paired to a public project. Hidden thread entries and
+their images are not served. Public backend routes require the key; requests without it get 401.
 
 ---
 
