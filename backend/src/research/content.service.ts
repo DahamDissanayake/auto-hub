@@ -49,13 +49,33 @@ export class ContentService {
     if (other && other.id !== selfId) throw new ConflictException(`Duplicate ${kind} code in this project`);
   }
 
+  private async assertPhaseInProject(projectId: string, phaseId: unknown) {
+    if (phaseId == null) return;
+    const ph = await this.repos.phase.findOne({ where: { id: phaseId, projectId } });
+    if (!ph) throw new BadRequestException('phaseId does not belong to this project');
+  }
+
+  private assertWeeks(start: unknown, end: unknown) {
+    if (typeof start === 'number' && typeof end === 'number' && end < start) {
+      throw new BadRequestException('weekEnd must be >= weekStart');
+    }
+  }
+
   async create(kind: ContentKind, projectId: string, dto: Record<string, any>) {
+    if (kind === 'task') {
+      await this.assertPhaseInProject(projectId, dto.phaseId);
+      this.assertWeeks(dto.weekStart, dto.weekEnd);
+    }
     if (CODED.includes(kind) && dto.code != null) await this.assertCodeFree(kind, projectId, dto.code);
     return this.save(kind, this.repos[kind].create({ ...dto, projectId }));
   }
 
   async update(kind: ContentKind, id: string, dto: Record<string, any>) {
     const row = await this.mustFind(kind, id);
+    if (kind === 'task') {
+      await this.assertPhaseInProject(row.projectId, dto.phaseId);
+      this.assertWeeks(dto.weekStart ?? row.weekStart, dto.weekEnd ?? row.weekEnd);
+    }
     if (CODED.includes(kind) && dto.code != null && dto.code !== row.code) {
       await this.assertCodeFree(kind, row.projectId, dto.code, row.id);
     }

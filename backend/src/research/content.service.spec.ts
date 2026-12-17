@@ -74,3 +74,20 @@ describe('ContentService', () => {
     expect(calls).toEqual(['files', 'delete']);
   });
 });
+
+describe('ContentService phase/week validation', () => {
+  it('rejects phaseId from another project, accepts own', async () => {
+    const { s, r } = make();
+    r.phase.rows.push({ id: 'ph1', projectId: 'p1' });
+    await expect(s.create('task', 'p2', { code: 'A', title: 't', phaseId: 'ph1' })).rejects.toBeInstanceOf(BadRequestException);
+    await expect(s.create('task', 'p1', { code: 'A', title: 't', phaseId: 'ph1' })).resolves.toBeDefined();
+    const t = await s.create('task', 'p1', { code: 'B', title: 't' });
+    await expect(s.update('task', (t as any).id, { phaseId: 'nope' })).rejects.toBeInstanceOf(BadRequestException);
+  });
+  it('rejects weekEnd < weekStart', async () => {
+    const { s } = make();
+    await expect(s.create('task', 'p1', { code: 'A', title: 't', weekStart: 3, weekEnd: 2 })).rejects.toBeInstanceOf(BadRequestException);
+    const t: any = await s.create('task', 'p1', { code: 'B', title: 't', weekStart: 3, weekEnd: 4 });
+    await expect(s.update('task', t.id, { weekEnd: 1 })).rejects.toBeInstanceOf(BadRequestException);
+  });
+});
