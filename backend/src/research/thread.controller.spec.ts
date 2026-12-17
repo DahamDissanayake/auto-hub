@@ -17,11 +17,22 @@ describe('ThreadController', () => {
   });
   it('image streams with stored mime and private cache', async () => {
     const pipe = jest.fn();
-    storage.read.mockResolvedValue({ stream: { pipe }, mime: 'image/png' });
+    const on = jest.fn();
+    storage.read.mockResolvedValue({ stream: { pipe, on }, mime: 'image/png' });
     const res: any = { setHeader: jest.fn() };
     await c.image('i1', res);
     expect(res.setHeader).toHaveBeenCalledWith('Content-Type', 'image/png');
     expect(res.setHeader).toHaveBeenCalledWith('Cache-Control', 'private');
     expect(pipe).toHaveBeenCalledWith(res);
+    expect(res.setHeader).toHaveBeenCalledWith('X-Content-Type-Options', 'nosniff');
+  });
+  it('a stream error ends the response without throwing', async () => {
+    let handler: any;
+    storage.read.mockResolvedValue({ stream: { pipe: jest.fn(), on: (_: string, h: any) => { handler = h; } }, mime: 'image/png' });
+    const res: any = { setHeader: jest.fn(), end: jest.fn(), destroy: jest.fn(), headersSent: false };
+    await c.image('i1', res);
+    expect(() => handler(new Error('x'))).not.toThrow();
+    expect(res.statusCode).toBe(404);
+    expect(res.end).toHaveBeenCalled();
   });
 });

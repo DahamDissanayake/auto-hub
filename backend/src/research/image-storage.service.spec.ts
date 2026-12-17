@@ -1,4 +1,4 @@
-import { BadRequestException } from '@nestjs/common';
+import { BadRequestException, NotFoundException } from '@nestjs/common';
 import { mkdtempSync, readdirSync, rmSync, existsSync } from 'fs';
 import { tmpdir } from 'os';
 import { join } from 'path';
@@ -39,6 +39,9 @@ describe('ImageStorageService', () => {
     expect(readdirSync(process.env.RESEARCH_DATA_DIR!)).toEqual([name]);
     await svc.remove(name);
     expect(existsSync(join(process.env.RESEARCH_DATA_DIR!, name))).toBe(false);
+  });
+  it('read throws NotFound when the file is missing', async () => {
+    await expect(svc.read('00000000-0000-0000-0000-000000000000.png')).rejects.toThrow(NotFoundException);
   });
   it('read rejects path-like names', async () => {
     await expect(svc.read('../x.png')).rejects.toThrow();

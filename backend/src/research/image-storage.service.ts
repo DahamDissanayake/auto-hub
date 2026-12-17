@@ -3,7 +3,7 @@ import { InjectRepository } from '@nestjs/typeorm';
 import { In, Repository } from 'typeorm';
 import { randomUUID } from 'crypto';
 import { createReadStream, ReadStream } from 'fs';
-import { mkdir, unlink, writeFile } from 'fs/promises';
+import { mkdir, stat, unlink, writeFile } from 'fs/promises';
 import { join } from 'path';
 import { EntryImage } from './entities/entry-image.entity';
 
@@ -55,6 +55,7 @@ export class ImageStorageService {
   async read(storedName: string): Promise<{ stream: ReadStream; mime: string }> {
     if (!STORED.test(storedName)) throw new NotFoundException();
     const mime = MIME[storedName.split('.').pop()!];
+    try { await stat(join(this.dir(), storedName)); } catch { throw new NotFoundException(); }
     return { stream: createReadStream(join(this.dir(), storedName)), mime };
   }
 

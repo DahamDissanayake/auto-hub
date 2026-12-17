@@ -44,6 +44,10 @@ export class ThreadController {
     const mime = row.mimeType;
     res.setHeader('Content-Type', mime);
     res.setHeader('Cache-Control', 'private');
+    res.setHeader('X-Content-Type-Options', 'nosniff');
+    stream.on('error', () => {
+      if (!res.headersSent) { res.statusCode = 404; res.end(); } else res.destroy();
+    });
     stream.pipe(res);
   }
 }

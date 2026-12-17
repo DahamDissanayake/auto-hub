@@ -86,6 +86,10 @@ export class ThreadService {
 
   async edit(entryId: string, body: string) {
     const e = await this.get(entryId);
+    const text = (body ?? '').trim();
+    if (!text && (await this.images.count({ where: { entryId } })) === 0) {
+      throw new BadRequestException('Entry needs text or images');
+    }
     e.body = body ?? '';
     e.editedAt = new Date();
     return this.entries.save(e);

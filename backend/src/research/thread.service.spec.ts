@@ -77,4 +77,14 @@ describe('ThreadService', () => {
     const all = await svc.list('t1', true);
     expect(all.map((e: any) => e.id)).toEqual(['b', 'a']);
   });
+  it('edit rejects empty body when entry has no images', async () => {
+    const { svc, images } = build([], [{ id: 'e1', taskId: 't1' }]);
+    images.count.mockResolvedValue(0);
+    await expect(svc.edit('e1', '  ')).rejects.toThrow(BadRequestException);
+  });
+  it('edit allows empty body when entry has an image', async () => {
+    const { svc, images } = build([], [{ id: 'e1', taskId: 't1' }]);
+    images.count.mockResolvedValue(1);
+    await expect(svc.edit('e1', '')).resolves.toBeDefined();
+  });
 });
