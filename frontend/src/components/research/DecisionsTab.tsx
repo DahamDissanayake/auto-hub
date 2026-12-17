@@ -1,9 +1,12 @@
 'use client'
+import { useState } from 'react'
 import type { ProjectDetail, ResearchDecision } from '@/lib/research/types'
 import { useResearchActions } from '@/lib/hooks/useResearch'
+import EditDrawer from './EditDrawer'
+import DecisionForm from './forms/DecisionForm'
 import TaskLinks from './TaskLinks'
 
-function Card({ d, project }: { d: ResearchDecision; project: ProjectDetail }) {
+function Card({ d, project, onEdit }: { d: ResearchDecision; project: ProjectDetail; onEdit: () => void }) {
   const { setChoice } = useResearchActions()
   return (
     <div className="xc">
@@ -19,6 +22,7 @@ function Card({ d, project }: { d: ResearchDecision; project: ProjectDetail }) {
         <dt>Pick rule</dt><dd>{d.pickRule}</dd>
         <dt>Decided in</dt><dd><TaskLinks codes={d.taskCodes} tasks={project.tasks} /></dd>
       </dl>
+      <button type="button" className="ef-btn" aria-label={`Edit ${d.code}`} onClick={onEdit}>Edit</button>
       <textarea className="note" aria-label={`Result notes for ${d.title}`} placeholder="Result: numbers and why"
         defaultValue={d.notes} key={d.notes}
         onBlur={(e) => { if (e.target.value !== d.notes) setChoice.mutate({ id: d.id, chosen: d.chosen, notes: e.target.value }) }} />
@@ -27,6 +31,13 @@ function Card({ d, project }: { d: ResearchDecision; project: ProjectDetail }) {
 }
 
 export default function DecisionsTab({ project }: { project: ProjectDetail }) {
-  if (project.decisions.length === 0) return <div className="rs-muted p-6">No decisions defined yet.</div>
-  return <div className="xs">{project.decisions.map((d) => <Card key={d.id} d={d} project={project} />)}</div>
+  const [edit, setEdit] = useState<{ decision?: ResearchDecision } | null>(null)
+  const drawer = edit && (
+    <EditDrawer title={edit.decision ? `Edit ${edit.decision.code}` : 'Add decision'} onClose={() => setEdit(null)}>
+      <DecisionForm project={project} decision={edit.decision} onDone={() => setEdit(null)} />
+    </EditDrawer>
+  )
+  const bar = <div className="ef-bar"><button type="button" className="ef-btn" onClick={() => setEdit({})}>Add decision</button></div>
+  if (project.decisions.length === 0) return <><div className="rs-muted p-6">No decisions defined yet.</div>{bar}{drawer}</>
+  return <>{bar}<div className="xs">{project.decisions.map((d) => <Card key={d.id} d={d} project={project} onEdit={() => setEdit({ decision: d })} />)}</div>{drawer}</>
 }

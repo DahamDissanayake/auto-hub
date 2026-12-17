@@ -155,3 +155,23 @@
 .rs .srow{padding:6px 0;border-bottom:1px solid #141414}
 .rs .dx{border:1px solid var(--ln);border-radius:14px;padding:12px 14px;margin-top:8px;font-size:15px}
 /* ===== /tasks tab ===== */
+
+/* ===== edit forms ===== */
+.ef-bar { display: flex; gap: 8px; margin: 8px 0; }
+.ef-btn { font: inherit; font-size: 12px; padding: 4px 10px; border: 1px solid var(--line, #888); background: transparent; color: inherit; border-radius: 6px; cursor: pointer; }
+.edit-drawer { overflow-y: auto; }
+.edit-drawer .dtop h2 { margin: 0; flex: 1; }
+.ef { display: flex; flex-direction: column; gap: 12px; padding: 12px 0; }
+.ef-field { display: flex; flex-direction: column; gap: 4px; }
+.ef-field label, .ef-multi legend { font-size: 12px; opacity: .8; }
+.ef input:not([type=checkbox]), .ef select, .ef textarea { font: inherit; padding: 6px 8px; border: 1px solid var(--line, #888); border-radius: 6px; background: transparent; color: inherit; }
+.ef [aria-invalid=true] { border-color: #d33; }
+.ef-row { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; }
+.ef-multi { display: flex; flex-wrap: wrap; gap: 6px 12px; border: 1px solid var(--line, #888); border-radius: 6px; padding: 8px; max-height: 140px; overflow-y: auto; }
+.ef-multi label, .ef-check { display: flex; gap: 6px; align-items: center; font-size: 13px; }
+.ef-err { color: #d33; font-size: 12px; margin: 0; }
+.ef-actions { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
+.ef-primary { font-weight: 600; }
+.ef-danger { color: #d33; }
+.ef-confirm { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
+/* ===== /edit forms ===== */
