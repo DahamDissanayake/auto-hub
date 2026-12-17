@@ -1,8 +1,10 @@
 'use client'
+import { useCallback, useEffect } from 'react'
 import { usePathname, useRouter, useSearchParams } from 'next/navigation'
 import { useProject } from '@/lib/hooks/useResearch'
 import BoardHeader from './BoardHeader'
 import Tabs, { TAB_IDS } from './Tabs'
+import TaskDrawer from './TaskDrawer'
 import { TAB_PANELS, type TabId } from './tabPanels'
 
 export default function ProjectBoard({ projectId }: { projectId: string }) {
@@ -19,6 +21,16 @@ export default function ProjectBoard({ projectId }: { projectId: string }) {
     router.replace(`${pathname}?${q.toString()}`)
   }
 
+  const taskParam = params.get('task')
+  const closeDrawer = useCallback(() => {
+    const q = new URLSearchParams(params.toString())
+    q.delete('task')
+    const qs = q.toString()
+    router.replace(qs ? `${pathname}?${qs}` : pathname)
+  }, [params, pathname, router])
+  const stale = !!project && !!taskParam && !project.tasks.some((t) => t.code === taskParam)
+  useEffect(() => { if (stale) closeDrawer() }, [stale, closeDrawer])
+
   if (isLoading) return <div className="rs-muted p-6">Loading...</div>
   if (isError || !project) {
     if ((error as any)?.response?.status === 404) return <div role="alert" className="rs-muted p-6">Project not found</div>
@@ -29,11 +41,14 @@ export default function ProjectBoard({ projectId }: { projectId: string }) {
     )
   }
   const Panel = TAB_PANELS[tab]
+  const openCode = params.get('task')
+  const openTask = openCode ? project.tasks.find((t) => t.code === openCode) : undefined
   return (
     <div>
       <BoardHeader project={project} />
       <Tabs active={tab} onChange={setTab} />
       <div role="tabpanel" id="rs-tabpanel" aria-labelledby={`rs-tab-${tab}`}><Panel project={project} /></div>
+      {openTask && <TaskDrawer project={project} task={openTask} onClose={closeDrawer}>{/* thread slot (Task 11) */}</TaskDrawer>}
     </div>
   )
 }
