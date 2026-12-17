@@ -1,10 +1,12 @@
 import { Controller, NotFoundException, Get, Param, Query, Res, UseGuards } from '@nestjs/common';
+import { SkipThrottle } from '@nestjs/throttler';
 import { Public } from '../auth/decorators/public.decorator';
 import { SiteKeyGuard } from './site-key.guard';
 import { PublicService } from './public.service';
 import { ImageStorageService } from './image-storage.service';
 
 @Public()
+@SkipThrottle()
 @UseGuards(SiteKeyGuard)
 @Controller('public/research')
 export class PublicController {

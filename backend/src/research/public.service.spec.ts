@@ -92,3 +92,18 @@ describe('PublicService uniform 404s and DTO', () => {
     expect(Object.keys(out[0].images[0]).sort()).toEqual(['id', 'mimeType', 'position', 'size']);
   });
 });
+
+describe('PublicService error logging', () => {
+  it('logs non-404 errors and still returns the uniform 404', async () => {
+    const { Logger } = require('@nestjs/common');
+    const warn = jest.spyOn(Logger.prototype, 'warn').mockImplementation(() => undefined);
+    const { svc, domains } = build();
+    domains.findOne.mockRejectedValueOnce(new Error('db down'));
+    await expect(svc.byHost('a.com')).rejects.toBeInstanceOf(NotFoundException);
+    expect(warn).toHaveBeenCalledWith(expect.stringContaining('db down'));
+    warn.mockClear();
+    await expect(svc.byHost('b.com')).rejects.toBeInstanceOf(NotFoundException);
+    expect(warn).not.toHaveBeenCalled();
+    warn.mockRestore();
+  });
+});

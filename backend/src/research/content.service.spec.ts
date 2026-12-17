@@ -91,3 +91,16 @@ describe('ContentService phase/week validation', () => {
     await expect(s.update('task', t.id, { weekEnd: 1 })).rejects.toBeInstanceOf(BadRequestException);
   });
 });
+
+describe('ContentService week PATCH', () => {
+  it('allows clearing weekStart with explicit null while lowering weekEnd', async () => {
+    const { s } = make();
+    const t: any = await s.create('task', 'p1', { code: 'W', title: 't', weekStart: 3, weekEnd: 5 });
+    await expect(s.update('task', t.id, { weekStart: null, weekEnd: 2 })).resolves.toMatchObject({ weekStart: null, weekEnd: 2 });
+  });
+  it('still rejects weekEnd alone below the stored weekStart', async () => {
+    const { s } = make();
+    const t: any = await s.create('task', 'p1', { code: 'W', title: 't', weekStart: 3, weekEnd: 5 });
+    await expect(s.update('task', t.id, { weekEnd: 2 })).rejects.toBeInstanceOf(BadRequestException);
+  });
+});

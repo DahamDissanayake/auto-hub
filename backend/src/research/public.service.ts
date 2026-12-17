@@ -1,4 +1,4 @@
-import { Injectable, NotFoundException } from '@nestjs/common';
+import { Injectable, Logger, NotFoundException } from '@nestjs/common';
 import { InjectRepository } from '@nestjs/typeorm';
 import { Repository } from 'typeorm';
 import { ResearchDomain } from './entities/domain.entity';
@@ -12,6 +12,11 @@ import { normalizeHostname } from './hostname';
 
 export const UUID_RE = /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i;
 const nf = () => new NotFoundException();
+const log = new Logger('PublicService');
+const swallow = (e: unknown): never => {
+  if (!(e instanceof NotFoundException)) log.warn(`public lookup failed: ${e instanceof Error ? e.message : String(e)}`);
+  throw nf();
+};
 
 @Injectable()
 export class PublicService {
@@ -38,7 +43,7 @@ export class PublicService {
       if (!d || !(await this.isPublic(d.projectId))) throw nf();
       const { domains: _omit, ...rest } = await this.projectsSvc.get(d.projectId);
       return rest;
-    } catch { throw nf(); }
+    } catch (e) { swallow(e); }
   }
 
   async thread(taskId: string) {
@@ -51,7 +56,7 @@ export class PublicService {
         id: r.id, body: r.body, createdAt: r.createdAt, editedAt: r.editedAt,
         images: r.images.map((i) => ({ id: i.id, mimeType: i.mimeType, size: i.size, position: i.position })),
       }));
-    } catch { throw nf(); }
+    } catch (e) { swallow(e); }
   }
 
   /** Returns the image row; throws 404 unless entry is visible and project public. */
@@ -62,6 +67,6 @@ export class PublicService {
       const e = await this.entries.findOne({ where: { id: row.entryId } });
       if (!e || e.hidden || !(await this.isPublic(e.projectId))) throw nf();
       return row;
-    } catch { throw nf(); }
+    } catch (e) { swallow(e); }
   }
 }
