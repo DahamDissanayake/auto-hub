@@ -4,5 +4,5 @@ import path from 'path'
 
 export default defineConfig({
   plugins: [react()],
-  test: { environment: 'jsdom', globals: true, setupFiles: './vitest.setup.ts', alias: { '@': path.resolve(__dirname, './src') } },
+  test: { environment: 'jsdom', globals: true, setupFiles: './vitest.setup.ts', alias: { '@': path.resolve(__dirname, './src'), 'server-only': path.resolve(__dirname, './vitest.empty.ts') } },
 })

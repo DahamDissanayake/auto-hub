@@ -15,9 +15,9 @@ export default function BoardHeader({ project }: { project: PublicProject }) {
       {project.summary && <p className="rs-muted">{project.summary}</p>}
       {(project.repoUrl || project.resources.length > 0) && (
         <div className="res">
-          {project.repoUrl && httpOnly(project.repoUrl) && <a href={project.repoUrl} target="_blank" rel="noopener noreferrer">Repository</a>}
+          {project.repoUrl && httpOnly(project.repoUrl) && <a href={project.repoUrl} target="_blank" rel="noopener noreferrer nofollow">Repository</a>}
           {project.resources.filter((r) => httpOnly(r.url)).map((r) => (
-            <a key={r.id} href={r.url} target="_blank" rel="noopener noreferrer">{r.label}</a>
+            <a key={r.id} href={r.url} target="_blank" rel="noopener noreferrer nofollow">{r.label}</a>
           ))}
         </div>
       )}

@@ -1,4 +1,5 @@
-import { describe, it, expect, vi, beforeEach } from 'vitest'
+import { describe, it, expect, vi, beforeEach, afterEach } from 'vitest'
+import { renderToStaticMarkup } from 'react-dom/server'
 import { render, screen } from '@testing-library/react'
 
 vi.mock('next/headers', () => ({ headers: () => new Headers({ host: 'x.test' }) }))
@@ -11,6 +12,7 @@ import NotFound from './not-found'
 import TaskCard from '@/components/TaskCard'
 
 beforeEach(() => { fetchByHost.mockReset(); fetchThread.mockReset() })
+afterEach(() => { vi.unstubAllEnvs() })
 
 describe('page', () => {
   it('calls notFound when the backend has nothing', async () => {
@@ -32,6 +34,17 @@ describe('page', () => {
     expect(screen.getByText('Proj')).toBeInTheDocument()
     expect(screen.queryByText('Settings')).toBeNull()
     expect(screen.getByRole('tab', { name: 'Test suites' })).toHaveAttribute('href', '?tab=suites')
+  })
+})
+
+describe('secrecy', () => {
+  it('site key never appears in rendered HTML', async () => {
+    vi.stubEnv('RESEARCH_SITE_KEY', 'sekret-key')
+    fetchByHost.mockResolvedValue({ name: 'Proj', summary: '', repoUrl: 'https://r.example', startDate: null, endDate: null, deadlineLabel: null, deadlineDate: null,
+      stats: { done: 0, total: 0, currentWeek: 1, totalWeeks: 0, nextGate: null, daysToDeadline: null },
+      phases: [], tasks: [], gates: [], decisions: [], suites: [], resources: [] })
+    const html = renderToStaticMarkup(await Page({ searchParams: {} }))
+    expect(html).not.toContain('sekret-key'); expect(html).toContain('nofollow')
   })
 })
 
