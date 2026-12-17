@@ -15,8 +15,8 @@ export function Tick({ task, onToggle }: { task: Pick<ResearchTask, 'code' | 'do
   )
 }
 
-export default function TaskCard({ task, ready, waitingOn, onOpen, onToggle }: {
-  task: ResearchTask; ready: boolean; waitingOn: string[]; onOpen: () => void; onToggle: () => void
+export default function TaskCard({ task, ready, waitingOn, onOpen, onToggle, onEdit }: {
+  task: ResearchTask; ready: boolean; waitingOn: string[]; onOpen: () => void; onToggle: () => void; onEdit?: () => void
 }) {
   return (
     <div className={`card${task.done ? ' dn' : ''}`} data-ready={ready}>
@@ -36,6 +36,7 @@ export default function TaskCard({ task, ready, waitingOn, onOpen, onToggle }: {
         <div className="cst">Waiting on <b>{waitingOn.join(', ')}</b></div>
       )}
       <button type="button" className="more" aria-label={`Open ${task.code}`} onClick={onOpen}>Open</button>
+      {onEdit && <button type="button" className="ef-btn" aria-label={`Edit ${task.code}`} onClick={onEdit}>Edit</button>}
     </div>
   )
 }
