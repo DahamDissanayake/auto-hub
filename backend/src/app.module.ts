@@ -18,6 +18,17 @@ import { DockerModule } from './docker/docker.module';
 import { IrModule } from './ir/ir.module';
 import { IrRemote } from './ir/entities/ir-remote.entity';
 import { IrButton } from './ir/entities/ir-button.entity';
+import { ResearchModule } from './research/research.module';
+import { ResearchProject } from './research/entities/project.entity';
+import { ResearchPhase } from './research/entities/phase.entity';
+import { ResearchTask } from './research/entities/task.entity';
+import { ResearchGate } from './research/entities/gate.entity';
+import { ResearchDecision } from './research/entities/decision.entity';
+import { ResearchSuite } from './research/entities/suite.entity';
+import { ThreadEntry } from './research/entities/thread-entry.entity';
+import { EntryImage } from './research/entities/entry-image.entity';
+import { ResearchResource } from './research/entities/resource.entity';
+import { ResearchDomain } from './research/entities/domain.entity';
 import { JwtAuthGuard } from './auth/guards/jwt-auth.guard';
 import { Plugin } from './plugins/entities/plugin.entity';
 import { PluginExecution } from './plugins/entities/plugin-execution.entity';
@@ -39,7 +50,9 @@ import { AddDevicesAndLoginEvents1750600000000 } from './migrations/175060000000
       useFactory: (config: ConfigService) => ({
         type: 'postgres',
         url: config.get('DATABASE_URL'),
-        entities: [Plugin, PluginExecution, ScheduledJob, AppSetting, Device, LoginEvent, IrRemote, IrButton],
+        entities: [Plugin, PluginExecution, ScheduledJob, AppSetting, Device, LoginEvent, IrRemote, IrButton,
+          ResearchProject, ResearchPhase, ResearchTask, ResearchGate, ResearchDecision,
+          ResearchSuite, ThreadEntry, EntryImage, ResearchResource, ResearchDomain],
         migrations: [AddDevicesAndLoginEvents1750600000000],
         migrationsRun: true,
         synchronize: false,
@@ -64,6 +77,7 @@ import { AddDevicesAndLoginEvents1750600000000 } from './migrations/175060000000
     SettingsModule,
     DockerModule,
     IrModule,
+    ResearchModule,
   ],
   providers: [
     { provide: APP_GUARD, useClass: JwtAuthGuard },
