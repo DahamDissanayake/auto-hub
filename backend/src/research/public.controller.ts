@@ -1,4 +1,4 @@
-import { Controller, Get, Param, Query, Res, UseGuards } from '@nestjs/common';
+import { Controller, NotFoundException, Get, Param, Query, Res, UseGuards } from '@nestjs/common';
 import { Public } from '../auth/decorators/public.decorator';
 import { SiteKeyGuard } from './site-key.guard';
 import { PublicService } from './public.service';
@@ -17,12 +17,18 @@ export class PublicController {
   @Get('images/:id')
   async image(@Param('id') id: string, @Res() res: any) {
     const row = await this.svc.image(id);
-    const { stream } = await this.storage.read(row.fileName);
+    let stream: any;
+    try { ({ stream } = await this.storage.read(row.fileName)); } catch { throw new NotFoundException(); }
     res.setHeader('Content-Type', row.mimeType);
     res.setHeader('Cache-Control', 'public, max-age=300');
+    res.setHeader('Vary', 'X-Research-Site-Key');
     res.setHeader('X-Content-Type-Options', 'nosniff');
+    res.on('close', () => stream.destroy());
     stream.on('error', () => {
-      if (!res.headersSent) { res.statusCode = 404; res.end(); } else res.destroy();
+      if (!res.headersSent) {
+        res.removeHeader('Cache-Control'); res.removeHeader('Content-Type');
+        res.statusCode = 404; res.end();
+      } else res.destroy();
     });
     stream.pipe(res);
   }

@@ -33,25 +33,35 @@ export class PublicService {
   async byHost(host: string) {
     let h: string;
     try { h = normalizeHostname(host); } catch { throw nf(); }
-    const d = await this.domains.findOne({ where: { hostname: h } });
-    if (!d || !(await this.isPublic(d.projectId))) throw nf();
-    const { domains: _omit, ...rest } = await this.projectsSvc.get(d.projectId);
-    return rest;
+    try {
+      const d = await this.domains.findOne({ where: { hostname: h } });
+      if (!d || !(await this.isPublic(d.projectId))) throw nf();
+      const { domains: _omit, ...rest } = await this.projectsSvc.get(d.projectId);
+      return rest;
+    } catch { throw nf(); }
   }
 
   async thread(taskId: string) {
     if (!UUID_RE.test(taskId ?? '')) throw nf();
-    const t = await this.tasks.findOne({ where: { id: taskId } });
-    if (!t || !(await this.isPublic(t.projectId))) throw nf();
-    return this.threads.list(taskId, false);
+    try {
+      const t = await this.tasks.findOne({ where: { id: taskId } });
+      if (!t || !(await this.isPublic(t.projectId))) throw nf();
+      const rows = await this.threads.list(taskId, false);
+      return rows.map((r) => ({
+        id: r.id, body: r.body, createdAt: r.createdAt, editedAt: r.editedAt,
+        images: r.images.map((i) => ({ id: i.id, mimeType: i.mimeType, size: i.size, position: i.position })),
+      }));
+    } catch { throw nf(); }
   }
 
   /** Returns the image row; throws 404 unless entry is visible and project public. */
   async image(imageId: string) {
     if (!UUID_RE.test(imageId ?? '')) throw nf();
-    const row = await this.threads.imageFile(imageId);
-    const e = await this.entries.findOne({ where: { id: row.entryId } });
-    if (!e || e.hidden || !(await this.isPublic(e.projectId))) throw nf();
-    return row;
+    try {
+      const row = await this.threads.imageFile(imageId);
+      const e = await this.entries.findOne({ where: { id: row.entryId } });
+      if (!e || e.hidden || !(await this.isPublic(e.projectId))) throw nf();
+      return row;
+    } catch { throw nf(); }
   }
 }

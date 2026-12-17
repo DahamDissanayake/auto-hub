@@ -57,3 +57,38 @@ describe('PublicService', () => {
     expect(await build({ image, entry: { id: 'e', hidden: false }, project: pub }).svc.image('33333333-3333-3333-3333-333333333333')).toBe(image);
   });
 });
+
+describe('PublicService uniform 404s and DTO', () => {
+  const U = '33333333-3333-3333-3333-333333333333';
+  const img = { id: 'i', entryId: 'e', projectId: P, fileName: 'f', mimeType: 'image/png' };
+  it('image failures all yield identical responses', async () => {
+    const cases = [
+      build().svc.image(U), // unknown image
+      build({ image: img, entry: { id: 'e', hidden: true }, project: pub }).svc.image(U),
+      build({ image: img, entry: { id: 'e', hidden: false }, project: hid }).svc.image(U),
+      build({ image: img, project: pub }).svc.image(U), // entry missing
+      build().svc.image('nope'),
+    ];
+    const res = await Promise.all(cases.map((p) => p.then(() => 'ok', (e) => JSON.stringify([e.getStatus(), e.getResponse()]))));
+    expect(new Set(res).size).toBe(1);
+    expect(res[0]).toContain('404');
+  });
+  it('thread and byHost failures are identical', async () => {
+    const T = '22222222-2222-2222-2222-222222222222';
+    const t = await Promise.all([
+      build().svc.thread(T), build({ task: { id: 't', projectId: P }, project: hid }).svc.thread(T), build().svc.thread('x'),
+    ].map((p) => p.then(() => 'ok', (e) => JSON.stringify(e.getResponse()))));
+    const h = await Promise.all([
+      build().svc.byHost('a.com'), build({ domain: { hostname: 'a.com', projectId: P }, project: hid }).svc.byHost('a.com'), build().svc.byHost('bad host!'),
+    ].map((p) => p.then(() => 'ok', (e) => JSON.stringify(e.getResponse()))));
+    expect(new Set([...t, ...h]).size).toBe(1);
+  });
+  it('thread returns public DTO keys only', async () => {
+    const T = '22222222-2222-2222-2222-222222222222';
+    const b = build({ task: { id: 't', projectId: P }, project: pub });
+    b.threads.list.mockResolvedValue([{ id: 'e', projectId: P, taskId: T, hidden: false, body: 'b', createdAt: new Date(), editedAt: null, images: [{ id: 'i', mimeType: 'image/png', size: 1, position: 0, extra: 1 }] }]);
+    const out: any = await b.svc.thread(T);
+    expect(Object.keys(out[0]).sort()).toEqual(['body', 'createdAt', 'editedAt', 'id', 'images']);
+    expect(Object.keys(out[0].images[0]).sort()).toEqual(['id', 'mimeType', 'position', 'size']);
+  });
+});
