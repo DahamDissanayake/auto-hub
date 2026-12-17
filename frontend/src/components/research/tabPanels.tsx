@@ -1,5 +1,6 @@
 import type { ReactNode } from 'react'
 import type { ProjectDetail } from '@/lib/research/types'
+import TimelineTab from './TimelineTab'
 
 export type TabId = 'timeline' | 'tasks' | 'gates' | 'decisions' | 'suites' | 'settings'
 export const TAB_LABELS: Record<TabId, string> = {
@@ -13,7 +14,7 @@ export function TabPlaceholder({ name }: { name: string }) {
 type Panel = (p: { project: ProjectDetail }) => ReactNode
 // One line per tab: later tasks replace only their own line.
 export const TAB_PANELS: Record<TabId, Panel> = {
-  timeline: () => <TabPlaceholder name="Timeline" />,
+  timeline: (p) => <TimelineTab {...p} />,
   tasks: () => <TabPlaceholder name="Tasks" />,
   gates: () => <TabPlaceholder name="Gates" />,
   decisions: () => <TabPlaceholder name="Decisions" />,

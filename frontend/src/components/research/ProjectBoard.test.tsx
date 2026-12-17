@@ -36,7 +36,7 @@ describe('ProjectBoard', () => {
     render(<ProjectBoard projectId="a" />)
     for (const n of ['Timeline', 'Tasks', 'Gates', 'Decisions', 'Test suites', 'Settings'])
       expect(screen.getByRole('tab', { name: n })).toBeInTheDocument()
-    expect(screen.getByTestId('tab-placeholder')).toHaveTextContent('Timeline')
+    expect(screen.getByText(/No tasks yet/)).toBeInTheDocument()
     fireEvent.click(screen.getByRole('tab', { name: 'Tasks' }))
     expect(replace).toHaveBeenCalledWith(expect.stringContaining('tab=tasks'))
   })
@@ -47,7 +47,7 @@ describe('ProjectBoard', () => {
     unmount()
     query = 'tab=bogus'
     render(<ProjectBoard projectId="a" />)
-    expect(screen.getByTestId('tab-placeholder')).toHaveTextContent('Timeline')
+    expect(screen.getByText(/No tasks yet/)).toBeInTheDocument()
   })
   it('distinguishes 404 from other load errors', () => {
     detail.data = undefined; detail.err = { response: { status: 404 } }
