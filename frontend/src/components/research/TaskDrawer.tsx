@@ -53,7 +53,7 @@ function Body({ task, onClose, onToggle, ready, children }: { task: ResearchTask
         {task.tests && (<><h4>Tests</h4><div className="dx">{task.tests}</div></>)}
         {task.doneWhen && (<><h4>Done when</h4><div className="dx">{task.doneWhen}</div></>)}
         {/* thread slot */}
-        <Thread taskId={task.id} />
+        <Thread key={task.id} taskId={task.id} />
         {children}
       </aside>
     </>

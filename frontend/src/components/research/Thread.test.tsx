@@ -2,11 +2,13 @@ import { describe, it, expect, vi } from 'vitest'
 import { render, screen, fireEvent } from '@testing-library/react'
 
 const del = vi.fn()
+const post = vi.fn()
+let postState: any = { isError: false }
 let data: any[] = []
 vi.mock('@/lib/hooks/useResearch', () => {
   const m = (fn = vi.fn()) => ({ mutate: fn, mutateAsync: fn, isPending: false, isError: false })
   return { useThread: () => ({ data, isLoading: false }),
-    useResearchActions: () => ({ postEntry: m(), editEntry: m(), hideEntry: m(), deleteEntry: m(del) }) }
+    useResearchActions: () => ({ postEntry: { ...m(post), ...postState }, editEntry: m(), hideEntry: m(), deleteEntry: m(del) }) }
 })
 vi.mock('./AuthImage', () => ({ default: ({ alt }: { alt: string }) => <span>{alt}</span> }))
 import Thread from './Thread'
@@ -46,5 +48,16 @@ describe('Thread', () => {
     data = []
     render(<Thread taskId="t" />)
     expect(screen.getByText('No notes yet.')).toBeTruthy()
+  })
+  it('resets composer and error when taskId changes (keyed)', () => {
+    data = []
+    postState = { isError: true, error: { response: { data: { message: 'boom' } } } }
+    const { rerender } = render(<Thread key="a" taskId="a" />)
+    fireEvent.change(screen.getByLabelText('Add a note'), { target: { value: 'draft' } })
+    expect(screen.getByText('boom')).toBeTruthy()
+    postState = { isError: false }
+    rerender(<Thread key="b" taskId="b" />)
+    expect((screen.getByLabelText('Add a note') as HTMLTextAreaElement).value).toBe('')
+    expect(screen.queryByText('boom')).toBeNull()
   })
 })

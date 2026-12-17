@@ -164,6 +164,7 @@
 .rs .tprimary{font-weight:600}
 .rs .tprimary:disabled{opacity:.4;cursor:not-allowed}
 .rs .tdanger{border-color:#c0392b}
+.rs .tpick{position:relative}
 .rs .tpick input{position:absolute;width:1px;height:1px;opacity:0;overflow:hidden}
 .rs .tpick:focus-within{outline:2px solid currentColor;outline-offset:2px}
 .rs .tthumbs{display:flex;gap:8px;flex-wrap:wrap;margin-top:8px}

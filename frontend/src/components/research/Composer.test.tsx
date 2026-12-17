@@ -47,3 +47,14 @@ describe('Composer', () => {
     await waitFor(() => expect((screen.getByLabelText('Add a note') as HTMLTextAreaElement).value).toBe(''))
   })
 })
+
+describe('Composer polish', () => {
+  it('ignores duplicates and shows all messages', () => {
+    render(<Composer onSubmit={vi.fn()} />)
+    const a = file('a.png', 10)
+    pick([a, a, file('big.png', 9 * 1024 * 1024)])
+    expect(screen.getAllByAltText(/Selected image/)).toHaveLength(1)
+    const t = screen.getByRole('alert').textContent
+    expect(t).toMatch(/already added/); expect(t).toMatch(/8 MB/)
+  })
+})
