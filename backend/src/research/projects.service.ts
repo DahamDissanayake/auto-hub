@@ -27,6 +27,7 @@ export type ProjectDetail = ProjectSummary & {
   resources: ResearchResource[]; domains: ResearchDomain[];
 };
 
+const isUnique = (e: any) => (e?.code ?? e?.driverError?.code) === '23505';
 const cmp = (a: string | null, b: string | null) => (a ?? '').localeCompare(b ?? '');
 
 @Injectable()
@@ -90,8 +91,16 @@ export class ProjectsService {
   }
 
   async create(dto: Partial<ResearchProject>): Promise<ResearchProject> {
-    const slug = await this.slugFor(dto.name as string);
-    return this.projects.save(this.projects.create({ ...dto, slug }));
+    const data = { ...dto, repoUrl: dto.repoUrl || null };
+    for (let attempt = 0; ; attempt++) {
+      const slug = await this.slugFor(dto.name as string);
+      try {
+        return await this.projects.save(this.projects.create({ ...data, slug }));
+      } catch (e) {
+        if (!isUnique(e)) throw e;
+        if (attempt >= 1) throw new ConflictException('Project slug already taken');
+      }
+    }
   }
 
   private async mustFind(id: string): Promise<ResearchProject> {
@@ -126,6 +135,7 @@ export class ProjectsService {
   async update(id: string, dto: Partial<ResearchProject>): Promise<ResearchProject> {
     const p = await this.mustFind(id);
     Object.assign(p, dto);
+    if ('repoUrl' in dto) p.repoUrl = dto.repoUrl || null;
     return this.projects.save(p);
   }
 
@@ -155,7 +165,12 @@ export class ProjectsService {
     if (await this.domains.findOne({ where: { hostname: host } })) {
       throw new ConflictException('Hostname already paired to a project');
     }
-    return this.domains.save(this.domains.create({ projectId: id, hostname: host }));
+    try {
+      return await this.domains.save(this.domains.create({ projectId: id, hostname: host }));
+    } catch (e) {
+      if (isUnique(e)) throw new ConflictException('Hostname already paired to a project');
+      throw e;
+    }
   }
 
   async removeDomain(id: string, domainId: string): Promise<void> {

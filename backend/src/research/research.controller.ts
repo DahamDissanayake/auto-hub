@@ -1,25 +1,25 @@
 import { Body, Controller, Delete, Get, HttpCode, Param, Patch, Post } from '@nestjs/common';
-import { IsDateString, IsIn, IsOptional, IsString, IsUrl, MinLength } from 'class-validator';
+import { IsDateString, IsIn, IsOptional, IsString, IsUrl, MinLength, ValidateIf } from 'class-validator';
 import { ProjectsService } from './projects.service';
 
-class CreateProjectDto {
+export class CreateProjectDto {
   @IsString() @MinLength(1) name: string;
   @IsOptional() @IsString() summary?: string;
   @IsOptional() @IsDateString() startDate?: string;
   @IsOptional() @IsDateString() endDate?: string | null;
   @IsOptional() @IsString() deadlineLabel?: string | null;
   @IsOptional() @IsDateString() deadlineDate?: string | null;
-  @IsOptional() @IsString() repoUrl?: string | null;
+  @ValidateIf((o) => o.repoUrl != null && o.repoUrl !== '') @IsUrl({ protocols: ['http', 'https'], require_protocol: true }) repoUrl?: string | null;
   @IsOptional() @IsIn(['public', 'hidden']) visibility?: 'public' | 'hidden';
 }
-class UpdateProjectDto {
+export class UpdateProjectDto {
   @IsOptional() @IsString() @MinLength(1) name?: string;
   @IsOptional() @IsString() summary?: string;
   @IsOptional() @IsDateString() startDate?: string;
   @IsOptional() @IsDateString() endDate?: string | null;
   @IsOptional() @IsString() deadlineLabel?: string | null;
   @IsOptional() @IsDateString() deadlineDate?: string | null;
-  @IsOptional() @IsString() repoUrl?: string | null;
+  @ValidateIf((o) => o.repoUrl != null && o.repoUrl !== '') @IsUrl({ protocols: ['http', 'https'], require_protocol: true }) repoUrl?: string | null;
   @IsOptional() @IsIn(['public', 'hidden']) visibility?: 'public' | 'hidden';
 }
 class ResourceDto {

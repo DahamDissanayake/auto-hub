@@ -1,4 +1,7 @@
-import { ResearchController } from './research.controller';
+import 'reflect-metadata';
+import { validate } from 'class-validator';
+import { plainToInstance } from 'class-transformer';
+import { ResearchController, UpdateProjectDto } from './research.controller';
 
 describe('ResearchController', () => {
   const svc: any = {
@@ -16,5 +19,13 @@ describe('ResearchController', () => {
     await c.removeResource('1', 'r'); expect(svc.removeResource).toHaveBeenCalledWith('1', 'r');
     c.addDomain('1', { hostname: 'a.com' }); expect(svc.addDomain).toHaveBeenCalledWith('1', 'a.com');
     await c.removeDomain('1', 'd'); expect(svc.removeDomain).toHaveBeenCalledWith('1', 'd');
+  });
+
+  it('validates repoUrl as http/https, allowing null or empty', async () => {
+    const bad = await validate(plainToInstance(UpdateProjectDto, { repoUrl: 'ftp://x.io/a' }));
+    expect(bad.length).toBe(1);
+    for (const v of [null, '', 'https://github.com/a/b']) {
+      expect(await validate(plainToInstance(UpdateProjectDto, { repoUrl: v }))).toHaveLength(0);
+    }
   });
 });

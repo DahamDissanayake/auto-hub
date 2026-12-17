@@ -75,4 +75,20 @@ describe('ProjectsService', () => {
     expect(d.stats).toMatchObject({ done: 1, total: 2, totalWeeks: 4, nextGate: 'G1' });
     expect(d.tasks).toHaveLength(2);
   });
+
+  it('addDomain maps a unique violation to Conflict', async () => {
+    const { svc, r } = build({ project: repo([{ id: 'p1' }]) });
+    r.domain.save.mockRejectedValue({ code: '23505' });
+    await expect(svc.addDomain('p1', 'a.com')).rejects.toBeInstanceOf(ConflictException);
+  });
+
+  it('create retries once on slug unique violation', async () => {
+    const { svc, r } = build();
+    r.project.save.mockRejectedValueOnce({ code: '23505' });
+    const p: any = await svc.create({ name: 'X' } as any);
+    expect(r.project.save).toHaveBeenCalledTimes(2);
+    expect(p.slug).toBe('x');
+    r.project.save.mockRejectedValue({ code: '23505' });
+    await expect(svc.create({ name: 'X' } as any)).rejects.toBeInstanceOf(ConflictException);
+  });
 });
