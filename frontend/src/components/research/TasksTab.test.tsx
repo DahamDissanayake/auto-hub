@@ -11,6 +11,7 @@ vi.mock('next/navigation', () => ({
 vi.mock('@/lib/hooks/useResearch', () => ({
   useResearchActions: () => ({ setDone: { mutate } }),
 }))
+vi.mock('./Thread', () => ({ default: () => null }))
 import TasksTab from './TasksTab'
 import TaskDrawer from './TaskDrawer'
 
