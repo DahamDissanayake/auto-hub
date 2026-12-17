@@ -43,7 +43,7 @@ describe('ProjectBoard', () => {
   it('uses ?tab= and falls back to timeline when invalid', () => {
     query = 'tab=gates'
     const { unmount } = render(<ProjectBoard projectId="a" />)
-    expect(screen.getByTestId('tab-placeholder')).toHaveTextContent('Gates')
+    expect(screen.getByText(/No gates defined/)).toBeInTheDocument()
     unmount()
     query = 'tab=bogus'
     render(<ProjectBoard projectId="a" />)

@@ -1,3 +1,6 @@
+import GatesTab from './GatesTab'
+import DecisionsTab from './DecisionsTab'
+import SuitesTab from './SuitesTab'
 import type { ReactNode } from 'react'
 import type { ProjectDetail } from '@/lib/research/types'
 import TimelineTab from './TimelineTab'
@@ -16,8 +19,8 @@ type Panel = (p: { project: ProjectDetail }) => ReactNode
 export const TAB_PANELS: Record<TabId, Panel> = {
   timeline: (p) => <TimelineTab {...p} />,
   tasks: () => <TabPlaceholder name="Tasks" />,
-  gates: () => <TabPlaceholder name="Gates" />,
-  decisions: () => <TabPlaceholder name="Decisions" />,
-  suites: () => <TabPlaceholder name="Test suites" />,
+  gates: (p) => <GatesTab project={p.project} />,
+  decisions: (p) => <DecisionsTab project={p.project} />,
+  suites: (p) => <SuitesTab project={p.project} />,
   settings: () => <TabPlaceholder name="Settings" />,
 }
