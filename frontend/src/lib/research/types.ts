@@ -44,3 +44,9 @@ export interface ProjectDetail extends ProjectSummary {
   resources: ResearchResource[]; domains: ResearchDomain[]
 }
 export type GateState = 'passed' | 'next' | 'waiting'
+
+export interface ProjectInput {
+  name: string; summary?: string; startDate?: string; endDate?: string | null
+  deadlineLabel?: string | null; deadlineDate?: string | null; repoUrl?: string | null
+  visibility?: 'public' | 'hidden'
+}
