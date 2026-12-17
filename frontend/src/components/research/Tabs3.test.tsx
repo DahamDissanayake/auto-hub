@@ -16,7 +16,7 @@ const base: any = { tasks: [], gates: [], decisions: [], suites: [] }
 beforeEach(() => { mutate.mockClear(); replace.mockClear() })
 
 describe('GatesTab', () => {
-  const p = { ...base, tasks: [t('A1', 'G1', true), t('B1', 'G2', false)], gates: [gate('G2', '2026-02-01', ['B1', 'ZZ']), gate('G1', '2026-01-01', ['A1'])] }
+  const p = { ...base, tasks: [t('A1', 'G1', true), t('B1', 'G2', false)], gates: [gate('G1', '2026-01-01', ['A1']), gate('G2', '2026-02-01', ['B1', 'ZZ'])] }
   it('Gate with all tasks done renders as passed', () => {
     render(<GatesTab project={p} />)
     expect(screen.getByText('Passed')).toBeInTheDocument()

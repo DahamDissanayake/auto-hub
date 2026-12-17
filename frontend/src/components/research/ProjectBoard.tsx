@@ -32,7 +32,7 @@ export default function ProjectBoard({ projectId }: { projectId: string }) {
   useEffect(() => { if (stale) closeDrawer() }, [stale, closeDrawer])
 
   if (isLoading) return <div className="rs-muted p-6">Loading...</div>
-  if (isError || !project) {
+  if (!project) {
     if ((error as any)?.response?.status === 404) return <div role="alert" className="rs-muted p-6">Project not found</div>
     return (
       <div role="alert" className="rs-muted p-6">
@@ -45,6 +45,7 @@ export default function ProjectBoard({ projectId }: { projectId: string }) {
   const openTask = openCode ? project.tasks.find((t) => t.code === openCode) : undefined
   return (
     <div>
+      {isError && <div role="status" className="rs-muted p-2">Could not refresh. Showing last loaded data.</div>}
       <BoardHeader project={project} />
       <Tabs active={tab} onChange={setTab} />
       <div role="tabpanel" id="rs-tabpanel" aria-labelledby={`rs-tab-${tab}`}><Panel project={project} /></div>

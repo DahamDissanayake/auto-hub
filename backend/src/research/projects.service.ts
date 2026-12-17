@@ -29,6 +29,8 @@ export type ProjectDetail = ProjectSummary & {
 
 const isUnique = (e: any) => (e?.code ?? e?.driverError?.code) === '23505';
 const cmp = (a: string | null, b: string | null) => (a ?? '').localeCompare(b ?? '');
+/** Dates ascending, undated last (matches the UI). */
+const cmpNullLast = (a: string | null, b: string | null) => (a === b ? 0 : a == null ? 1 : b == null ? -1 : a.localeCompare(b));
 
 @Injectable()
 export class ProjectsService {
@@ -59,7 +61,7 @@ export class ProjectsService {
   }
 
   private sortGates(gates: ResearchGate[]) {
-    return [...gates].sort((a, b) => cmp(a.date, b.date) || cmp(a.code, b.code));
+    return [...gates].sort((a, b) => cmpNullLast(a.date, b.date) || cmp(a.code, b.code));
   }
 
   private summary(p: ResearchProject, tasks: ResearchTask[], gates: ResearchGate[]): ProjectSummary {

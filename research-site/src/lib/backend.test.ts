@@ -12,7 +12,7 @@ describe('backend', () => {
     const [url, init] = f.mock.calls[0]
     expect(url).toBe('http://be:1/api/public/research/by-host?host=a.b')
     expect(init.headers['X-Research-Site-Key']).toBe('k123')
-    expect(init.next.revalidate).toBe(30)
+    expect(init.cache).toBe('no-store')
   })
   it('returns null on 404 and on fetch failure', async () => {
     vi.stubGlobal('fetch', vi.fn().mockResolvedValue(new Response('', { status: 404 })))

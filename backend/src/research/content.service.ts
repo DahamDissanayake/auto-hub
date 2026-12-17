@@ -74,7 +74,7 @@ export class ContentService {
     const row = await this.mustFind(kind, id);
     if (kind === 'task') {
       await this.assertPhaseInProject(row.projectId, dto.phaseId);
-      this.assertWeeks(dto.weekStart ?? row.weekStart, dto.weekEnd ?? row.weekEnd);
+      this.assertWeeks('weekStart' in dto ? dto.weekStart : row.weekStart, 'weekEnd' in dto ? dto.weekEnd : row.weekEnd);
     }
     if (CODED.includes(kind) && dto.code != null && dto.code !== row.code) {
       await this.assertCodeFree(kind, row.projectId, dto.code, row.id);

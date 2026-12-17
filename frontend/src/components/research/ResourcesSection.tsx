@@ -28,7 +28,9 @@ export default function ResourcesSection({ project }: { project: ProjectDetail }
       <ul className="set-list">
         {project.resources.map((r) => (
           <li key={r.id}>
-            <a href={r.url} target="_blank" rel="noopener noreferrer">{r.label}</a>
+            {/^https?:\/\//i.test(r.url)
+              ? <a href={r.url} target="_blank" rel="noopener noreferrer">{r.label}</a>
+              : <span>{r.label}</span>}
             <span className="rs-dim rs-mono">{r.url}</span>
             <button type="button" className="set-btn" aria-label={`Remove ${r.label}`} disabled={removeResource.isPending} onClick={() => remove(r.id)}>Remove</button>
           </li>

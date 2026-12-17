@@ -92,3 +92,21 @@ describe('ProjectsService', () => {
     await expect(svc.create({ name: 'X' } as any)).rejects.toBeInstanceOf(ConflictException);
   });
 });
+
+describe('ProjectsService gate ordering', () => {
+  it('sorts undated gates last and picks the dated gate as next', async () => {
+    const mk = (rows: any[]) => ({ find: jest.fn(async () => rows), findOne: jest.fn(async () => rows[0] ?? null) });
+    const svc = new (ProjectsService as any)(
+      mk([{ id: 'p1', name: 'N', slug: 'n', summary: '', visibility: 'hidden', repoUrl: null, startDate: '2026-01-01', endDate: null, deadlineDate: null }]),
+      mk([]), mk([]),
+      mk([
+        { id: 'g0', projectId: 'p1', code: 'A', date: null },
+        { id: 'g1', projectId: 'p1', code: 'Z', date: '2026-02-01' },
+      ]),
+      mk([]), mk([]), mk([]), mk([]), mk([]), {},
+    );
+    const d: any = await svc.get('p1');
+    expect(d.gates.map((g: any) => g.code)).toEqual(['Z', 'A']);
+    expect(d.stats.nextGate).toBe('Z');
+  });
+});
