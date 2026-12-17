@@ -1,0 +1,22 @@
+import type { ReactNode } from 'react'
+import type { ProjectDetail } from '@/lib/research/types'
+
+export type TabId = 'timeline' | 'tasks' | 'gates' | 'decisions' | 'suites' | 'settings'
+export const TAB_LABELS: Record<TabId, string> = {
+  timeline: 'Timeline', tasks: 'Tasks', gates: 'Gates', decisions: 'Decisions', suites: 'Test suites', settings: 'Settings',
+}
+
+export function TabPlaceholder({ name }: { name: string }) {
+  return <div data-testid="tab-placeholder" className="rs-muted p-6">{name} - coming soon</div>
+}
+
+type Panel = (p: { project: ProjectDetail }) => ReactNode
+// One line per tab: later tasks replace only their own line.
+export const TAB_PANELS: Record<TabId, Panel> = {
+  timeline: () => <TabPlaceholder name="Timeline" />,
+  tasks: () => <TabPlaceholder name="Tasks" />,
+  gates: () => <TabPlaceholder name="Gates" />,
+  decisions: () => <TabPlaceholder name="Decisions" />,
+  suites: () => <TabPlaceholder name="Test suites" />,
+  settings: () => <TabPlaceholder name="Settings" />,
+}
