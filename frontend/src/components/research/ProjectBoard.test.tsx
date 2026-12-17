@@ -59,4 +59,9 @@ describe('ProjectBoard', () => {
     expect(screen.getByText(/Could not load project/)).toBeInTheDocument()
     expect(screen.getByRole('button', { name: 'Retry' })).toBeInTheDocument()
   })
+  it('removes a stale ?task= from the URL but keeps other params', () => {
+    query = 'tab=gates&task=NOPE'
+    render(<ProjectBoard projectId="a" />)
+    expect(replace).toHaveBeenCalledWith('/research?tab=gates')
+  })
 })

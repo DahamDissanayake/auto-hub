@@ -1,11 +1,12 @@
 'use client'
 import type { ProjectDetail } from '@/lib/research/types'
+import { safeArt } from '@/lib/research/safeArt'
 import { projectProgress } from '@/lib/research/derive'
 
 export default function BoardHeader({ project }: { project: ProjectDetail }) {
   const s = project.stats
   const { done, total, percent } = projectProgress(project.tasks)
-  const art = project.phases.find((p) => p.art)?.art
+  const art = safeArt(project.phases.find((p) => p.art)?.art ?? null)
   const dl = s.daysToDeadline
   return (
     <header className="board-head">

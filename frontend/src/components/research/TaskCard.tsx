@@ -1,13 +1,6 @@
 'use client'
 import type { ResearchTask } from '@/lib/research/types'
 
-/** Phase art is trusted seed data; still refuse obvious script vectors. */
-export function safeArt(art: string | null | undefined): string | null {
-  if (!art) return null
-  if (/<script/i.test(art) || /\bon\w+\s*=/i.test(art)) return null
-  return art
-}
-
 export function weekRange(t: Pick<ResearchTask, 'weekStart' | 'weekEnd'>): string {
   if (t.weekStart == null) return ''
   return t.weekEnd != null && t.weekEnd !== t.weekStart ? `W${t.weekStart}-${t.weekEnd}` : `W${t.weekStart}`

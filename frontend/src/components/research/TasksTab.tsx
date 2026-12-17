@@ -4,7 +4,8 @@ import { usePathname, useRouter, useSearchParams } from 'next/navigation'
 import { useResearchActions } from '@/lib/hooks/useResearch'
 import { deriveReady, projectProgress } from '@/lib/research/derive'
 import type { ProjectDetail, ResearchTask } from '@/lib/research/types'
-import TaskCard, { safeArt } from './TaskCard'
+import { safeArt } from '@/lib/research/safeArt'
+import TaskCard from './TaskCard'
 import TaskFilters, { type Filters } from './TaskFilters'
 
 export default function TasksTab({ project }: { project: ProjectDetail }) {
@@ -28,8 +29,8 @@ export default function TasksTab({ project }: { project: ProjectDetail }) {
     return true
   }
   const shown = project.tasks.filter(visible)
-  const waitingOn = (t: ResearchTask) =>
-    t.dependsOn.filter((c) => project.tasks.find((x) => x.code === c)?.done !== true)
+  const byCode = useMemo(() => new Map(project.tasks.map((t) => [t.code, t])), [project.tasks])
+  const waitingOn = (t: ResearchTask) => t.dependsOn.filter((c) => byCode.get(c)?.done !== true)
 
   const open = (code: string) => {
     const p = new URLSearchParams(params.toString())

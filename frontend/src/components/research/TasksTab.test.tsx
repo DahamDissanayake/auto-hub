@@ -1,5 +1,5 @@
 import { describe, it, expect, vi, beforeEach } from 'vitest'
-import { render, screen, fireEvent } from '@testing-library/react'
+import { render, screen, fireEvent, act } from '@testing-library/react'
 
 const replace = vi.fn()
 const mutate = vi.fn()
@@ -13,7 +13,6 @@ vi.mock('@/lib/hooks/useResearch', () => ({
 }))
 import TasksTab from './TasksTab'
 import TaskDrawer from './TaskDrawer'
-import { safeArt } from './TaskCard'
 
 const mk = (o: any) => ({
   id: 'id-' + o.code, projectId: 'p', phaseId: 'ph1', workstream: 'A', dependsOn: [], weekStart: 1, weekEnd: 2,
@@ -73,12 +72,26 @@ describe('TasksTab', () => {
   })
 })
 
-describe('safeArt', () => {
-  it('rejects script and inline handlers, omits when absent', () => {
-    expect(safeArt(null)).toBeNull()
-    expect(safeArt('<svg><path/></svg>')).toBe('<svg><path/></svg>')
-    expect(safeArt('<svg><script>x</script></svg>')).toBeNull()
-    expect(safeArt('<svg onload="x()"></svg>')).toBeNull()
-    expect(safeArt('<svg><a ONCLICK = "x"></a></svg>')).toBeNull()
+
+describe('TaskDrawer a11y', () => {
+  it('moves focus in, traps Tab, closes on Escape/scrim, restores focus', () => {
+    const opener = document.createElement('button'); document.body.appendChild(opener); opener.focus()
+    const onClose = vi.fn()
+    const { unmount } = render(<TaskDrawer task={project.tasks[1]} onClose={onClose} />)
+    const dialog = screen.getByRole('dialog')
+    expect(document.activeElement).toBe(dialog)
+    const close = screen.getByRole('button', { name: 'Close' })
+    close.focus()
+    fireEvent.keyDown(document, { key: 'Tab' })
+    expect(document.activeElement).toBe(close) // only focusable: wraps to itself
+    fireEvent.keyDown(document, { key: 'Tab', shiftKey: true })
+    expect(document.activeElement).toBe(close)
+    fireEvent.keyDown(document, { key: 'Escape' })
+    expect(onClose).toHaveBeenCalledTimes(1)
+    fireEvent.click(screen.getByTestId('scrim'))
+    expect(onClose).toHaveBeenCalledTimes(2)
+    unmount()
+    expect(document.activeElement).toBe(opener)
+    opener.remove()
   })
 })

@@ -1,5 +1,5 @@
 'use client'
-import { useEffect, type ReactNode } from 'react'
+import { useEffect, useRef, type ReactNode } from 'react'
 import { useResearchActions } from '@/lib/hooks/useResearch'
 import { deriveReady } from '@/lib/research/derive'
 import type { ProjectDetail, ResearchTask } from '@/lib/research/types'
@@ -8,15 +8,29 @@ import { Tick, weekRange } from './TaskCard'
 interface Props { task: ResearchTask; project?: ProjectDetail; onClose: () => void; children?: ReactNode }
 
 function Body({ task, onClose, onToggle, ready, children }: { task: ResearchTask; onClose: () => void; onToggle?: () => void; ready?: boolean; children?: ReactNode }) {
+  const ref = useRef<HTMLElement>(null)
+  const closeRef = useRef(onClose)
+  closeRef.current = onClose
   useEffect(() => {
-    const h = (e: KeyboardEvent) => { if (e.key === 'Escape') onClose() }
+    const prev = document.activeElement as HTMLElement | null
+    ref.current?.focus()
+    const h = (e: KeyboardEvent) => {
+      if (e.key === 'Escape') { closeRef.current(); return }
+      if (e.key !== 'Tab' || !ref.current) return
+      const f = Array.from(ref.current.querySelectorAll<HTMLElement>('button, a[href], input, select, textarea, [tabindex]:not([tabindex="-1"])'))
+        .filter((x) => !(x as HTMLButtonElement).disabled)
+      if (f.length === 0) { e.preventDefault(); return }
+      const first = f[0], last = f[f.length - 1], cur = document.activeElement
+      if (e.shiftKey && (cur === first || cur === ref.current)) { e.preventDefault(); last.focus() }
+      else if (!e.shiftKey && (cur === last || !ref.current.contains(cur))) { e.preventDefault(); first.focus() }
+    }
     document.addEventListener('keydown', h)
-    return () => document.removeEventListener('keydown', h)
-  }, [onClose])
+    return () => { document.removeEventListener('keydown', h); prev?.focus?.() }
+  }, [])
   return (
     <>
       <div className="scrim on" data-testid="scrim" onClick={onClose} />
-      <aside className="drawer on" role="dialog" aria-modal="true" aria-labelledby="d-title">
+      <aside ref={ref} tabIndex={-1} className="drawer on" role="dialog" aria-modal="true" aria-labelledby="d-title">
         <div className="dtop">
           {onToggle && <Tick task={task} onToggle={onToggle} />}
           <span className="cid rs-mono">{task.code}</span>
