@@ -4,6 +4,30 @@ import api from '@/lib/api'
 export interface IrButtonInfo { id: string; label: string; carrierHz: number }
 export interface IrRemoteInfo { id: string; name: string; buttons: IrButtonInfo[] }
 
+export interface IrKeyStatus { active: boolean; createdAt: string | null; lastUsedAt: string | null }
+
+export function useIrKey() {
+  return useQuery<IrKeyStatus>({
+    queryKey: ['ir', 'key'],
+    queryFn: async () => (await api.get('/api/ir/key')).data,
+  })
+}
+
+export function useIrKeyActions() {
+  const qc = useQueryClient()
+  const refresh = () => qc.invalidateQueries({ queryKey: ['ir', 'key'] })
+  return {
+    create: useMutation<{ key: string }, unknown, void>({
+      mutationFn: async () => (await api.post('/api/ir/key')).data,
+      onSuccess: refresh,
+    }),
+    revoke: useMutation<unknown, unknown, void>({
+      mutationFn: async () => (await api.delete('/api/ir/key')).data,
+      onSuccess: refresh,
+    }),
+  }
+}
+
 export function useIrRemotes() {
   return useQuery<IrRemoteInfo[]>({
     queryKey: ['ir', 'remotes'],

@@ -10,6 +10,8 @@ const remotes = [
   { id: 'r2', name: 'AC', buttons: [{ id: 'b3', label: 'Cool', carrierHz: 38000 }] },
 ]
 
+vi.mock('./IphonePanel', () => ({ default: ({ onBack }: any) => <button onClick={onBack}>back-stub</button> }))
+
 beforeEach(() => {
   vi.useFakeTimers()
   actions = { learn: m(), createRemote: m(), saveButton: m(), send: m(), deleteRemote: m(), deleteButton: m() }
@@ -46,5 +48,13 @@ describe('RemotePanel', () => {
     fireEvent.pointerUp(b)
     await act(async () => { await vi.advanceTimersByTimeAsync(900) })
     expect(actions.send.mutateAsync.mock.calls.length).toBe(held)
+  })
+
+  it('opens the iPhone view and comes back', () => {
+    render(<RemotePanel />)
+    fireEvent.click(screen.getByRole('button', { name: 'iPhone' }))
+    expect(screen.queryByRole('button', { name: 'Power' })).toBeNull()
+    fireEvent.click(screen.getByText('back-stub'))
+    expect(screen.getByRole('button', { name: 'Power' })).toBeInTheDocument()
   })
 })

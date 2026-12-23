@@ -1,6 +1,7 @@
 'use client'
 import { useRef, useState } from 'react'
 import { useIrActions, useIrRemotes } from '@/lib/hooks/useIr'
+import IphonePanel from './IphonePanel'
 
 const HOLD_DELAY_MS = 400
 const REPEAT_MS = 150
@@ -10,6 +11,7 @@ export default function RemotePanel() {
   const a = useIrActions()
   const [tab, setTab] = useState('')
   const [edit, setEdit] = useState(false)
+  const [iphone, setIphone] = useState(false)
   const [error, setError] = useState('')
   const hold = useRef<{ delay?: ReturnType<typeof setTimeout>; rep?: ReturnType<typeof setInterval> }>({})
   const inflight = useRef(false)
@@ -29,6 +31,7 @@ export default function RemotePanel() {
   }
 
   if (!remotes.length) return <p className="text-sm text-[#6b7280]">No remotes yet. Use IR Learn to record one.</p>
+  if (iphone) return <IphonePanel remotes={remotes} onBack={() => setIphone(false)} />
   return (
     <div className="space-y-4">
       <div role="tablist" className="flex gap-1 flex-wrap border-b border-[#2a2a2a]">
@@ -36,7 +39,8 @@ export default function RemotePanel() {
           <button key={r.id} role="tab" aria-selected={r.id === current?.id} onClick={() => setTab(r.id)}
             className={`px-3 py-1.5 text-sm border-b-2 ${r.id === current?.id ? 'border-[#3b82f6] text-[#3b82f6]' : 'border-transparent text-[#6b7280]'}`}>{r.name}</button>
         ))}
-        <button onClick={() => setEdit(v => !v)} className="ml-auto px-2 text-xs text-[#6b7280]">{edit ? 'Done' : 'Edit'}</button>
+        <button onClick={() => setIphone(true)} className="ml-auto px-2 text-xs text-[#6b7280]">iPhone</button>
+        <button onClick={() => setEdit(v => !v)} className="px-2 text-xs text-[#6b7280]">{edit ? 'Done' : 'Edit'}</button>
       </div>
       <div className="grid grid-cols-2 sm:grid-cols-3 gap-3">
         {current?.buttons.map(b => (
