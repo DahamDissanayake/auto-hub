@@ -1,3 +1,10 @@
+# Docker keeps container logs forever by default: cap each service at 30 MB.
+x-logging: &logging
+  driver: json-file
+  options:
+    max-size: "10m"
+    max-file: "3"
+
 services:
   postgres:
     image: postgres:16-alpine
@@ -8,10 +15,12 @@ services:
     volumes:
       - postgres_data:/var/lib/postgresql/data
     restart: unless-stopped
+    logging: *logging
 
   redis:
     image: redis:7-alpine
     restart: unless-stopped
+    logging: *logging
 
   n8n:
     image: n8nio/n8n:latest
@@ -34,6 +43,7 @@ services:
     depends_on:
       - postgres
     restart: unless-stopped
+    logging: *logging
 
   backend:
     build: ./backend
@@ -70,6 +80,7 @@ services:
       - postgres
       - redis
     restart: unless-stopped
+    logging: *logging
 
   frontend:
     build: ./frontend
@@ -78,6 +89,7 @@ services:
     depends_on:
       - backend
     restart: unless-stopped
+    logging: *logging
 
   # Public read-only research site. No published ports: Coolify's proxy routes the
   # paired research domains straight to it (port 3000), bypassing the AutoHub nginx.
@@ -90,6 +102,7 @@ services:
     depends_on:
       - backend
     restart: unless-stopped
+    logging: *logging
 
   terminal:
     build: ./terminal
@@ -109,6 +122,7 @@ services:
       - /home/dama/repo/auto-hub:/workspace/auto-hub:rw
       - /var/run/docker.sock:/var/run/docker.sock:ro
     restart: unless-stopped
+    logging: *logging
 
   files:
     build: ./files
@@ -122,6 +136,7 @@ services:
       - /workspace:/roots/workspace:rw
       - /mnt/data:/roots/data:rw
     restart: unless-stopped
+    logging: *logging
 
   mails:
     build: ./mails
@@ -132,6 +147,7 @@ services:
     volumes:
       - mails_data:/data
     restart: unless-stopped
+    logging: *logging
 
   nginx:
     build: ./nginx
@@ -145,6 +161,7 @@ services:
       - files
       - mails
     restart: unless-stopped
+    logging: *logging
 
 volumes:
   postgres_data:

@@ -54,16 +54,20 @@ function pullImage(image) {
   });
 }
 
+function writeFlag(name) {
+  fs.writeFileSync(path.join(__dirname, '..', name), new Date().toISOString());
+}
+
 module.exports = async function ({ log, action, notify }) {
   const cmd = action === 'shutdown' ? 'poweroff' : 'reboot';
 
   if (action === 'reboot') {
     await notify('🔄 <b>AutoHub host is rebooting…</b> Will notify when back online.');
-    // Flag file persists on the host via the plugins volume mount
-    const flagPath = path.join(__dirname, '..', '.reboot-pending');
-    fs.writeFileSync(flagPath, new Date().toISOString());
+    // Flag file survives the reboot; the backend reads it when it starts again
+    writeFlag('.reboot-pending');
   } else {
     await notify('⚠️ <b>AutoHub host is shutting down.</b>');
+    writeFlag('.shutdown-pending');
   }
 
   log(`Initiating host ${cmd} via nsenter...`);
