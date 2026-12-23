@@ -2,13 +2,22 @@ import {
   Injectable, NotFoundException, BadRequestException, OnModuleInit, Logger,
 } from '@nestjs/common';
 import { InjectRepository } from '@nestjs/typeorm';
-import { Repository } from 'typeorm';
+import { Not, Repository } from 'typeorm';
 import { ConfigService } from '@nestjs/config';
 import * as fs from 'fs';
 import * as path from 'path';
 import { Plugin } from './entities/plugin.entity';
-import { PluginExecution } from './entities/plugin-execution.entity';
+import { ExecutionStatus, PluginExecution } from './entities/plugin-execution.entity';
 import { NotificationsService } from '../notifications/notifications.service';
+
+// Written by the host-control plugin just before it takes the host down.
+const HOST_FLAGS = ['.reboot-pending', '.shutdown-pending'];
+
+// run() gives up after 60 s, so an older "running" row has no live process
+// behind it, in this backend or in another one still being replaced.
+// Compared in SQL: startedAt has no time zone and is only reliable there.
+const NOT_LIVE = `"startedAt" < now() - interval '2 minutes'`;
+const RECHECK_MS = 130_000;
 
 @Injectable()
 export class PluginsService implements OnModuleInit {
@@ -39,10 +48,86 @@ export class PluginsService implements OnModuleInit {
     } catch (err) {
       this.logger.error(`Plugin scan failed: ${(err as Error).message}`);
     }
+    // Before checkRebootFlag, which deletes the reboot flag
+    await this.closeInterruptedRuns(true);
+    // Runs cut off moments before this start are only safe to close later
+    setTimeout(() => this.closeInterruptedRuns(), RECHECK_MS).unref();
     // Fire and forget — don't block startup; network may not be ready yet
     this.checkRebootFlag().catch(err =>
       this.logger.error(`Reboot flag check failed: ${(err as Error).message}`),
     );
+  }
+
+  private async closeInterruptedRuns(atStartup = false) {
+    try {
+      const affected = atStartup ? await this.closeHostControlRuns() : [];
+      affected.push(...await this.closeRuns(NOT_LIVE, {}, {
+        status: 'failed',
+        error: 'Interrupted: the backend stopped before this run finished',
+      }));
+      if (atStartup) {
+        const inError = await this.pluginRepo.find({ where: { status: 'error' } });
+        affected.push(...inError.map(p => p.id));
+      }
+      for (const pluginId of new Set(affected)) {
+        // By start time: a run closed here finished long after it was started
+        const latest = await this.executionRepo.findOne({
+          where: { pluginId, status: Not('running') },
+          order: { startedAt: 'DESC' },
+        });
+        if (latest) await this.recordOutcome(pluginId, latest.status, latest.finishedAt);
+      }
+    } catch (err) {
+      this.logger.error(`Closing interrupted runs failed: ${(err as Error).message}`);
+    }
+  }
+
+  // A reboot or shutdown kills the backend, often before its own run is saved.
+  private async closeHostControlRuns(): Promise<string[]> {
+    const affected: string[] = [];
+    for (const flag of HOST_FLAGS) {
+      const flagPath = path.join(this.pluginDir, flag);
+      if (!fs.existsSync(flagPath)) continue;
+      const at = fs.readFileSync(flagPath, 'utf-8').trim();
+      const plugin = await this.pluginRepo.findOne({ where: { slug: 'host-control' } });
+      if (plugin && !isNaN(Date.parse(at))) {
+        affected.push(...await this.closeRuns(
+          `"pluginId" = :pluginId AND "startedAt" BETWEEN CAST(:at AS timestamptz) - interval '2 minutes' AND CAST(:at AS timestamptz)`,
+          { pluginId: plugin.id, at },
+          { status: 'success', output: 'The host went down as requested, before this run could be saved.' },
+        ));
+      }
+      // checkRebootFlag still needs the reboot flag
+      if (flag !== '.reboot-pending') fs.unlinkSync(flagPath);
+    }
+    return affected;
+  }
+
+  private async closeRuns(
+    condition: string,
+    params: Record<string, unknown>,
+    result: Partial<Pick<PluginExecution, 'status' | 'output' | 'error'>>,
+  ): Promise<string[]> {
+    const { raw } = await this.executionRepo.createQueryBuilder()
+      .update()
+      .set({ ...result, finishedAt: new Date() })
+      .where(`status = 'running' AND ${condition}`, params)
+      .returning('"pluginId"')
+      .execute();
+    const rows = raw as { pluginId: string }[];
+    if (rows.length) this.logger.warn(`Closed ${rows.length} interrupted run(s) as ${result.status}`);
+    return rows.map(r => r.pluginId);
+  }
+
+  // A plugin's status follows its latest finished run. Success only clears an
+  // error, so a plugin that was switched off stays off.
+  private async recordOutcome(id: string, status: ExecutionStatus, finishedAt: Date) {
+    if (status === 'failed') {
+      await this.pluginRepo.update(id, { lastRunAt: finishedAt, lastRunStatus: status, status: 'error' });
+      return;
+    }
+    await this.pluginRepo.update(id, { lastRunAt: finishedAt, lastRunStatus: status });
+    await this.pluginRepo.update({ id, status: 'error' }, { status: 'active' });
   }
 
   private async checkRebootFlag() {
@@ -192,7 +277,7 @@ export class PluginsService implements OnModuleInit {
       await this.executionRepo.update(execution.id, {
         status: 'success', output, durationMs, finishedAt: new Date(),
       });
-      await this.pluginRepo.update(id, { lastRunAt: new Date(), lastRunStatus: 'success' });
+      await this.recordOutcome(id, 'success', new Date());
       const MAX = 3500;
       const truncated = output.length > MAX ? output.slice(0, MAX) + '\n…(truncated)' : output;
       const telegramMsg = output.trim()
@@ -206,9 +291,7 @@ export class PluginsService implements OnModuleInit {
       await this.executionRepo.update(execution.id, {
         status: 'failed', output, error: err.message, durationMs, finishedAt: new Date(),
       });
-      await this.pluginRepo.update(id, {
-        lastRunAt: new Date(), lastRunStatus: 'failed', status: 'error',
-      });
+      await this.recordOutcome(id, 'failed', new Date());
       await this.notifications.send(
         `❌ <b>${plugin.name}</b> failed: ${err.message}`,
       );

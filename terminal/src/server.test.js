@@ -8,10 +8,11 @@ const jwt = require('jsonwebtoken');
 const fs = require('fs');
 const cp = require('child_process');
 
-const { app, isValidCwd, pendingLogins } = require('./server');
+const { app, server, isValidCwd, pendingLogins } = require('./server');
 const sessions = require('./sessions');
 const profiles = require('./profiles');
 const { EventEmitter } = require('events');
+const WebSocket = require('ws');
 
 const token = jwt.sign({ sub: 1 }, 'test-secret');
 const auth = `Bearer ${token}`;
@@ -538,5 +539,19 @@ describe('DELETE /claude-profiles/:name', () => {
       .expect(200);
     expect(res.body).toEqual({ ok: true });
     expect(profiles.deleteProfile).toHaveBeenCalledWith('work');
+  });
+});
+
+describe('WebSocket', () => {
+  afterEach(() => new Promise(r => server.close(r)));
+
+  it('a malformed frame closes that connection and does not crash the process', async () => {
+    await new Promise(r => server.listen(0, '127.0.0.1', r));
+    const ws = new WebSocket(`ws://127.0.0.1:${server.address().port}/`);
+    const closed = new Promise(r => ws.on('close', r));
+    ws.on('error', () => {});
+    // Reserved opcode: the server side emits 'error' for it.
+    ws.on('open', () => ws._socket.write(Buffer.from([0x83, 0x80, 0, 0, 0, 0])));
+    await closed;
   });
 });

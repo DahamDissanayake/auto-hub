@@ -402,6 +402,9 @@ app.delete('/claude-profiles/:name', (req, res) => {
 });
 
 wss.on('connection', (ws, req) => {
+  // Without a listener a malformed frame would crash the process; 'close' follows and cleans up.
+  ws.on('error', err => console.warn(`[ws] ${err.message}`));
+
   const params = new URL(req.url, 'http://localhost').searchParams;
   const token = params.get('token') ?? '';
   const sessionName = params.get('session') ?? '';
