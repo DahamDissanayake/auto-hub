@@ -1,5 +1,5 @@
 import {
-  BadRequestException, Injectable, NotFoundException, OnModuleInit,
+  BadRequestException, ConflictException, Injectable, NotFoundException, OnModuleInit,
 } from '@nestjs/common';
 import { InjectRepository } from '@nestjs/typeorm';
 import { DataSource, Repository } from 'typeorm';
@@ -9,6 +9,8 @@ import { IrDeviceService } from './ir-device.service';
 
 const MAX_TIMINGS = 2000;
 const MAX_REPEAT = 20;
+const PRESS_RETRY_MS = 150;
+const PRESS_WAIT_MS = 3000;
 
 @Injectable()
 export class IrService implements OnModuleInit {
@@ -84,5 +86,22 @@ export class IrService implements OnModuleInit {
     const b = await this.buttons.findOne({ where: { id: buttonId } });
     if (!b) throw new NotFoundException('Button not found');
     for (let i = 0; i < repeat; i++) await this.device.send(b.timings, b.carrierHz);
+  }
+
+  /** One press that waits for a busy device, so quick taps from a phone all go through. */
+  async press(buttonId: string) {
+    const b = await this.buttons.findOne({ where: { id: buttonId } });
+    if (!b) throw new NotFoundException('Button not found');
+    const remote = await this.remotes.findOne({ where: { id: b.remoteId } });
+    const deadline = Date.now() + PRESS_WAIT_MS;
+    for (;;) {
+      try {
+        await this.device.send(b.timings, b.carrierHz);
+        return { message: `${remote?.name ?? ''} ${b.label} sent`.trim() };
+      } catch (e) {
+        if (!(e instanceof ConflictException) || Date.now() >= deadline) throw e;
+        await new Promise((r) => setTimeout(r, PRESS_RETRY_MS));
+      }
+    }
   }
 }

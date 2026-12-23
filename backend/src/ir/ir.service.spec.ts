@@ -1,7 +1,7 @@
 import { Test } from '@nestjs/testing';
 import { getRepositoryToken } from '@nestjs/typeorm';
 import { DataSource } from 'typeorm';
-import { BadRequestException, NotFoundException } from '@nestjs/common';
+import { BadRequestException, ConflictException, NotFoundException, ServiceUnavailableException } from '@nestjs/common';
 import { IrService } from './ir.service';
 import { IrDeviceService } from './ir-device.service';
 import { IrRemote } from './entities/ir-remote.entity';
@@ -85,5 +85,52 @@ describe('IrService', () => {
     await expect(service.learn()).resolves.toEqual({ timings: [1, 2, 3] });
     device.learn.mockRejectedValue(new Error('No IR signal received'));
     await expect(service.learn()).rejects.toThrow('No IR signal received');
+  });
+
+  describe('press', () => {
+    beforeEach(() => {
+      jest.useFakeTimers();
+      device.send.mockReset();
+      buttons.findOne.mockResolvedValue({ id: 'b1', remoteId: 'r1', label: 'Up', timings: [560], carrierHz: 38000 });
+      remotes.findOne.mockResolvedValue({ id: 'r1', name: 'AC' });
+    });
+    afterEach(() => jest.useRealTimers());
+
+    it('sends once and names the button', async () => {
+      await expect(service.press('b1')).resolves.toEqual({ message: 'AC Up sent' });
+      expect(device.send).toHaveBeenCalledTimes(1);
+      expect(device.send).toHaveBeenCalledWith([560], 38000);
+    });
+
+    it('waits while the device is busy', async () => {
+      device.send.mockRejectedValueOnce(new ConflictException()).mockRejectedValueOnce(new ConflictException());
+      const p = service.press('b1');
+      await jest.advanceTimersByTimeAsync(300);
+      await expect(p).resolves.toEqual({ message: 'AC Up sent' });
+      expect(device.send).toHaveBeenCalledTimes(3);
+    });
+
+    it('gives up after 3 seconds', async () => {
+      device.send.mockRejectedValue(new ConflictException('IR device busy'));
+      let settled = false;
+      const p = expect(service.press('b1').finally(() => { settled = true; })).rejects.toBeInstanceOf(ConflictException);
+      await jest.advanceTimersByTimeAsync(2800);
+      expect(settled).toBe(false);
+      await jest.advanceTimersByTimeAsync(400);
+      expect(settled).toBe(true);
+      await p;
+    });
+
+    it('does not retry other errors', async () => {
+      device.send.mockRejectedValue(new ServiceUnavailableException());
+      await expect(service.press('b1')).rejects.toBeInstanceOf(ServiceUnavailableException);
+      expect(device.send).toHaveBeenCalledTimes(1);
+    });
+
+    it('reports a deleted button', async () => {
+      buttons.findOne.mockResolvedValue(null);
+      await expect(service.press('gone')).rejects.toThrow('Button not found');
+      expect(device.send).not.toHaveBeenCalled();
+    });
   });
 });
