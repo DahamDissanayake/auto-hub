@@ -6,6 +6,7 @@ const STEPS = [
   'In Shortcuts, tap + and add "Get Contents of URL".',
   "Paste the button's link as the URL.",
   'Set Method to POST and add a header: X-IR-Key, with your key as the value.',
+  'Add "Show Notification" with Contents of URL, so you see if a press fails.',
   'Name it, for example "AC On". That name is what you say to Siri.',
   'Add it to your Home Screen. For the next button, duplicate it and change the link and name.',
 ]
@@ -18,12 +19,13 @@ export default function IphonePanel({ remotes, onBack }: { remotes: IrRemoteInfo
   const { create, revoke } = useIrKeyActions()
   const [newKey, setNewKey] = useState('')
   const [copied, setCopied] = useState('')
+  const [copyFailed, setCopyFailed] = useState('')
   const [error, setError] = useState('')
 
   const copy = async (text: string) => {
-    setError(''); setCopied('')
+    setCopyFailed(''); setCopied('')
     try { await navigator.clipboard.writeText(text); setCopied(text) }
-    catch { setError("Couldn't copy. Select the text instead.") }
+    catch { setCopyFailed(text) }
   }
   const createKey = async () => {
     if (status?.active && !window.confirm('Replace the key? Shortcuts using the old key will stop working.')) return
@@ -35,12 +37,15 @@ export default function IphonePanel({ remotes, onBack }: { remotes: IrRemoteInfo
     if (!window.confirm('Cancel the key? Your Shortcuts will stop working.')) return
     setError('')
     try { await revoke.mutateAsync(); setNewKey('') }
-    catch { setError("Couldn't cancel the key.") }
+    catch { setError("Couldn't cancel the key. It still works.") }
   }
   const row = (text: string, label: string) => (
-    <div className="flex gap-2">
-      <input readOnly value={text} aria-label={label} onFocus={e => e.target.select()} className={field} />
-      <button onClick={() => copy(text)} aria-label={`Copy ${label}`} className={action}>{copied === text ? 'Copied' : 'Copy'}</button>
+    <div className="space-y-1">
+      <div className="flex gap-2">
+        <input readOnly value={text} aria-label={label} onFocus={e => e.target.select()} className={field} />
+        <button onClick={() => copy(text)} aria-label={`Copy ${label}`} className={action}>{copied === text ? 'Copied' : 'Copy'}</button>
+      </div>
+      {copyFailed === text && <p role="alert" className="text-xs text-[#ef4444]">{"Couldn't copy. Select the text instead."}</p>}
     </div>
   )
 
@@ -68,6 +73,7 @@ export default function IphonePanel({ remotes, onBack }: { remotes: IrRemoteInfo
             {status.active && <button onClick={cancelKey} disabled={revoke.isPending} className={action}>Cancel key</button>}
           </div>
         )}
+        {error && <p role="alert" className="text-xs text-[#ef4444]">{error}</p>}
       </section>
 
       <section className="space-y-3">
@@ -89,8 +95,6 @@ export default function IphonePanel({ remotes, onBack }: { remotes: IrRemoteInfo
           {STEPS.map(s => <li key={s}>{s}</li>)}
         </ol>
       </section>
-
-      {error && <p role="alert" className="text-xs text-[#ef4444]">{error}</p>}
     </div>
   )
 }

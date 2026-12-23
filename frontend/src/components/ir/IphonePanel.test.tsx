@@ -77,4 +77,25 @@ describe('IphonePanel', () => {
     await click(screen.getByRole('button', { name: 'Create key' }))
     expect(screen.getByText("Couldn't create the key.")).toBeInTheDocument()
   })
+
+  it('tells you to show the reply, so a failed press is visible', () => {
+    setup(active)
+    expect(screen.getByText('Add "Show Notification" with Contents of URL, so you see if a press fails.')).toBeInTheDocument()
+  })
+
+  it('shows a failed cancel beside the key, not below the links', async () => {
+    vi.spyOn(window, 'confirm').mockReturnValue(true)
+    actions.revoke.mutateAsync.mockRejectedValue(new Error('x'))
+    setup(active)
+    await click(screen.getByRole('button', { name: 'Cancel key' }))
+    const section = screen.getByRole('heading', { name: 'Secret key' }).closest('section')!
+    expect(section).toHaveTextContent("Couldn't cancel the key. It still works.")
+  })
+
+  it('shows a failed copy in the row that failed', async () => {
+    writeText.mockRejectedValue(new Error('denied'))
+    setup(active)
+    await click(screen.getByRole('button', { name: 'Copy link for AC Up' }))
+    expect(screen.getByDisplayValue(link).parentElement!.parentElement).toHaveTextContent("Couldn't copy. Select the text instead.")
+  })
 })

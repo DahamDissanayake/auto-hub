@@ -267,7 +267,9 @@ Recorded IR buttons can be pressed from iPhone Shortcuts, anywhere, through the 
 1. Open AutoHub at its public https address, then **IR Remote → iPhone**.
 2. **Create key** and copy it. It is shown once, and it can only press IR buttons.
 3. In Shortcuts, add **Get Contents of URL** with a button's link, method `POST` and a header
-   `X-IR-Key` holding the key. The name you give the Shortcut is what you say to Siri.
+   `X-IR-Key` holding the key. Then add **Show Notification**
+   with **Contents of URL**, so a cancelled key or deleted button is visible. The Shortcut's name is
+   what you say to Siri.
 
 **Cancel key** or **Replace key** stops every Shortcut using the old key. A reply of "sent" means the
 LED fired, not that the device responded. A deleted and re-recorded button gets a new link.
