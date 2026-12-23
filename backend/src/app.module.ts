@@ -18,6 +18,7 @@ import { DockerModule } from './docker/docker.module';
 import { IrModule } from './ir/ir.module';
 import { IrRemote } from './ir/entities/ir-remote.entity';
 import { IrButton } from './ir/entities/ir-button.entity';
+import { IrAccessKey } from './ir/entities/ir-access-key.entity';
 import { ResearchModule } from './research/research.module';
 import { ResearchProject } from './research/entities/project.entity';
 import { ResearchPhase } from './research/entities/phase.entity';
@@ -50,7 +51,7 @@ import { AddDevicesAndLoginEvents1750600000000 } from './migrations/175060000000
       useFactory: (config: ConfigService) => ({
         type: 'postgres',
         url: config.get('DATABASE_URL'),
-        entities: [Plugin, PluginExecution, ScheduledJob, AppSetting, Device, LoginEvent, IrRemote, IrButton,
+        entities: [Plugin, PluginExecution, ScheduledJob, AppSetting, Device, LoginEvent, IrRemote, IrButton, IrAccessKey,
           ResearchProject, ResearchPhase, ResearchTask, ResearchGate, ResearchDecision,
           ResearchSuite, ThreadEntry, EntryImage, ResearchResource, ResearchDomain],
         migrations: [AddDevicesAndLoginEvents1750600000000],
